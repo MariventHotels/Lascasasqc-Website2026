@@ -1,0 +1,25 @@
+# Migration log
+
+- [Foundation] - 2026-07-22 - Created React/Vite and Express scaffolds; preserved MVC-style routes. TODOs: rotate every exposed credential in `Web.config`; verify legacy page behavior and all form recipients/validation rules against the live site before converting each page.
+- [Our Story] - 2026-07-22 - converted - TODOs: verify the trigger and intended behavior of the removed server-driven "Let's stay connected" modal against the live site.
+- [Activities] - 2026-07-22 - converted - TODOs: verify the original reCAPTCHA enforcement, SMTP recipient, and whether all venue names should appear in the inquiry selector.
+- [Experiences] - 2026-07-22 - converted - TODOs: verify reCAPTCHA enforcement and the configured inquiry recipient.
+- [Boutique Suites] - 2026-07-22 - converted - TODOs: verify whether Casa Boix museum and wedding-rental spaces are open and whether availability should be connected to a booking system.
+- [Private Dining] - 2026-07-22 - converted - TODOs: verify current availability, capacity figures, opening hours, and contact details.
+- [Restaurant Dining] - 2026-07-22 - converted - TODOs: verify current menu availability, operating hours, reservation workflow, and whether the external downloadable menu should be restored.
+- [Offers] - 2026-07-22 - converted - TODOs: confirm whether the Father's Day offer is current, along with dates, pricing, terms, availability, recipient, and reCAPTCHA enforcement.
+- [Social Events] - 2026-07-22 - converted - TODOs: confirm event availability, pricing, configured recipient, and reCAPTCHA enforcement.
+- [Weddings] - 2026-07-22 - converted - TODOs: confirm package contents, pricing, dates, configured recipient, and reCAPTCHA enforcement.
+- [Meetings] - 2026-07-22 - converted - TODOs: confirm room availability, capacities, package inclusions, configured recipient, and reCAPTCHA enforcement.
+- [Contact Us] - 2026-07-22 - converted - TODOs: confirm department contact details, opening hours, map location, and whether to reintroduce an Instagram widget through a consent-reviewed provider.
+- [Home] - 2026-07-22 - converted - TODOs: confirm active promotions, carousel timing, Instagram integrations, and current service imagery.
+- [News] - 2026-07-22 - converted - TODOs: rebuild a press CMS or import the missing dynamic press records before presenting this page as current news; verify the press contact address.
+- [Search] - 2026-07-22 - converted - TODOs: expand the reconstructed client-side index or implement a CMS-backed search API once missing content records are available.
+- [Login] - 2026-07-22 - converted - TODOs: provision PostgreSQL and run server/db/schema.sql; confirm email verification, lockout, and multi-factor requirements before launch.
+- [Register] - 2026-07-22 - converted - TODOs: implement and verify email confirmation before account access, along with lockout and multi-factor requirements.
+- [Forgot Password / Reset Password] - 2026-07-22 - converted - TODOs: provision PostgreSQL reset-token table and transactional SMTP; verify support contact, email templates, account lockout, and email confirmation rules.
+- [Confirm Email] - 2026-07-22 - converted - TODOs: provision the email-verification token table and transactional SMTP; verify token expiry, resend-confirmation behavior, and support contact details.
+- [Lockout / External Login Failure] - 2026-07-22 - converted - TODOs: define the actual lockout policy and select/configure any external authentication providers before enabling external login.
+- [External Login Confirmation] - 2026-07-22 - converted - TODOs: select an approved OAuth provider, create credentials, configure callback URLs, and implement external account linking before enabling this route.
+- [Send Code / Verify Code] - 2026-07-22 - converted - TODOs: decide which accounts should have `email_mfa_enabled` enabled (or set `EMAIL_MFA_REQUIRED=true`); provision PostgreSQL and transactional SMTP; confirm the 10-minute expiry, five-attempt limit, and 30-day trusted-browser policy before launch.
+- [About / Contact / Error] - 2026-07-22 - converted - TODOs: replace the legacy default ASP.NET About and Contact copy with approved brand content if a canonical source becomes available.

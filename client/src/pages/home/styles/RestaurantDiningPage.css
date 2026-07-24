@@ -1,0 +1,99 @@
+.restaurant-hero {
+    position: relative;
+    display: grid;
+    min-height: min(72vh, 48rem);
+    place-items: center;
+    overflow: hidden;
+    background: #2f221a;
+    color: #fff;
+}
+
+.restaurant-hero img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: .58;
+}
+
+.restaurant-hero div {
+    position: relative;
+    max-width: 52rem;
+    padding: 4rem 1.5rem;
+    text-align: center;
+    text-shadow: 0 2px 16px rgba(0, 0, 0, .45);
+}
+.restaurant-title{
+    margin: .4rem 0 1rem;
+    font-family: "Junius", serif;
+    font-size: 70px;
+    font-weight: 500;
+}
+
+
+.restaurant-hero p:last-child {
+    margin: auto;
+    max-width: 38rem;
+    font-size: clamp(1rem, 2vw, 1.25rem);
+    line-height: 1.7;
+    font-family: "Futura", sans-serif;
+}
+
+.restaurant-card {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 31rem;
+    background: #fffdf8;
+}
+
+.restaurant-card:nth-child(even) {
+    direction: rtl;
+    background: #f0e3d1;
+}
+
+.restaurant-card > * {
+    direction: ltr;
+}
+
+.restaurant-card img {
+    width: 100%;
+    height: 100%;
+    min-height: 22rem;
+    object-fit: cover;
+}
+
+.restaurant-card div {
+    align-self: center;
+    max-width: 42rem;
+    padding: clamp(2rem, 7vw, 6rem);
+}
+
+.restaurant-card h2,
+.restaurant-contact h2 {
+    color: #af301a;
+    font-family: "Junius", serif;
+    font-family: bold;
+    font-size: 32px;
+    line-height: 1.2;
+}
+
+.restaurant-card p,
+.restaurant-contact p {
+    line-height: 1.75;
+}
+
+.restaurant-contact {
+    max-width: 70rem;
+    margin: auto;
+    padding: clamp(3rem, 8vw, 6rem) 1.5rem;
+    text-align: center;
+}
+
+@media (max-width: 850px) {
+    .restaurant-card,
+    .restaurant-card:nth-child(even) {
+        grid-template-columns: 1fr;
+        direction: ltr;
+    }
+}

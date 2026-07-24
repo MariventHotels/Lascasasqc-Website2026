@@ -1,0 +1,3 @@
+{
+    "iis.configDir": "${workspaceFolder}\\_archive\\legacy-aspnet\\.iis"
+}

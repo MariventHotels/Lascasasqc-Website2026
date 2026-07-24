@@ -1,0 +1,141 @@
+.meetings-intro {
+    max-width: 54rem;
+    margin: auto;
+    padding: 5rem 1.5rem 3rem;
+    text-align: center;
+}
+
+.meetings-intro h1 {
+    margin: .35rem 0 1rem;
+    color: #442d20;
+    font: 500 clamp(2.7rem, 6vw, 5rem)/1 Georgia, serif;
+}
+
+.meetings-intro p:last-child,
+.proposal-section p {
+    line-height: 1.7;
+}
+
+.meeting-room-card {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 28rem;
+    background: #fffdf8;
+}
+
+.meeting-room-card:nth-child(even) {
+    direction: rtl;
+    background: #f0e3d1;
+}
+
+.meeting-room-card > * {
+    direction: ltr;
+}
+
+.meeting-room-card img {
+    width: 100%;
+    height: 100%;
+    min-height: 20rem;
+    object-fit: cover;
+}
+
+.meeting-room-card div {
+    align-self: center;
+    max-width: 40rem;
+    padding: clamp(2rem, 7vw, 5rem);
+}
+
+.meeting-room-card h2,
+.proposal-section h2 {
+    color: #442d20;
+    font: 500 clamp(2rem, 4vw, 3.4rem)/1.1 Georgia, serif;
+}
+
+.meeting-room-card p {
+    line-height: 1.7;
+}
+
+.meeting-room-card table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.meeting-room-card caption {
+    padding: .7rem 0;
+    text-align: left;
+    font-weight: 700;
+}
+
+.meeting-room-card th,
+.meeting-room-card td {
+    border: 1px solid #cdbda9;
+    padding: .65rem;
+    text-align: left;
+}
+
+.proposal-section {
+    display: grid;
+    grid-template-columns: .8fr 1.2fr;
+    gap: clamp(2rem, 7vw, 7rem);
+    padding: clamp(3rem, 8vw, 7rem) max(1.5rem, calc((100% - 70rem) / 2));
+    background: #fffdf8;
+}
+
+.proposal-section form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+.proposal-section label {
+    display: grid;
+    gap: .35rem;
+    font-weight: 700;
+}
+
+.proposal-section input,
+.proposal-section textarea {
+    width: 100%;
+    border: 1px solid #bfae9a;
+    padding: .75rem;
+    font: inherit;
+}
+
+.proposal-section textarea {
+    min-height: 8rem;
+    resize: vertical;
+}
+
+.proposal-section .wide-field,
+.proposal-section button,
+.proposal-section .form-status {
+    grid-column: 1 / -1;
+}
+
+.proposal-section button {
+    justify-self: start;
+    border: 0;
+    padding: .85rem 1.2rem;
+    background: #442d20;
+    color: #fff;
+    font-weight: 700;
+}
+
+@media (max-width: 850px) {
+    .meeting-room-card,
+    .meeting-room-card:nth-child(even),
+    .proposal-section {
+        grid-template-columns: 1fr;
+        direction: ltr;
+    }
+
+    .proposal-section form {
+        grid-template-columns: 1fr;
+    }
+
+    .proposal-section .wide-field,
+    .proposal-section button,
+    .proposal-section .form-status {
+        grid-column: auto;
+    }
+}

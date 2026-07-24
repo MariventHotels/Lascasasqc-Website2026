@@ -1,0 +1,101 @@
+.search-page {
+    min-height: 65vh;
+    background: #fcf8f1;
+}
+
+.search-intro {
+    max-width: 58rem;
+    margin: auto;
+    padding: clamp(5rem, 12vw, 10rem) 1.5rem 4rem;
+    text-align: center;
+}
+
+.search-intro h1 {
+    margin: .35rem 0 2rem;
+    color: #442d20;
+    font: 500 clamp(2.6rem, 6vw, 5rem)/1 Georgia, serif;
+}
+
+.search-intro form {
+    max-width: 42rem;
+    margin: auto;
+}
+
+.search-intro label {
+    display: block;
+    margin-bottom: .6rem;
+    font-weight: 700;
+    text-align: left;
+}
+
+.search-intro form div {
+    display: flex;
+    gap: .6rem;
+}
+
+.search-intro input {
+    min-width: 0;
+    flex: 1;
+    padding: .9rem 1rem;
+    border: 1px solid #bfae9a;
+    font: inherit;
+}
+
+.search-intro button {
+    border: 0;
+    padding: .9rem 1.3rem;
+    background: #442d20;
+    color: #fff;
+    font-weight: 700;
+}
+
+.search-results {
+    max-width: 70rem;
+    margin: auto;
+    padding: 0 1.5rem 6rem;
+}
+
+.search-results > h2 {
+    color: #442d20;
+    font: 500 clamp(2rem, 4vw, 3rem)/1.2 Georgia, serif;
+}
+
+.search-results > div {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+}
+
+.search-results article {
+    display: flex;
+    flex-direction: column;
+    padding: 1.5rem;
+    border: 1px solid #deceb9;
+    background: #fffdf8;
+}
+
+.search-results h3 {
+    margin: 0;
+    color: #442d20;
+    font: 500 1.5rem/1.2 Georgia, serif;
+}
+
+.search-results p {
+    line-height: 1.6;
+}
+
+.search-results a {
+    margin-top: auto;
+    color: #8a5137;
+    font-weight: 700;
+}
+
+@media (max-width: 720px) {
+    .search-results > div {
+        grid-template-columns: 1fr;
+    }
+
+    .search-intro form div {
+        flex-direction: column;
+    }
+}

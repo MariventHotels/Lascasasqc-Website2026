@@ -1,0 +1,70 @@
+.site-loader {
+  position: fixed;
+  inset: 0;
+  background: black;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  z-index: 99999;
+}
+
+.loader-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.site-loader-logo {
+  width: 100px;
+  max-width: 50vw;
+
+  animation: logoPulse 1.8s ease-in-out infinite;
+}
+
+.loader-progress {
+  width: 100px;
+  height: 1px;
+
+  margin-top: 18px;
+
+  background: rgba(120, 70, 35, 0.15);
+  overflow: hidden;
+}
+
+.loader-progress-fill {
+  height: 100%;
+  width: 0;
+
+  background: #8b5a2b;
+
+  animation: loadingBar .9s linear forwards;
+}
+
+@keyframes loadingBar {
+  from {
+    width: 0%;
+  }
+
+  to {
+    width: 100%;
+  }
+}
+
+@keyframes logoPulse {
+  0% {
+    opacity: .4;
+    transform: scale(.96);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  100% {
+    opacity: .4;
+    transform: scale(.96);
+  }
+}

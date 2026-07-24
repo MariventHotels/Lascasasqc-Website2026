@@ -1,0 +1,29 @@
+@font-face {
+  font-family: "Junius";
+  src: url("/fonts/JuniusStandard/junisrg_.ttf") format("truetype");
+  font-weight: 400;
+}
+
+@font-face {
+  font-family: "Junius";
+  src: url("/fonts/JuniusStandard/junisb__.ttf") format("truetype");
+  font-weight: 700;
+}
+
+@font-face {
+  font-family: "Junius";
+  src: url("/fonts/JuniusStandard/junisi__.ttf") format("truetype");
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "Futura";
+  src: url("/fonts/Futura/FuturaStdMedium.otf") format("opentype");
+  font-weight: 500;
+}
+
+@font-face {
+  font-family: "Futura";
+  src: url("/fonts/Futura/FuturaStdBold.otf") format("opentype");
+  font-weight: 700;
+}

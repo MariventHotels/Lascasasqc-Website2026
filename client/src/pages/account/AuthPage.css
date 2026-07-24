@@ -1,0 +1,81 @@
+.auth-page {
+    display: grid;
+    min-height: 65vh;
+    place-items: center;
+    padding: 4rem 1.5rem;
+    background: #fcf8f1;
+}
+
+.auth-page section {
+    width: min(100%, 31rem);
+    padding: clamp(2rem, 6vw, 4rem);
+    border: 1px solid #deceb9;
+    background: #fffdf8;
+    box-shadow: 0 16px 36px rgba(58, 37, 23, .09);
+}
+
+.auth-page h1 {
+    margin: .35rem 0 1.8rem;
+    color: #442d20;
+    font: 500 clamp(2.5rem, 5vw, 4rem)/1 Georgia, serif;
+}
+
+.auth-page form {
+    display: grid;
+    gap: 1rem;
+}
+
+.auth-page label {
+    display: grid;
+    gap: .4rem;
+    font-weight: 700;
+}
+
+.auth-page input {
+    width: 100%;
+    border: 1px solid #bfae9a;
+    padding: .8rem;
+    font: inherit;
+}
+
+.auth-page .checkbox-label {
+    display: flex;
+    align-items: center;
+    font-size: .9rem;
+    font-weight: 400;
+}
+
+.auth-page .checkbox-label input {
+    width: auto;
+}
+
+.auth-page button {
+    border: 0;
+    padding: .9rem 1.2rem;
+    background: #442d20;
+    color: #fff;
+    font-weight: 700;
+}
+
+.auth-page .auth-links {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    margin: 1.5rem 0 0;
+}
+
+.auth-page a {
+    color: #8a5137;
+    font-weight: 700;
+}
+
+.auth-page .form-status {
+    margin: 0;
+    line-height: 1.5;
+}
+
+@media (max-width: 450px) {
+    .auth-page .auth-links {
+        flex-direction: column;
+    }
+}

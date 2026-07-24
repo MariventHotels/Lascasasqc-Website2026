@@ -1,0 +1,149 @@
+.activities-page {
+background: #fcf8f1;
+}
+
+.activities-intro {
+max-width: 50rem;
+margin: auto;
+padding: 5rem 1.5rem 3rem;
+text-align: center;
+}
+
+.activities-intro h1 {
+font: 500 clamp(2.5rem, 6vw, 4.8rem) / 1 Georgia, serif;
+color: #442d20;
+}
+
+.activities-intro p:last-child {
+font-size: 1.1rem;
+line-height: 1.65;
+}
+
+.venue-grid {
+display: grid;
+grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.venue-card {
+display: grid;
+grid-template-columns: 1fr 1fr;
+min-height: 25rem;
+background: #fffdf8;
+}
+
+.venue-card:nth-child(even) {
+direction: rtl;
+}
+
+.venue-card > * {
+direction: ltr;
+}
+
+.venue-card img {
+width: 100%;
+height: 100%;
+min-height: 20rem;
+object-fit: cover;
+}
+
+.venue-card div {
+align-self: center;
+padding: clamp(2rem, 5vw, 4.5rem);
+}
+
+.venue-card h2,
+.inquiry-section h2 {
+color: #442d20;
+font: 500 clamp(1.8rem, 3vw, 3rem) / 1.1 Georgia, serif;
+}
+
+.venue-card p {
+line-height: 1.7;
+}
+
+.venue-card a {
+color: #8a5137;
+font-weight: 700;
+}
+
+.inquiry-section {
+display: grid;
+grid-template-columns: 0.8fr 1.2fr;
+gap: clamp(2rem, 7vw, 7rem);
+padding: clamp(3rem, 8vw, 7rem) max(1.5rem, calc((100% - 70rem) / 2));
+background: #f0e3d1;
+}
+
+.inquiry-section p {
+line-height: 1.7;
+}
+
+.form-grid {
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 1rem;
+}
+
+.form-grid label {
+display: grid;
+gap: 0.35rem;
+font-weight: 700;
+}
+
+.form-grid input,
+.form-grid select {
+width: 100%;
+border: 1px solid #bfae9a;
+border-radius: 0;
+padding: 0.75rem;
+background: #fff;
+font: inherit;
+}
+
+.field-error {
+color: #a11b1b;
+font-size: 0.85rem;
+font-weight: 400;
+}
+
+.inquiry-section button {
+margin-top: 1.25rem;
+border: 0;
+padding: 0.85rem 1.3rem;
+background: #442d20;
+color: #fff;
+font-weight: 700;
+}
+
+.inquiry-section button:disabled {
+opacity: 0.7;
+}
+
+.form-status {
+font-weight: 700;
+}
+
+.form-status:not(:empty) {
+margin: 1rem 0 0;
+}
+
+@media (max-width: 900px) {
+    .venue-grid,
+    .inquiry-section {
+        grid-template-columns: 1fr;
+    }
+
+    .venue-card,
+    .venue-card:nth-child(even) {
+        grid-template-columns: 1fr;
+        direction: ltr;
+    }
+
+    .venue-card img {
+        max-height: 25rem;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+}

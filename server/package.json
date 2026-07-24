@@ -1,0 +1,19 @@
+{
+  "name": "lascasasqc-server",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": { "dev": "node --watch src/server.js", "start": "node src/server.js" },
+  "dependencies": {
+    "cookie-parser": "latest",
+    "cors": "latest",
+    "dotenv": "latest",
+    "express": "latest",
+    "express-rate-limit": "latest",
+    "helmet": "latest",
+    "nodemailer": "latest",
+    "bcryptjs": "latest",
+    "jsonwebtoken": "latest",
+    "pg": "latest"
+  }
+}

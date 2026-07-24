@@ -1,0 +1,14 @@
+import { Helmet } from 'react-helmet-async';
+import './styles/NewsPage.css';
+
+const archivedStories = [
+  { image: '/news/1.jpg', title: 'Creating timeless and noteworthy events', paragraphs: ['Las Casas Filipinas de Acuzar - Quezon City is a heritage haven along Roosevelt Avenue, minutes from the city center while offering guests a sense of stepping into another era.', 'Its eclectic styles, rustic charm, intricate details, and elaborate patterns make it a fitting venue for intimate weddings, gatherings, and celebrations.'] },
+  { image: '/news/2.jpg', title: 'Spaces for meaningful gatherings', paragraphs: ['The preserved article describes manicured lawns, a plaza surrounded by replicated archival houses, and a chapel inspired by the 19th-century Pinaglabanan Church in San Juan.', 'Availability, capacity, and pricing from the legacy article are not presented as current information and must be verified directly with the team.'] },
+  { image: '/news/3.jpg', title: 'Historical retreat', paragraphs: ['The property brings together casas associated with Manila, Binondo, Intramuros, Pangasinan, and Iloilo, inviting visitors to discover stories preserved in each structure.', 'After exploring, guests can continue the experience through the property’s dining offerings.'] },
+];
+
+function NewsPage() {
+  return <article className="news-page"><Helmet><title>Press | Las Casas Quezon City</title><meta name="description" content="Read archived press stories and contact the Las Casas Heritage Collection press team." /><meta property="og:title" content="Press | Las Casas Quezon City" /><meta property="og:description" content="Archived press stories from Las Casas Quezon City." /><meta property="og:type" content="website" /><meta name="twitter:card" content="summary_large_image" /></Helmet><header className="news-intro"><p className="eyebrow">Press and media</p><h1>Press</h1><p>Explore the preserved press archive for Las Casas Quezon City.</p><p className="archive-notice">These are archived stories reconstructed from the legacy site. They are not a current news feed.</p><h2>Media inquiries</h2><p><a href="mailto:pressroom@lascasasfilipinas.com">pressroom@lascasasfilipinas.com</a></p></header><section className="archived-story-list" aria-label="Archived press stories">{archivedStories.map((story) => <article className="archived-story" key={story.title}><img src={story.image} alt="Las Casas Quezon City" width="1200" height="800" loading="lazy" /><div><p className="eyebrow">Archived feature</p><h2>{story.title}</h2>{story.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</div></article>)}</section>{/* TODO(verify against live site): rebuild a press CMS or import the missing ViewBag.model records before representing this page as current news. Verify the press contact address. */}</article>;
+}
+
+export default NewsPage;

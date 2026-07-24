@@ -1,0 +1,457 @@
+.home-hero {
+  position: relative;
+  display: grid;
+  min-height: min(86vh, 56rem);
+  place-items: center;
+  overflow: hidden;
+  background: #2c2119;
+}
+.home-hero-images {
+  position: absolute;
+  inset: 0;
+}
+.home-hero-images img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  animation: home-fade 30s infinite;
+  will-change: opacity;
+}
+.home-hero-images img:nth-child(2) { animation-delay: 6s; }
+.home-hero-images img:nth-child(3) { animation-delay: 12s; }
+.home-hero-images img:nth-child(4) {
+  animation-delay: 18s;
+}
+.home-hero-images img:nth-child(5) {
+  animation-delay: 24s;
+}
+.home-hero-images::after {
+  display: none;
+}
+.home-hero-content {
+  position: relative;
+  max-width: 52rem;
+  padding: 3rem 1.5rem;
+  color: #fff;
+  text-align: center;
+  text-shadow: 0 2px 20px rgba(0,0,0,.48);
+}
+.home-hero-content img {
+  width: min(370px, 75vw);
+  height: auto;
+  filter: brightness(0) invert(1);
+}
+.home-hero-content h1 {
+  margin: 1.4rem 0 .8rem;
+  font: 500 clamp(2.8rem, 7vw, 6rem)/.98 Georgia, serif;
+}
+.home-hero-content p {
+  font-size: clamp(1rem, 2vw, 1.25rem);
+}
+.home-hero-content a, .home-wedding-feature a, .home-cta a {
+  display: inline-block;
+  margin-top: 1rem;
+  padding: .85rem 1.25rem;
+  background: #fff;
+  color: #442d20;
+  font-weight: 700;
+  text-decoration: none;
+  text-shadow: none;
+}
+.home-intro {
+  max-width: 48rem;
+  margin: auto;
+  padding: clamp(4rem, 9vw, 8rem) 1.5rem;
+  text-align: center;
+}
+.home-intro h2, .home-wedding-feature h2, .home-dining h2, .home-cta h2 {
+  margin: .35rem 0 1rem;
+  color: #442d20;
+  font-family: "Junius", serif;
+  
+}
+.home-intro p:last-child { line-height: 1.7; }
+.service-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+
+
+
+/* Wedding Floating Ads */
+.hero-floating-card {
+  position: absolute;
+  left: 10px;
+  bottom: 30px;
+
+  width: 420px;
+  height: 200px;
+
+  display: flex;
+  overflow: hidden;
+
+  background: #c7511b;
+  z-index: 100;
+
+  will-change: transform;
+
+  animation: slideInWedding .8s ease-out forwards;
+}
+
+/* Image */
+.hero-floating-card img {
+  width: 34%;
+  height: 100%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+/* Content */
+.hero-floating-content {
+  flex: 1;
+  padding: 22px 20px 18px;
+
+  display: flex;
+  flex-direction: column;
+}
+
+/* Title */
+.hero-floating-content h3 {
+  margin: 0 0 10px;
+
+  color: white;
+
+  font-family: "Junius", serif;
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1.1;
+
+  text-transform: uppercase;
+}
+
+/* Description */
+.hero-floating-content p {
+  margin: 0 0 16px;
+
+  color: white;
+
+  font-family: "Futura", sans-serif;
+  font-size: 11px;
+  line-height: 1.5;
+
+  max-width: 180px;
+}
+
+/* Learn More button */
+.hero-floating-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width: fit-content;
+
+  background: white;
+  color: #a64f1a;
+
+  text-decoration: none;
+
+  font-family: "Futura", sans-serif;
+  font-size: 13px;
+
+  padding: 10px 16px;
+
+  transition: all 0.25s ease;
+}
+
+.hero-floating-btn:hover {
+  transform: translateY(-2px);
+}
+
+.floating-card-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+
+  border: none;
+  background: transparent;
+
+  color: white;
+  font-size: 22px;
+  line-height: 1;
+
+  cursor: pointer;
+  z-index: 30;
+
+  padding: 0;
+
+  transition: transform 0.25s ease,
+              color 0.25s ease;
+}
+
+.floating-card-close:hover {
+  transform: scale(1.4);
+}
+
+.floating-card-close:focus {
+  outline: none;
+}
+
+@keyframes slideInWedding {
+  from {
+    opacity: 0;
+    transform: translateX(-120%);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+@media (max-width: 768px) {
+  .hero-floating-card {
+    width: 320px;
+    height: 140px;
+
+    left: 15px;
+    bottom: 15px;
+  }
+
+  .hero-floating-content p {
+    font-size: 12px;
+  }
+}
+/* ----Wedding Floating ads Ends--- */
+
+
+/* ----FEATURED PROMOS-- */
+.home-promos {
+  padding: 10px 20px 50px 20px;
+  background: #f7f0e8;
+}
+
+.home-promos-header {
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto 10px;
+}
+
+.home-promos-header h2 {
+  font-family: "Junius", serif;
+  font-size: 45px;
+  font-weight: 700;
+  color: #3d2618;
+  margin: 0px 0 20px;
+}
+
+.home-promos-header p:last-child {
+  font-family: "Futura", sans-serif;
+  color: #5b4a3f;
+  line-height: 1.8;
+  font-size: 16px;
+}
+
+.featured-offers{
+  font-family: "Futura", sans-serif ; 
+  font-size: 20px ;
+  margin-bottom: 10px;
+}
+.promo-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+  max-width: 1300px;
+  margin: auto;
+}
+
+.promo-card {
+  display: block;
+  text-decoration: none;
+  background: white;
+  overflow: hidden;
+
+  box-shadow: 0 10px 30px rgba(0,0,0,.08);
+
+  transition:
+    transform .35s ease,
+    box-shadow .35s ease;
+}
+
+.promo-card:hover {
+  transform: translateY(-8px);
+
+  box-shadow: 0 20px 40px rgba(0,0,0,.15);
+}
+
+.promo-card img {
+  width: 100%;
+  height: 420px;
+  object-fit: cover;
+  object-position: center top;
+
+  transition: transform .5s ease;
+}
+
+.promo-card:hover img {
+  transform: scale(1.08);
+}
+
+.promo-content {
+  padding: 15px 20px 22px;
+  min-height: auto;
+}
+
+.promo-content h3 {
+  font-family: "Junius", serif;
+  font-size: 22px;
+  color: #3d2618;
+  margin-bottom: 12px;
+}
+
+.promo-content p {
+  font-family: "Futura", sans-serif;
+  color: #5b4a3f;
+  line-height: 1.8;
+  font-size: 15px;
+}
+
+@media (max-width: 900px) {
+  .promo-grid {
+    grid-template-columns: 1fr;
+  }
+}
+/* ---FEATURED PROMOS END---*/
+
+
+.service-card {
+  position: relative;
+  display: grid;
+  min-height: 18rem;
+  place-items: end start;
+  overflow: hidden;
+  color: #fff;
+  text-decoration: none;
+  background: #2f221a;
+}
+.service-card img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: .75;
+  transition: transform .45s ease, opacity .45s ease;
+}
+.service-card:hover img {
+  transform: scale(1.07);
+  opacity: .95;
+}
+.service-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent, rgba(0,0,0,.7));
+}
+.service-card span {
+  position: relative;
+  z-index: 1;
+  padding: 1.3rem;
+  font: 500 1.35rem/1.1 Georgia, serif;
+}
+.home-wedding-feature {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 36rem;
+  background: #f0e3d1;
+}
+.home-wedding-feature img {
+  width: 100%;
+  height: 100%;
+  min-height: 24rem;
+  object-fit: cover;
+}
+.home-wedding-feature div {
+  align-self: center;
+  max-width: 38rem;
+  padding: clamp(2rem, 7vw, 6rem);
+}
+.home-wedding-feature p { line-height: 1.75; }
+.home-wedding-feature a {
+  background: #442d20;
+  color: #fff;
+}
+.home-dining {
+  padding: clamp(4rem, 9vw, 8rem) 1.5rem;
+}
+.home-dining header {
+  max-width: 70rem;
+  margin: 0 auto 2rem;
+  text-align: center;
+}
+.dining-highlight-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  max-width: 70rem;
+  margin: auto;
+  gap: 1.2rem;
+}
+.dining-highlight-grid a {
+  position: relative;
+  min-height: 24rem;
+  overflow: hidden;
+  color: #fff;
+  text-decoration: none;
+  background: #2f221a;
+}
+.dining-highlight-grid img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  position: absolute;
+  inset: 0;
+  opacity: .78;
+  transition: transform .4s ease;
+}
+.dining-highlight-grid a:hover img {
+  transform: scale(1.06);
+}
+.dining-highlight-grid span {
+  position: absolute;
+  z-index: 1;
+  left: 1.2rem;
+  bottom: 1.2rem;
+  font: 500 1.45rem/1.1 Georgia, serif;
+  text-shadow: 0 2px 10px #000;
+}
+.home-cta {
+  padding: clamp(4rem, 9vw, 8rem) 1.5rem;
+  background: #442d20;
+  color: #fff;
+  text-align: center;
+}
+.home-cta h2 { color: #fff; }
+.home-cta a { color: #442d20; }
+
+@keyframes home-fade {
+  0%, 15% {
+    opacity: 1;
+  }
+
+  20%, 100% {
+    opacity: 0;
+  }
+}
+
+@media (max-width: 900px) {
+  .service-grid { grid-template-columns: repeat(2, 1fr); }
+  .home-wedding-feature { grid-template-columns: 1fr; }
+  .dining-highlight-grid { grid-template-columns: 1fr; }
+  .dining-highlight-grid a { min-height: 20rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-hero-images img { animation: none; }
+  .home-hero-images img:not(:first-child) { display: none; }
+}
