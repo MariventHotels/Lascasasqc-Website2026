@@ -1,18 +1,49 @@
 import crypto from 'node:crypto';
 
-// This issues a same-site double-submit token. Future POST routes must require the matching header.
+const csrfTokenPattern = /^[a-f0-9]{64}$/;
+
+// Issue a CSRF token
 export function issueCsrfToken(req, res) {
   const token = crypto.randomBytes(32).toString('hex');
-  res.cookie('csrfToken', token, { httpOnly: false, sameSite: 'strict', secure: process.env.NODE_ENV === 'production' });
-  res.status(200).json({ csrfToken: token });
+
+  res.set('Cache-Control', 'no-store');
+
+  res.cookie('csrfToken', token, {
+    httpOnly: false,
+    sameSite: 'strict',
+    secure: process.env.NODE_ENV === 'production',
+    path: '/',
+  });
+
+  return res.status(200).json({
+    csrfToken: token,
+  });
 }
 
-// This middleware blocks cross-site form submissions before their handlers receive any data.
+// Validate CSRF token
 export function requireCsrf(req, res, next) {
-  const cookieToken = req.cookies.csrfToken;
+  const cookieToken = req.cookies?.csrfToken;
   const headerToken = req.get('x-csrf-token');
-  if (!cookieToken || !headerToken || cookieToken.length !== headerToken.length || !crypto.timingSafeEqual(Buffer.from(cookieToken), Buffer.from(headerToken))) {
-    return res.status(403).json({ message: 'Invalid request token.' });
+
+  if (
+    typeof cookieToken !== 'string' ||
+    typeof headerToken !== 'string' ||
+    !csrfTokenPattern.test(cookieToken) ||
+    !csrfTokenPattern.test(headerToken)
+  ) {
+    return res.status(403).json({
+      message: 'Invalid request token.',
+    });
   }
+
+  const cookieBuffer = Buffer.from(cookieToken, 'hex');
+  const headerBuffer = Buffer.from(headerToken, 'hex');
+
+  if (!crypto.timingSafeEqual(cookieBuffer, headerBuffer)) {
+    return res.status(403).json({
+      message: 'Invalid request token.',
+    });
+  }
+
   return next();
 }

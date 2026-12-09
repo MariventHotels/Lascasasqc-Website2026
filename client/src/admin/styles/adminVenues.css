@@ -1,0 +1,243 @@
+/* Venue management buttons */
+
+.lcqc-venue-primary,
+.lcqc-venue-secondary,
+.lcqc-venue-deactivate {
+  padding: 11px 17px;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.lcqc-venue-primary {
+  background: #293b31;
+  color: white;
+}
+
+.lcqc-venue-primary:hover:not(:disabled) {
+  background: #405448;
+}
+
+.lcqc-venue-secondary {
+  background: white;
+  border-color: #c9cec7;
+  color: #293b31;
+}
+
+.lcqc-venue-secondary:hover:not(:disabled) {
+  background: #f0f1ed;
+}
+
+.lcqc-venue-deactivate {
+  background: #fff5f3;
+  border-color: #e4c1bb;
+  color: #a34b40;
+}
+
+.lcqc-venues button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* Search */
+
+.lcqc-venue-search {
+  margin-bottom: 20px;
+}
+
+.lcqc-venue-search input {
+  width: 100%;
+  padding: 14px 16px;
+  border: 1px solid #dedbd3;
+  border-radius: 5px;
+  background: white;
+  color: #293b31;
+  font: inherit;
+  font-size: 14px;
+}
+
+/* Venue form */
+
+.lcqc-venue-form-panel {
+  margin-bottom: 24px;
+  padding: 28px;
+  border: 1px solid #e0ddd4;
+  border-radius: 7px;
+  background: white;
+}
+
+.lcqc-venue-form-panel h2 {
+  margin: 0 0 10px;
+  font-family: Georgia, serif;
+  font-size: 25px;
+  font-weight: 400;
+}
+
+.lcqc-venue-form-panel > p {
+  margin-bottom: 25px;
+  color: #77766e;
+  font-size: 13px;
+}
+
+.lcqc-venue-form-panel fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.lcqc-venue-form-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 22px;
+}
+
+.lcqc-venue-full {
+  grid-column: 1 / -1;
+}
+
+.lcqc-venue-field label {
+  display: block;
+  margin-bottom: 9px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.lcqc-venue-field input,
+.lcqc-venue-field textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #d5d0c6;
+  border-radius: 5px;
+  background: #fffdf9;
+  color: #293b31;
+  font: inherit;
+  font-size: 14px;
+}
+
+.lcqc-venue-field textarea {
+  resize: vertical;
+}
+
+.lcqc-venue-field input:focus,
+.lcqc-venue-field textarea:focus,
+.lcqc-venue-search input:focus {
+  outline: 2px solid #94784d33;
+  border-color: #94784d;
+}
+
+.lcqc-venue-field small {
+  display: block;
+  margin-top: 8px;
+  color: #88857d;
+  font-size: 11px;
+}
+
+.lcqc-venue-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 26px;
+}
+
+/* Table */
+
+.lcqc-venue-name {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.lcqc-venue-name small {
+  color: #88857d;
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+
+.lcqc-venue-status {
+  display: inline-block;
+  padding: 6px 10px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.lcqc-venue-status.is-active {
+  background: #e6f2e8;
+  color: #32633d;
+}
+
+.lcqc-venue-status.is-inactive {
+  background: #efefed;
+  color: #686b66;
+}
+
+.lcqc-venue-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.lcqc-venue-actions button {
+  padding: 8px 12px;
+  font-size: 12px;
+}
+
+.lcqc-venue-count {
+  margin: 20px 0 0;
+  color: #88857d;
+  font-size: 12px;
+}
+
+/* Feedback messages */
+
+.lcqc-venue-success,
+.lcqc-venue-error {
+  margin-bottom: 20px;
+  padding: 14px 16px;
+  border: 1px solid;
+  border-radius: 5px;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.lcqc-venue-success {
+  background: #edf5ed;
+  border-color: #c5dbc7;
+  color: #32633d;
+}
+
+.lcqc-venue-error {
+  background: #fff1f1;
+  border-color: #e4b8b8;
+  color: #963939;
+}
+
+.lcqc-venue-error button {
+  margin-left: 12px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* Mobile */
+
+@media (max-width: 768px) {
+  .lcqc-venue-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .lcqc-venue-form-panel {
+    padding: 20px;
+  }
+
+  .lcqc-venue-form-actions {
+    flex-wrap: wrap;
+  }
+}

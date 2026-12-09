@@ -1,6 +1,11 @@
-import { Routes, Route } from 'react-router-dom';
+import {
+  Routes,
+  Route,
+  useLocation,
+} from 'react-router-dom';
 import { useEffect, useState } from 'react';
 import Loader from '../components/Loader.jsx';
+import AdminRoutes from '../admin/AdminRoutes.jsx';
 
 import SiteShell from '../components/layout/SiteShell.jsx';
 import ErrorBoundary from '../components/ui/ErrorBoundary.jsx';
@@ -32,6 +37,11 @@ import LegacyInfoPage from '../pages/home/LegacyInfoPage.jsx';
 import { publicPages, accountPages } from './routes.js';
 
 function App() {
+  const location = useLocation();
+
+const isAdminRoute = /^\/admin(?:\/|$)/i.test(
+  location.pathname
+);
   // FOR LOADING 
    const [loading, setLoading] = useState(true);
 
@@ -42,6 +52,19 @@ function App() {
 
     return () => clearTimeout(timer);
   }, []);
+
+  if (isAdminRoute) {
+  return (
+    <ErrorBoundary>
+      <Routes>
+        <Route
+          path="/admin/*"
+          element={<AdminRoutes />}
+        />
+      </Routes>
+    </ErrorBoundary>
+  );
+}
 
   if (loading) {
     return <Loader />;

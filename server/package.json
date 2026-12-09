@@ -3,17 +3,21 @@
   "private": true,
   "version": "0.1.0",
   "type": "module",
-  "scripts": { "dev": "node --watch src/server.js", "start": "node src/server.js" },
+  "scripts": {
+    "dev": "node --watch src/server.js",
+    "start": "node src/server.js"
+  },
   "dependencies": {
+    "@supabase/supabase-js": "2.120.0",
+    "bcryptjs": "latest",
     "cookie-parser": "latest",
     "cors": "latest",
     "dotenv": "latest",
     "express": "latest",
     "express-rate-limit": "latest",
     "helmet": "latest",
-    "nodemailer": "latest",
-    "bcryptjs": "latest",
     "jsonwebtoken": "latest",
+    "nodemailer": "10.6.3",
     "pg": "latest"
   }
 }

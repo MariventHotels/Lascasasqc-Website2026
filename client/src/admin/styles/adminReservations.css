@@ -1,0 +1,221 @@
+
+.lcqc-reservations-page {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  min-width: 0;
+}
+
+.lcqc-reservation-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.lcqc-reservation-metric {
+  background: #fff;
+  border: 1px solid #e4e5df;
+  border-radius: 10px;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.lcqc-reservation-metric span {
+  color: #777c73;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.lcqc-reservation-metric strong {
+  color: #293b31;
+  font-size: 32px;
+  font-weight: 600;
+}
+
+.lcqc-reservation-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.lcqc-reservation-description {
+  font-size: 13px;
+  line-height: 1.6;
+  color: #73796f;
+}
+
+.lcqc-reservation-filters {
+  display: grid;
+  grid-template-columns: 2fr repeat(2, 1fr);
+  gap: 12px;
+  margin: 18px 0;
+}
+
+.lcqc-reservation-filters input,
+.lcqc-reservation-filters select {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  border: 1px solid #dcded6;
+  border-radius: 6px;
+  padding: 11px 12px;
+  background: #fff;
+  color: #293b31;
+  font: inherit;
+  font-size: 13px;
+}
+
+.lcqc-reservation-reference {
+  display: block;
+  color: #7c8178;
+  font-size: 11px;
+  margin-top: 5px;
+  overflow-wrap: anywhere;
+}
+
+.lcqc-reservation-status {
+  display: inline-block;
+  padding: 6px 10px;
+  border-radius: 5px;
+  background: #f0f1ee;
+  color: #5e645c;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.lcqc-reservation-status.pending_approval {
+  background: #fff3d8;
+  color: #8b620c;
+}
+
+.lcqc-reservation-status.pending_payment {
+  background: #eaf0fc;
+  color: #365b9c;
+}
+
+.lcqc-reservation-status.confirmed {
+  background: #e3f3e8;
+  color: #28683e;
+}
+
+.lcqc-reservation-status.completed {
+  background: #e6eee9;
+  color: #3f6150;
+}
+
+.lcqc-reservation-status.declined,
+.lcqc-reservation-status.cancelled {
+  background: #fce8e8;
+  color: #a33d3d;
+}
+
+.lcqc-reservation-detail-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.lcqc-reservation-detail-heading p {
+  color: #777c73;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.lcqc-reservation-details {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  margin: 24px 0;
+}
+
+.lcqc-reservation-details > div {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.lcqc-reservation-details span {
+  color: #777c73;
+  font-size: 12px;
+}
+
+.lcqc-reservation-details strong {
+  color: #293b31;
+  font-size: 14px;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.lcqc-reservation-danger {
+  border: 1px solid #bd5656;
+  background: #fff;
+  color: #a33d3d;
+  border-radius: 6px;
+  padding: 10px 16px;
+  font: inherit;
+  cursor: pointer;
+}
+
+.lcqc-reservation-danger:hover {
+  background: #fff0f0;
+}
+
+.lcqc-reservation-danger:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.lcqc-reservation-message {
+  padding: 14px 18px;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+.lcqc-reservation-message.error {
+  background: #fce8e8;
+  color: #a33d3d;
+}
+
+.lcqc-reservation-message.success {
+  background: #e3f3e8;
+  color: #28683e;
+}
+
+.lcqc-reservations-page h3 {
+  font-size: 16px;
+  color: #293b31;
+  margin: 24px 0 16px;
+}
+
+@media (max-width: 1100px) {
+  .lcqc-reservation-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .lcqc-reservation-filters,
+  .lcqc-reservation-details {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .lcqc-reservation-filters,
+  .lcqc-reservation-details {
+    grid-template-columns: 1fr;
+  }
+
+  .lcqc-reservation-metric {
+    padding: 16px;
+  }
+
+  .lcqc-reservation-metric strong {
+    font-size: 25px;
+  }
+}
