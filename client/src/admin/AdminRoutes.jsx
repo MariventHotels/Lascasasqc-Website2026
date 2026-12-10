@@ -1,21 +1,16 @@
-import {
-  Routes,
-  Route,
-  Navigate,
-} from 'react-router-dom';
+import { Routes, Route, Navigate } from "react-router-dom";
 
-import {
-  AdminAuthProvider,
-} from './context/AdminAuthContext.jsx';
+import { AdminAuthProvider } from "./context/AdminAuthContext.jsx";
 
-import ProtectedRoute from './components/ProtectedRoute.jsx';
-import AdminLayout from './layouts/AdminLayout.jsx';
-import AdminLoginPage from './pages/AdminLoginPage.jsx';
-import AdminDashboardPage from './pages/AdminDashboardPage.jsx';
-import AdminVenuesPage from './pages/AdminVenuesPage.jsx';
-import AdminSettingsPage from './pages/AdminSettingsPage.jsx';
-import AdminSchedulingPage from './pages/AdminSchedulingPage.jsx';
-import AdminReservationsPage from './pages/AdminReservationsPage.jsx';
+import ProtectedRoute from "./components/ProtectedRoute.jsx";
+import AdminLayout from "./layouts/AdminLayout.jsx";
+import AdminLoginPage from "./pages/AdminLoginPage.jsx";
+import AdminDashboardPage from "./pages/AdminDashboardPage.jsx";
+import AdminVenuesPage from "./pages/AdminVenuesPage.jsx";
+import AdminSettingsPage from "./pages/AdminSettingsPage.jsx";
+import AdminSchedulingPage from "./pages/AdminSchedulingPage.jsx";
+import AdminReservationsPage from "./pages/AdminReservationsPage.jsx";
+import AdminExperiencesPage from "./pages/AdminExperiencesPage";
 
 function ComingSoon({ title }) {
   return (
@@ -30,36 +25,19 @@ export default function AdminRoutes() {
   return (
     <AdminAuthProvider>
       <Routes>
-
-        <Route
-          path="login"
-          element={<AdminLoginPage />}
-        />
+        <Route path="login" element={<AdminLoginPage />} />
 
         <Route element={<ProtectedRoute />}>
-
           <Route element={<AdminLayout />}>
+            <Route index element={<Navigate to="dashboard" replace />} />
 
-            <Route
-              index
-              element={<Navigate to="dashboard" replace />}
-            />
+            <Route path="dashboard" element={<AdminDashboardPage />} />
 
-            <Route
-              path="dashboard"
-              element={<AdminDashboardPage />}
-            />
-
-            <Route
-  path="reservations"
-  element={<AdminReservationsPage />}
-/>
+            <Route path="reservations" element={<AdminReservationsPage />} />
 
             <Route
               element={
-                <ProtectedRoute
-                  allowedRoles={['super_admin', 'admin']}
-                />
+                <ProtectedRoute allowedRoles={["super_admin", "admin"]} />
               }
             >
               <Route
@@ -67,33 +45,23 @@ export default function AdminRoutes() {
                 element={<ComingSoon title="Payments" />}
               />
 
-              <Route
-  path="venues"
-  element={<AdminVenuesPage />}
-/>
+              <Route path="venues" element={<AdminVenuesPage />} />
 
-             <Route
-  path="time-slots"
-  element={<AdminSchedulingPage type="time-slots" />}
-/>
+              <Route path="experiences" element={<AdminExperiencesPage />} />
 
-<Route
-  path="blocked-dates"
-  element={<AdminSchedulingPage type="blocked-dates" />}
-/>
               <Route
-  path="settings"
-  element={<AdminSettingsPage />}
-/>
+                path="time-slots"
+                element={<AdminSchedulingPage type="time-slots" />}
+              />
+
+              <Route
+                path="blocked-dates"
+                element={<AdminSchedulingPage type="blocked-dates" />}
+              />
+              <Route path="settings" element={<AdminSettingsPage />} />
             </Route>
 
-            <Route
-              element={
-                <ProtectedRoute
-                  allowedRoles={['super_admin']}
-                />
-              }
-            >
+            <Route element={<ProtectedRoute allowedRoles={["super_admin"]} />}>
               <Route
                 path="accounts"
                 element={<ComingSoon title="Admin Accounts" />}
@@ -104,16 +72,10 @@ export default function AdminRoutes() {
                 element={<ComingSoon title="Activity Logs" />}
               />
             </Route>
-
           </Route>
-
         </Route>
 
-        <Route
-          path="*"
-          element={<Navigate to="/admin" replace />}
-        />
-
+        <Route path="*" element={<Navigate to="/admin" replace />} />
       </Routes>
     </AdminAuthProvider>
   );

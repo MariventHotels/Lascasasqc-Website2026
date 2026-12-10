@@ -1,0 +1,171 @@
+
+.lcqc-customer-page {
+  min-height: 85vh;
+  background: #f3f0e8;
+  color: #26392e;
+  padding-bottom: 70px;
+}
+
+.lcqc-customer-brand {
+  background: #26392e;
+  color: #fff;
+  padding: 65px 20px;
+  text-align: center;
+}
+
+.lcqc-customer-brand span {
+  color: #e7cb91;
+  font-size: 12px;
+  letter-spacing: 4px;
+}
+
+.lcqc-customer-brand h1 {
+  font-family: Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(30px, 5vw, 48px);
+  margin: 18px 0;
+  color: #fff;
+}
+
+.lcqc-customer-card {
+  background: #fff;
+  border: 1px solid #ded9cd;
+  width: calc(100% - 32px);
+  max-width: 480px;
+  margin: 35px auto;
+  padding: 32px;
+  box-sizing: border-box;
+}
+
+.lcqc-customer-card.dashboard {
+  max-width: 900px;
+}
+
+.lcqc-customer-card fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+
+.lcqc-customer-card label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 18px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.lcqc-customer-card input:not([type="checkbox"]) {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #cfcfc7;
+  background: #fff;
+  border-radius: 4px;
+  font: inherit;
+  box-sizing: border-box;
+}
+
+.customer-password {
+  display: flex;
+  gap: 8px;
+}
+
+.customer-password button,
+.customer-dashboard-header button {
+  background: transparent;
+  border: 1px solid #26392e;
+  color: #26392e;
+  padding: 10px 15px;
+  cursor: pointer;
+}
+
+.lcqc-customer-card .customer-checkbox {
+  flex-direction: row;
+  align-items: flex-start;
+  font-weight: 400;
+}
+
+.lcqc-customer-card .customer-primary {
+  display: block;
+  width: 100%;
+  padding: 15px;
+  margin-top: 18px;
+  border: 0;
+  border-radius: 4px;
+  background: #26392e;
+  color: #fff;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  box-sizing: border-box;
+}
+
+.lcqc-customer-card button:disabled {
+  opacity: .6;
+  cursor: not-allowed;
+}
+
+.customer-links {
+  display: grid;
+  gap: 15px;
+  margin-top: 25px;
+  text-align: center;
+  font-size: 14px;
+}
+
+.customer-links a {
+  color: #26392e;
+  text-decoration: underline;
+}
+
+.customer-error,
+.customer-message {
+  padding: 15px;
+  margin-bottom: 20px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.customer-error {
+  background: #fbeaea;
+  color: #922b2b;
+}
+
+.customer-message {
+  background: #e7eee5;
+  color: #26392e;
+}
+
+.customer-dashboard-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.customer-reservation {
+  border: 1px solid #ded9cd;
+  padding: 22px;
+  margin-bottom: 15px;
+}
+
+.customer-reservation h3 {
+  font-family: Georgia, serif;
+  margin: 10px 0;
+}
+
+.customer-reservation strong {
+  display: inline-block;
+  background: #f3f0e8;
+  padding: 8px 12px;
+}
+
+@media (max-width: 600px) {
+  .lcqc-customer-card {
+    padding: 22px;
+  }
+}

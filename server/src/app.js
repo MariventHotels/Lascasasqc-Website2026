@@ -15,6 +15,10 @@ import adminVenuesRouter from './routes/adminVenues.js';
 import adminSettingsRouter from './routes/adminSettings.js';
 import adminSchedulingRouter from './routes/adminScheduling.js';
 import adminReservationsRouter from './routes/adminReservations.js';
+import adminExperiencesRouter from "./routes/adminExperiences.js";
+import publicReservationsRouter from "./routes/publicReservations.js";
+import publicPaymentsRouter from "./routes/publicPayments.js";
+import customerAuthRouter from "./routes/customerAuth.js";
 
 export const app = express();
 
@@ -45,6 +49,16 @@ app.use('/api/admin/venues', adminVenuesRouter);
 app.use('/api/admin/settings', adminSettingsRouter);
 app.use('/api/admin/reservations', adminReservationsRouter);
 app.use('/api/admin', adminSchedulingRouter);
+app.use("/api/admin/experiences", adminExperiencesRouter);
+app.use(
+  "/api/reservations",
+  publicReservationsRouter
+);
+app.use("/api/payments", publicPaymentsRouter);
+app.use(
+  "/api/customer/auth",
+  customerAuthRouter
+);
 
 // Global error handler
 app.use(errorHandler);

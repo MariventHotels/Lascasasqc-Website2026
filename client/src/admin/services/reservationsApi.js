@@ -46,3 +46,22 @@ export function completeReservation(id) {
     csrf: true,
   });
 }
+export function createReservationPaymentLink(id) {
+  return adminRequest(
+    `/reservations/${id}/payment-link`,
+    {
+      method: "POST",
+      csrf: true,
+    }
+  );
+}
+
+export function sendReservationPaymentEmail(id) {
+  return adminRequest(
+    `/reservations/${id}/send-payment-email`,
+    {
+      method: 'POST',
+      csrf: true,
+    }
+  );
+}

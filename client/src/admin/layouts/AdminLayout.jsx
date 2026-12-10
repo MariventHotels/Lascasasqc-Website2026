@@ -1,66 +1,65 @@
-import { useState } from 'react';
-import {
-  NavLink,
-  Outlet,
-  useNavigate,
-} from 'react-router-dom';
+import { useState } from "react";
+import { NavLink, Outlet, useNavigate } from "react-router-dom";
 
-import { Helmet } from 'react-helmet-async';
+import { Helmet } from "react-helmet-async";
 
-import {
-  useAdminAuth,
-} from '../context/AdminAuthContext.jsx';
+import { useAdminAuth } from "../context/AdminAuthContext.jsx";
 
-import '../styles/adminDashboard.css';
+import "../styles/adminDashboard.css";
 
-const allRoles = ['super_admin', 'admin', 'staff'];
-const managementRoles = ['super_admin', 'admin'];
+const allRoles = ["super_admin", "admin", "staff"];
+const managementRoles = ["super_admin", "admin"];
 
 const navigation = [
   {
-    label: 'Dashboard',
-    path: '/admin/dashboard',
+    label: "Dashboard",
+    path: "/admin/dashboard",
     roles: allRoles,
   },
   {
-    label: 'Reservations',
-    path: '/admin/reservations',
+    label: "Reservations",
+    path: "/admin/reservations",
     roles: allRoles,
   },
   {
-    label: 'Payments',
-    path: '/admin/payments',
+    label: "Payments",
+    path: "/admin/payments",
     roles: managementRoles,
   },
   {
-    label: 'Dining Venues',
-    path: '/admin/venues',
+    label: "Dining Venues",
+    path: "/admin/venues",
     roles: managementRoles,
   },
   {
-    label: 'Time Slots',
-    path: '/admin/time-slots',
+    label: "Dining & Experiences",
+    path: "/admin/experiences",
     roles: managementRoles,
   },
   {
-    label: 'Blocked Dates',
-    path: '/admin/blocked-dates',
+    label: "Time Slots",
+    path: "/admin/time-slots",
     roles: managementRoles,
   },
   {
-    label: 'Booking Settings',
-    path: '/admin/settings',
+    label: "Blocked Dates",
+    path: "/admin/blocked-dates",
     roles: managementRoles,
   },
   {
-    label: 'Admin Accounts',
-    path: '/admin/accounts',
-    roles: ['super_admin'],
+    label: "Booking Settings",
+    path: "/admin/settings",
+    roles: managementRoles,
   },
   {
-    label: 'Activity Logs',
-    path: '/admin/activity-logs',
-    roles: ['super_admin'],
+    label: "Admin Accounts",
+    path: "/admin/accounts",
+    roles: ["super_admin"],
+  },
+  {
+    label: "Activity Logs",
+    path: "/admin/activity-logs",
+    roles: ["super_admin"],
   },
 ];
 
@@ -71,28 +70,28 @@ export default function AdminLayout() {
 
   const [menuOpen, setMenuOpen] = useState(false);
   const [signingOut, setSigningOut] = useState(false);
-  const [error, setError] = useState('');
+  const [error, setError] = useState("");
 
   const roleLabel = {
-    super_admin: 'Super Admin',
-    admin: 'Administrator',
-    staff: 'Staff',
+    super_admin: "Super Admin",
+    admin: "Administrator",
+    staff: "Staff",
   }[admin.role];
 
   async function handleLogout() {
     if (signingOut) return;
 
     setSigningOut(true);
-    setError('');
+    setError("");
 
     try {
       await logout();
 
-      navigate('/admin/login', {
+      navigate("/admin/login", {
         replace: true,
       });
     } catch (err) {
-      setError(err.message || 'Unable to sign out.');
+      setError(err.message || "Unable to sign out.");
     } finally {
       setSigningOut(false);
     }
@@ -100,40 +99,29 @@ export default function AdminLayout() {
 
   return (
     <div className="lcqc-admin-shell">
-
       <Helmet>
         <title>Administration | Las Casas Quezon City</title>
         <meta name="robots" content="noindex, nofollow" />
       </Helmet>
 
-      <aside
-        className={`lcqc-admin-sidebar ${
-          menuOpen ? 'is-open' : ''
-        }`}
-      >
+      <aside className={`lcqc-admin-sidebar ${menuOpen ? "is-open" : ""}`}>
         <div className="lcqc-sidebar-brand">
           <span>LAS CASAS</span>
           <small>QUEZON CITY</small>
         </div>
 
-        <div className="lcqc-sidebar-label">
-          Management
-        </div>
+        <div className="lcqc-sidebar-label">Management</div>
 
         <nav aria-label="Admin navigation">
           {navigation
-            .filter((item) =>
-              item.roles.includes(admin.role)
-            )
+            .filter((item) => item.roles.includes(admin.role))
             .map((item) => (
               <NavLink
                 key={item.path}
                 to={item.path}
                 onClick={() => setMenuOpen(false)}
                 className={({ isActive }) =>
-                  `lcqc-sidebar-link ${
-                    isActive ? 'is-active' : ''
-                  }`
+                  `lcqc-sidebar-link ${isActive ? "is-active" : ""}`
                 }
               >
                 {item.label}
@@ -145,12 +133,8 @@ export default function AdminLayout() {
           <strong>{admin.full_name}</strong>
           <small>{roleLabel}</small>
 
-          <button
-            type="button"
-            onClick={handleLogout}
-            disabled={signingOut}
-          >
-            {signingOut ? 'Signing out...' : 'Sign out'}
+          <button type="button" onClick={handleLogout} disabled={signingOut}>
+            {signingOut ? "Signing out..." : "Sign out"}
           </button>
 
           {error && <p role="alert">{error}</p>}
@@ -158,7 +142,6 @@ export default function AdminLayout() {
       </aside>
 
       <div className="lcqc-admin-workspace">
-
         <header className="lcqc-admin-header">
           <button
             type="button"
@@ -178,7 +161,6 @@ export default function AdminLayout() {
         <main className="lcqc-admin-main">
           <Outlet />
         </main>
-
       </div>
     </div>
   );

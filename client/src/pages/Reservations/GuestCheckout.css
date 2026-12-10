@@ -1,0 +1,147 @@
+
+.lcqc-checkout {
+  color: #293b31;
+}
+
+.lcqc-checkout fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+
+.lcqc-checkout-summary {
+  background: #f5f2eb;
+  border-left: 3px solid #a68a58;
+  padding: 18px;
+  margin: 20px 0;
+}
+
+.lcqc-checkout-summary h3 {
+  margin: 0 0 10px;
+}
+
+.lcqc-checkout-summary p {
+  margin: 5px 0;
+}
+
+.lcqc-checkout-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin: 20px 0;
+}
+
+.lcqc-checkout-grid label {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.lcqc-checkout-grid .wide {
+  grid-column: 1 / -1;
+}
+
+.lcqc-checkout-grid input,
+.lcqc-checkout-grid select,
+.lcqc-checkout-grid textarea {
+  width: 100%;
+  min-width: 0;
+  padding: 11px 12px;
+  border: 1px solid #d5d9d0;
+  border-radius: 5px;
+  background: #fff;
+  color: #293b31;
+  font: inherit;
+}
+
+.lcqc-checkout-grid small,
+.lcqc-checkout-muted {
+  font-size: 12px;
+  color: #687269;
+  font-weight: 400;
+}
+
+.lcqc-checkout-terms {
+  background: #f5f2eb;
+  border-radius: 6px;
+  padding: 16px;
+  margin: 20px 0;
+}
+
+.lcqc-checkout-terms h3 {
+  margin-top: 0;
+}
+
+.lcqc-checkout-terms p {
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.lcqc-checkout-checkbox {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 13px;
+  margin: 18px 0;
+  line-height: 1.6;
+}
+
+.lcqc-checkout-checkbox input {
+  accent-color: #293b31;
+  flex-shrink: 0;
+  margin-top: 4px;
+}
+
+.lcqc-checkout-error {
+  background: #fcebea;
+  color: #9b302a;
+  padding: 12px;
+  border-radius: 5px;
+  font-size: 13px;
+}
+
+.lcqc-checkout-success {
+  text-align: center;
+  padding: 15px 0;
+}
+
+.lcqc-checkout-success-icon {
+  display: grid;
+  place-items: center;
+  width: 65px;
+  height: 65px;
+  border-radius: 50%;
+  background: #293b31;
+  color: white;
+  font-size: 30px;
+  margin: 0 auto 20px;
+}
+
+.lcqc-checkout-reference {
+  background: #f5f2eb;
+  border: 1px solid #dedbcf;
+  border-radius: 6px;
+  padding: 20px 12px;
+  margin: 20px 0;
+}
+
+.lcqc-checkout-reference span {
+  display: block;
+  font-size: 12px;
+  margin-bottom: 8px;
+}
+
+.lcqc-checkout-reference strong {
+  display: block;
+  overflow-wrap: anywhere;
+  font-size: 15px;
+}
+
+@media (max-width: 550px) {
+  .lcqc-checkout-grid {
+    grid-template-columns: 1fr;
+  }
+}

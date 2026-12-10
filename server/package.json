@@ -18,6 +18,7 @@
     "helmet": "latest",
     "jsonwebtoken": "latest",
     "nodemailer": "10.6.3",
-    "pg": "latest"
+    "pg": "latest",
+    "resend": "^6.43.1"
   }
 }

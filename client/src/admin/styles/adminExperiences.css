@@ -1,0 +1,310 @@
+
+.lcqc-exp-page {
+  color: #293b31;
+  max-width: 1500px;
+  margin: 0 auto;
+}
+
+.lcqc-exp-page * {
+  box-sizing: border-box;
+}
+
+.lcqc-exp-heading,
+.lcqc-exp-section-heading,
+.lcqc-exp-actions,
+.lcqc-exp-filters {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.lcqc-exp-heading {
+  margin-bottom: 24px;
+}
+
+.lcqc-exp-heading h1 {
+  font-size: 30px;
+  margin: 6px 0;
+}
+
+.lcqc-exp-heading p {
+  margin: 4px 0;
+}
+
+.lcqc-exp-eyebrow {
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: #987749;
+  font-weight: 700;
+}
+
+.lcqc-exp-page button {
+  border: 1px solid #d9ded8;
+  border-radius: 7px;
+  padding: 10px 16px;
+  background: white;
+  color: #293b31;
+  cursor: pointer;
+  font: inherit;
+}
+
+.lcqc-exp-page button:hover {
+  border-color: #293b31;
+}
+
+.lcqc-exp-page button:disabled {
+  opacity: .55;
+  cursor: not-allowed;
+}
+
+.lcqc-exp-page .lcqc-exp-primary {
+  background: #293b31;
+  border-color: #293b31;
+  color: white;
+}
+
+.lcqc-exp-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.lcqc-exp-metrics > div {
+  padding: 20px;
+  border: 1px solid #e2e4dd;
+  border-radius: 10px;
+  background: #fff;
+}
+
+.lcqc-exp-metrics span {
+  display: block;
+  font-size: 13px;
+  color: #687269;
+}
+
+.lcqc-exp-metrics strong {
+  display: block;
+  margin-top: 8px;
+  font-size: 30px;
+}
+
+.lcqc-exp-editor,
+.lcqc-exp-list {
+  background: white;
+  border: 1px solid #e2e4dd;
+  border-radius: 12px;
+  padding: 24px;
+  margin-bottom: 24px;
+}
+
+.lcqc-exp-editor fieldset {
+  padding: 0;
+  margin: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.lcqc-exp-editor h3 {
+  font-size: 17px;
+  margin: 28px 0 16px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #e8e8df;
+}
+
+.lcqc-exp-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.lcqc-exp-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.lcqc-exp-field.wide {
+  grid-column: 1 / -1;
+}
+
+.lcqc-exp-page input:not([type="checkbox"]),
+.lcqc-exp-page select,
+.lcqc-exp-page textarea {
+  width: 100%;
+  min-width: 0;
+  padding: 11px 12px;
+  border: 1px solid #d9ded8;
+  border-radius: 7px;
+  background: #fff;
+  color: #293b31;
+  font: inherit;
+}
+
+.lcqc-exp-page textarea {
+  resize: vertical;
+}
+
+.lcqc-exp-check {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 13px;
+  margin: 12px 0;
+}
+
+.lcqc-exp-check input {
+  accent-color: #293b31;
+  flex-shrink: 0;
+}
+
+.lcqc-exp-schedules {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 12px;
+}
+
+.lcqc-exp-day {
+  background: #f7f7f1;
+  border: 1px solid #e3e5dc;
+  border-radius: 8px;
+  padding: 15px;
+}
+
+.lcqc-exp-actions {
+  justify-content: flex-end;
+  margin-top: 20px;
+}
+
+.lcqc-exp-filters {
+  margin-bottom: 24px;
+}
+
+.lcqc-exp-filters input {
+  flex: 1;
+}
+
+.lcqc-exp-filters select {
+  width: auto;
+}
+
+.lcqc-exp-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 20px;
+}
+
+.lcqc-exp-card {
+  border: 1px solid #e2e4dd;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.lcqc-exp-card img,
+.lcqc-exp-placeholder {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+}
+
+.lcqc-exp-placeholder {
+  background: #293b31;
+  color: #d9c49d;
+  display: grid;
+  place-items: center;
+  font-family: Georgia, serif;
+  font-size: 14px;
+  letter-spacing: 2px;
+  text-align: center;
+}
+
+.lcqc-exp-card-body {
+  padding: 18px;
+}
+
+.lcqc-exp-card-body h3 {
+  margin: 14px 0 6px;
+  font-size: 18px;
+}
+
+.lcqc-exp-card-body p {
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.lcqc-exp-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.lcqc-exp-tags span {
+  padding: 4px 9px;
+  border-radius: 5px;
+  background: #edf0e8;
+  font-size: 11px;
+}
+
+.lcqc-exp-muted {
+  font-size: 13px;
+  color: #687269;
+}
+
+.lcqc-exp-error,
+.lcqc-exp-success {
+  padding: 14px;
+  border-radius: 7px;
+  margin-bottom: 16px;
+  font-size: 14px;
+}
+
+.lcqc-exp-error {
+  background: #fcebea;
+  color: #9b302a;
+}
+
+.lcqc-exp-success {
+  background: #edf5eb;
+  color: #315c37;
+}
+
+.lcqc-exp-empty {
+  text-align: center;
+  padding: 40px 16px;
+  color: #687269;
+}
+
+@media (max-width: 800px) {
+  .lcqc-exp-metrics {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .lcqc-exp-editor,
+  .lcqc-exp-list {
+    padding: 16px;
+  }
+}
+
+@media (max-width: 550px) {
+  .lcqc-exp-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .lcqc-exp-heading h1 {
+    font-size: 24px;
+  }
+
+  .lcqc-exp-filters input,
+  .lcqc-exp-filters select {
+    width: 100%;
+    flex: auto;
+  }
+
+  .lcqc-exp-cards {
+    grid-template-columns: 1fr;
+  }
+}

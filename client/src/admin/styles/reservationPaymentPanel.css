@@ -1,0 +1,126 @@
+
+.lcqc-payment-panel {
+  border: 1px solid #dcded5;
+  border-radius: 10px;
+  background: #faf9f5;
+  padding: 24px;
+  margin-top: 24px;
+  color: #293b31;
+}
+
+.lcqc-payment-panel-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.lcqc-payment-panel-heading h3 {
+  margin: 0 0 6px;
+}
+
+.lcqc-payment-panel-heading p {
+  color: #687269;
+  font-size: 13px;
+  margin: 0;
+}
+
+.lcqc-payment-panel-status {
+  background: #eee6d2;
+  color: #795d29;
+  border-radius: 5px;
+  padding: 7px 10px;
+  font-size: 12px;
+}
+
+.lcqc-payment-panel-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 20px 0;
+}
+
+.lcqc-payment-panel-summary span {
+  font-size: 13px;
+  color: #687269;
+}
+
+.lcqc-payment-panel-summary strong {
+  font-size: 28px;
+}
+
+.lcqc-payment-panel-summary small {
+  color: #687269;
+}
+
+.lcqc-payment-panel-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.lcqc-payment-panel-actions button {
+  padding: 12px 18px;
+  border: 1px solid #d4d9d1;
+  background: white;
+  color: #293b31;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.lcqc-payment-panel-actions
+.lcqc-payment-panel-primary {
+  background: #293b31;
+  color: white;
+  border-color: #293b31;
+}
+
+.lcqc-payment-panel-actions button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.lcqc-payment-panel-actions input {
+  flex-basis: 100%;
+  width: 100%;
+  min-width: 0;
+  border: 1px solid #d4d9d1;
+  border-radius: 5px;
+  padding: 12px;
+  background: white;
+  color: #293b31;
+}
+
+.lcqc-payment-panel-error {
+  background: #fcebea;
+  color: #9b302a;
+  padding: 12px;
+  border-radius: 5px;
+  font-size: 13px;
+}
+
+.lcqc-payment-panel-message {
+  background: #e9f0e7;
+  color: #315c36;
+  padding: 12px;
+  border-radius: 5px;
+  font-size: 13px;
+}
+
+.lcqc-payment-panel-note {
+  font-size: 12px;
+  line-height: 1.7;
+  color: #687269;
+  margin-bottom: 0;
+}
+
+@media (max-width: 600px) {
+  .lcqc-payment-panel {
+    padding: 16px;
+  }
+
+  .lcqc-payment-panel-actions button {
+    width: 100%;
+  }
+}

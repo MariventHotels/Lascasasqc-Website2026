@@ -1,0 +1,1089 @@
+
+/* =========================================
+   LCQC RESERVATION DESIGN SYSTEM
+   ========================================= */
+
+.lcqc-booking-page,
+.lcqc-customer-page,
+.lcqc-public-payment {
+  --lcqc-green: #26392e;
+  --lcqc-orange: #b94b18;
+  --lcqc-gold: #a68a58;
+  --lcqc-ivory: #f5f2eb;
+  --lcqc-border: #e0d9cb;
+  --lcqc-muted: #657168;
+  --lcqc-shadow: 0 12px 40px rgba(38, 57, 46, .07);
+
+  background: var(--lcqc-ivory);
+  color: var(--lcqc-green);
+  font-family: Arial, sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* HERO SECTIONS */
+
+.lcqc-booking-hero,
+.lcqc-customer-brand,
+.lcqc-public-payment-hero {
+  position: relative;
+  background: linear-gradient(
+    125deg,
+    #1d3025,
+    #344a3b
+  );
+  border-bottom: 3px solid var(--lcqc-gold);
+  padding: 75px 24px;
+  text-align: center;
+}
+
+.lcqc-booking-hero h1,
+.lcqc-customer-brand h1,
+.lcqc-public-payment-hero h1 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(32px, 5vw, 54px);
+  font-weight: 400;
+  color: #f7ecd6;
+  line-height: 1.2;
+  margin: 20px 0;
+}
+
+.lcqc-booking-hero p,
+.lcqc-customer-brand span,
+.lcqc-public-payment-hero small {
+  color: #e7cb91;
+  font-size: 11px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+}
+
+.lcqc-booking-hero span,
+.lcqc-public-payment-hero p {
+  color: #f5f2eb;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+/* RESERVATION CONTAINER */
+
+.lcqc-booking-container {
+  max-width: 1180px;
+  padding: 28px 30px 80px;
+}
+
+.lcqc-booking-tabs {
+  justify-content: flex-start;
+  gap: 12px;
+  border-bottom: 1px solid var(--lcqc-border);
+  margin-bottom: 28px;
+}
+
+.lcqc-booking-tabs button {
+  padding: 16px 26px;
+  font-size: 15px;
+  font-weight: 500;
+  transition: color .2s, border-color .2s;
+}
+
+.lcqc-booking-tabs button.active {
+  color: var(--lcqc-orange);
+  border-bottom-color: var(--lcqc-orange);
+}
+
+/* BOOKING FILTERS */
+
+.lcqc-booking-search {
+  background: #fff;
+  padding: 28px;
+  gap: 18px;
+  border: 1px solid var(--lcqc-border);
+  border-radius: 12px;
+  box-shadow: var(--lcqc-shadow);
+}
+
+.lcqc-booking-search label {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.lcqc-booking-search input,
+.lcqc-booking-search select {
+  min-height: 50px;
+  border: 1px solid var(--lcqc-border);
+  border-radius: 6px;
+  font-size: 14px;
+  padding: 12px;
+}
+
+/* PRIMARY BUTTONS */
+
+.lcqc-booking-page .lcqc-booking-primary,
+.lcqc-customer-card .customer-primary {
+  background: var(--lcqc-orange);
+  color: #fff;
+  min-height: 48px;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 14px;
+  letter-spacing: .2px;
+  transition: background .2s, box-shadow .2s;
+}
+
+.lcqc-booking-page .lcqc-booking-primary:not(:disabled):hover,
+.lcqc-customer-card .customer-primary:not(:disabled):hover {
+  background: #963b13;
+  box-shadow: 0 5px 15px rgba(185, 75, 24, .16);
+}
+
+.lcqc-booking-page .lcqc-booking-primary:disabled,
+.lcqc-customer-card button:disabled {
+  opacity: .55;
+  cursor: not-allowed;
+}
+
+.lcqc-booking-text-button {
+  color: #92502c;
+  font-size: 13px;
+  font-weight: 600;
+  text-underline-offset: 4px;
+}
+
+/* DINING NOTICE */
+
+.lcqc-booking-notice {
+  background: #eee6d5;
+  border: 1px solid #e3d6ba;
+  border-radius: 6px;
+  color: #66502d;
+  padding: 16px 22px;
+  font-size: 13px;
+}
+
+/* EXPERIENCE RESULTS */
+
+.lcqc-booking-results-heading {
+  margin: 42px 0 24px;
+}
+
+.lcqc-booking-results-heading h2 {
+  font-family: Georgia, serif;
+  font-size: clamp(27px, 4vw, 36px);
+  font-weight: 400;
+  line-height: 1.3;
+}
+
+.lcqc-booking-card {
+  grid-template-columns: 300px minmax(0, 1fr);
+  border: 1px solid var(--lcqc-border);
+  border-radius: 12px;
+  box-shadow: var(--lcqc-shadow);
+  margin-bottom: 24px;
+  transition: box-shadow .2s;
+}
+
+.lcqc-booking-card:hover {
+  box-shadow: 0 15px 40px rgba(38, 57, 46, .12);
+}
+
+.lcqc-booking-image {
+  position: relative;
+  min-height: 260px;
+  background: linear-gradient(135deg, #26392e, #52624b);
+  overflow: hidden;
+}
+
+.lcqc-booking-image img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.lcqc-booking-image span {
+  padding: 25px;
+  line-height: 1.8;
+  color: #e7cb91;
+}
+
+.lcqc-booking-card-content {
+  padding: 30px;
+}
+
+.lcqc-booking-card-content h3 {
+  font-family: Georgia, serif;
+  font-size: 27px;
+  line-height: 1.3;
+  margin: 10px 0 14px;
+}
+
+.lcqc-booking-card-content p {
+  color: var(--lcqc-muted);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.lcqc-booking-card-content > strong {
+  color: var(--lcqc-green);
+  font-size: 16px;
+}
+
+.lcqc-booking-featured {
+  display: inline-block;
+  padding: 5px 10px;
+  background: #f1e9d6;
+  border-radius: 4px;
+  color: #795d29;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+}
+
+/* AVAILABLE SCHEDULES */
+
+.lcqc-booking-slots {
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 14px 0 0;
+}
+
+.lcqc-booking-slots button {
+  background: var(--lcqc-green);
+  border: 1px solid var(--lcqc-green);
+  border-radius: 5px;
+  padding: 11px 20px;
+  font-size: 13px;
+  min-height: 44px;
+  transition: background .2s;
+}
+
+.lcqc-booking-slots button:hover {
+  background: var(--lcqc-orange);
+  border-color: var(--lcqc-orange);
+}
+
+.lcqc-booking-unavailable {
+  font-size: 13px;
+  background: #f5f2eb;
+  padding: 12px;
+  border-radius: 5px;
+}
+
+.lcqc-booking-empty {
+  border-radius: 12px;
+  padding: 55px 25px;
+  box-shadow: var(--lcqc-shadow);
+}
+
+/* RESERVATION MODAL */
+
+.lcqc-booking-overlay {
+  background: rgba(18, 28, 21, .7);
+  backdrop-filter: blur(4px);
+}
+
+.lcqc-booking-modal {
+  max-width: 720px;
+  max-height: 90vh;
+  max-height: 90dvh;
+  padding: 40px;
+  border-radius: 14px;
+  border-top: 4px solid var(--lcqc-gold);
+  box-shadow: 0 20px 80px rgba(0, 0, 0, .2);
+}
+
+.lcqc-booking-modal h2 {
+  font-family: Georgia, serif;
+  font-size: 30px;
+  line-height: 1.3;
+  color: var(--lcqc-green);
+}
+
+.lcqc-booking-modal h3 {
+  color: var(--lcqc-green);
+  font-size: 16px;
+}
+
+.lcqc-booking-close {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #f5f2eb;
+  color: var(--lcqc-green);
+  line-height: 1;
+}
+
+/* CHECKOUT */
+
+.lcqc-checkout-summary {
+  background: #f5f2eb;
+  border: 1px solid var(--lcqc-border);
+  border-left: 4px solid var(--lcqc-gold);
+  border-radius: 6px;
+  padding: 22px;
+  margin: 24px 0;
+}
+
+.lcqc-checkout-summary h3 {
+  font-family: Georgia, serif;
+  font-size: 21px;
+  font-weight: 400;
+  margin: 0 0 12px;
+}
+
+.lcqc-checkout-grid {
+  gap: 20px;
+}
+
+.lcqc-checkout-grid label {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.lcqc-checkout-grid input,
+.lcqc-checkout-grid select,
+.lcqc-checkout-grid textarea {
+  min-height: 48px;
+  border: 1px solid var(--lcqc-border);
+  border-radius: 6px;
+  padding: 12px 14px;
+  font-size: 14px;
+}
+
+.lcqc-checkout-grid input[readonly] {
+  background: #f1f1ec;
+  color: #657168;
+}
+
+.lcqc-checkout-terms {
+  background: #f5f2eb;
+  border: 1px solid var(--lcqc-border);
+  padding: 22px;
+}
+
+.lcqc-checkout-terms p {
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.lcqc-checkout-checkbox {
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.lcqc-checkout-checkbox input {
+  width: 17px;
+  height: 17px;
+  accent-color: var(--lcqc-green);
+}
+
+.lcqc-checkout-success {
+  padding: 25px 0;
+}
+
+.lcqc-checkout-reference {
+  border: 1px dashed var(--lcqc-gold);
+  padding: 25px 15px;
+}
+
+/* CUSTOMER ACCOUNT */
+
+.lcqc-customer-card {
+  max-width: 500px;
+  margin: 40px auto;
+  padding: 38px;
+  border: 1px solid var(--lcqc-border);
+  border-radius: 12px;
+  box-shadow: var(--lcqc-shadow);
+}
+
+.lcqc-customer-card h2 {
+  font-family: Georgia, serif;
+  font-weight: 400;
+  font-size: 28px;
+  line-height: 1.3;
+}
+
+.lcqc-customer-card label {
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+
+.lcqc-customer-card input:not([type="checkbox"]) {
+  min-width: 0;
+  min-height: 48px;
+  border: 1px solid var(--lcqc-border);
+  border-radius: 6px;
+  padding: 12px 14px;
+  font-size: 14px;
+  color: var(--lcqc-green);
+}
+
+.customer-password button,
+.customer-dashboard-header button {
+  border-radius: 5px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.customer-password button {
+  flex-shrink: 0;
+}
+
+.customer-links a {
+  color: #92502c;
+  text-underline-offset: 4px;
+}
+
+.customer-error,
+.customer-message {
+  border-radius: 6px;
+}
+
+/* MY RESERVATIONS */
+
+.lcqc-customer-card.dashboard {
+  max-width: 1000px;
+}
+
+.customer-dashboard-header {
+  border-bottom: 1px solid var(--lcqc-border);
+  padding-bottom: 22px;
+  margin-bottom: 28px;
+}
+
+.customer-reservation {
+  background: #fff;
+  border: 1px solid var(--lcqc-border);
+  border-left: 4px solid var(--lcqc-gold);
+  border-radius: 8px;
+  padding: 26px;
+  margin-bottom: 20px;
+  overflow-wrap: anywhere;
+}
+
+.customer-reservation h3 {
+  font-family: Georgia, serif;
+  font-size: 24px;
+  font-weight: 400;
+  color: var(--lcqc-green);
+}
+
+.customer-reservation p {
+  font-size: 14px;
+  line-height: 1.8;
+  color: var(--lcqc-muted);
+}
+
+.customer-reservation strong {
+  background: #eee6d2;
+  color: #795d29;
+  border-radius: 5px;
+  font-size: 12px;
+  padding: 7px 12px;
+}
+
+/* SECURE PAYMENT PAGE */
+
+.lcqc-public-payment-card {
+  max-width: 720px;
+  margin: 40px auto 0;
+  padding: 38px;
+  border: 1px solid var(--lcqc-border);
+  border-top: 4px solid var(--lcqc-gold);
+  border-radius: 12px;
+  box-shadow: var(--lcqc-shadow);
+}
+
+.lcqc-public-payment-card h2 {
+  font-family: Georgia, serif;
+  font-size: 29px;
+  line-height: 1.3;
+  color: var(--lcqc-green);
+}
+
+.lcqc-public-payment-status {
+  background: #eee6d2;
+  color: #795d29;
+  border-radius: 5px;
+  padding: 8px 14px;
+  font-weight: 600;
+}
+
+.lcqc-public-payment-details {
+  gap: 18px 24px;
+  font-size: 14px;
+  border-top-color: var(--lcqc-border);
+}
+
+.lcqc-public-payment-details dt {
+  color: var(--lcqc-muted);
+}
+
+.lcqc-public-payment-details dd {
+  color: var(--lcqc-green);
+}
+
+.lcqc-public-payment-amount {
+  background: #f5f2eb;
+  border: 1px solid var(--lcqc-border);
+  border-radius: 8px;
+  padding: 30px 20px;
+}
+
+.lcqc-public-payment-amount strong {
+  font-size: clamp(32px, 6vw, 42px);
+  color: var(--lcqc-green);
+  font-weight: 600;
+}
+
+.lcqc-public-payment-card button {
+  min-height: 50px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.lcqc-public-payment-card button:disabled {
+  background: #68766d;
+  color: #fff;
+  opacity: 1;
+  cursor: not-allowed;
+}
+
+.lcqc-public-payment-note {
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+/* ACCESSIBILITY */
+
+.lcqc-booking-page :is(button, a, input, select, textarea):focus-visible,
+.lcqc-customer-page :is(button, a, input):focus-visible,
+.lcqc-public-payment :is(button, a):focus-visible {
+  outline: 2px solid #a66a35;
+  outline-offset: 3px;
+}
+
+/* TABLET */
+
+@media (max-width: 900px) {
+  .lcqc-booking-card {
+    grid-template-columns: 220px minmax(0, 1fr);
+  }
+
+  .lcqc-booking-search {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .lcqc-booking-card-content {
+    padding: 24px;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+  .lcqc-booking-hero,
+  .lcqc-customer-brand,
+  .lcqc-public-payment-hero {
+    padding: 48px 20px;
+  }
+
+  .lcqc-booking-container {
+    padding: 18px 16px 45px;
+  }
+
+  .lcqc-booking-search {
+    grid-template-columns: 1fr;
+    padding: 20px;
+    gap: 16px;
+  }
+
+  .lcqc-booking-tabs {
+    gap: 0;
+  }
+
+  .lcqc-booking-tabs button {
+    flex: 1;
+    padding: 15px 10px;
+  }
+
+  .lcqc-booking-card {
+    grid-template-columns: 1fr;
+  }
+
+  .lcqc-booking-image {
+    min-height: 210px;
+    height: 210px;
+  }
+
+  .lcqc-booking-card-content {
+    padding: 22px;
+  }
+
+  .lcqc-booking-card-content h3 {
+    font-size: 24px;
+  }
+
+  .lcqc-booking-overlay {
+    padding: 10px;
+  }
+
+  .lcqc-booking-modal {
+    padding: 26px 20px;
+    max-height: 94vh;
+    max-height: 94dvh;
+  }
+
+  .lcqc-booking-modal h2 {
+    font-size: 26px;
+  }
+
+  .lcqc-checkout-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .lcqc-customer-card,
+  .lcqc-public-payment-card {
+    padding: 24px 20px;
+    margin-top: 24px;
+  }
+
+  .customer-reservation {
+    padding: 20px 16px;
+  }
+
+  .lcqc-public-payment-details {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+
+  .lcqc-public-payment-details dd {
+    text-align: left;
+    margin-bottom: 14px;
+  }
+
+  .lcqc-booking-page input,
+  .lcqc-booking-page select,
+  .lcqc-booking-page textarea,
+  .lcqc-customer-card input:not([type="checkbox"]) {
+    font-size: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lcqc-booking-page *,
+  .lcqc-customer-page *,
+  .lcqc-public-payment * {
+    transition: none;
+  }
+}
+
+/* =========================================
+   OFFICIAL LCQC BRAND LOGO
+   ========================================= */
+
+.lcqc-booking-hero .lcqc-header-logo,
+.lcqc-customer-brand .lcqc-header-logo,
+.lcqc-public-payment-hero .lcqc-header-logo {
+  display: block;
+  width: 240px;
+  max-width: 85%;
+  height: auto;
+  object-fit: contain;
+  margin: 0 auto 28px;
+}
+
+/* Experience cards without photos */
+
+.lcqc-booking-image .lcqc-placeholder-logo {
+  position: static;
+  display: block;
+  width: 75%;
+  max-width: 200px;
+  height: auto;
+  object-fit: contain;
+  margin: auto;
+}
+
+/* Refined header spacing */
+
+.lcqc-booking-hero,
+.lcqc-customer-brand,
+.lcqc-public-payment-hero {
+  padding: 60px 24px;
+}
+
+.lcqc-customer-brand p {
+  color: #f5f2eb;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+/* Mobile branding */
+
+@media (max-width: 600px) {
+  .lcqc-booking-hero .lcqc-header-logo,
+  .lcqc-customer-brand .lcqc-header-logo,
+  .lcqc-public-payment-hero .lcqc-header-logo {
+    width: 200px;
+    margin-bottom: 22px;
+  }
+
+  .lcqc-booking-hero,
+  .lcqc-customer-brand,
+  .lcqc-public-payment-hero {
+    padding: 40px 20px;
+  }
+}
+/* =========================================
+   COMPACT RESERVATION HERO
+   ========================================= */
+
+/* Avoid duplicate branding when navigation is visible */
+
+.lcqc-booking-hero .lcqc-header-logo,
+.lcqc-public-payment-hero .lcqc-header-logo {
+  display: none;
+}
+
+/* Compact public page headers */
+
+.lcqc-booking-hero,
+.lcqc-public-payment-hero {
+  padding: 42px 24px;
+}
+
+.lcqc-booking-hero h1,
+.lcqc-public-payment-hero h1 {
+  font-size: clamp(30px, 4vw, 46px);
+  margin: 0 0 14px;
+}
+
+/* Retain branding on standalone account pages */
+
+.lcqc-customer-brand .lcqc-header-logo {
+  display: block;
+  width: 200px;
+  margin: 0 auto 24px;
+}
+
+.lcqc-customer-brand {
+  padding: 45px 24px;
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+  .lcqc-booking-hero,
+  .lcqc-public-payment-hero {
+    padding: 32px 20px;
+  }
+
+  .lcqc-customer-brand {
+    padding: 32px 20px;
+  }
+
+  .lcqc-customer-brand .lcqc-header-logo {
+    width: 180px;
+  }
+}
+/* =========================================
+   CUSTOMER RESERVATION DASHBOARD
+   ========================================= */
+
+.lcqc-customer-card.dashboard {
+  width: calc(100% - 32px);
+  max-width: 1050px;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  padding: 24px 0;
+}
+
+.customer-dashboard-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 30px;
+}
+
+.customer-dashboard-header h2 {
+  font-family: Georgia, serif;
+  font-size: 30px;
+  color: #26392e;
+  margin-bottom: 6px;
+}
+
+.customer-dashboard-header button {
+  background: transparent;
+  border: 1px solid #26392e;
+  color: #26392e;
+  padding: 10px 22px;
+  cursor: pointer;
+}
+
+.customer-dashboard-header button:hover {
+  background: #26392e;
+  color: #ffffff;
+}
+
+.customer-reservation {
+  position: relative;
+  padding: 30px;
+  margin-bottom: 24px;
+  border-radius: 10px;
+  background: #ffffff;
+  box-shadow: 0 6px 24px rgba(38, 57, 46, .05);
+}
+
+.customer-reservation small {
+  display: block;
+  color: #777e76;
+  font-size: 11px;
+  letter-spacing: .4px;
+  overflow-wrap: anywhere;
+}
+
+.customer-reservation h3 {
+  font-family: Georgia, serif;
+  font-size: 26px;
+  font-weight: 400;
+  margin: 14px 0;
+}
+
+.customer-reservation strong {
+  display: inline-block;
+  padding: 7px 14px;
+  border-radius: 5px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.customer-reservation p {
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+/* Pending approval */
+
+.customer-reservation.status-pending_approval {
+  border-left-color: #7092b3;
+}
+
+.status-pending_approval strong {
+  background: #e5edf6;
+  color: #31577c;
+}
+
+/* Awaiting payment */
+
+.customer-reservation.status-pending_payment {
+  border-left-color: #a68a58;
+}
+
+.status-pending_payment strong {
+  background: #eee6d2;
+  color: #795d29;
+}
+
+/* Confirmed and completed */
+
+.customer-reservation.status-confirmed,
+.customer-reservation.status-completed {
+  border-left-color: #45865a;
+}
+
+.status-confirmed strong,
+.status-completed strong {
+  background: #e1ece2;
+  color: #28613b;
+}
+
+/* Declined and cancelled */
+
+.customer-reservation.status-declined,
+.customer-reservation.status-cancelled {
+  border-left-color: #b75c55;
+}
+
+.status-declined strong,
+.status-cancelled strong {
+  background: #f5e3e1;
+  color: #963d35;
+}
+
+/* Expired and no-show */
+
+.customer-reservation.status-expired,
+.customer-reservation.status-no_show {
+  border-left-color: #888888;
+}
+
+.status-expired strong,
+.status-no_show strong {
+  background: #eeeeee;
+  color: #555555;
+}
+
+/* New reservation button */
+
+.lcqc-customer-card.dashboard > .customer-primary {
+  display: block;
+  width: 100%;
+  padding: 15px 24px;
+  text-align: center;
+  text-decoration: none;
+  background: #b94b18;
+  color: #ffffff;
+  border-radius: 6px;
+  margin-top: 30px;
+}
+
+@media (max-width: 600px) {
+  .customer-dashboard-header h2 {
+    font-size: 25px;
+  }
+
+  .customer-reservation {
+    padding: 22px 18px;
+  }
+
+  .customer-reservation h3 {
+    font-size: 23px;
+  }
+}
+/* =========================================
+   ENHANCED RESERVATION DETAILS
+   ========================================= */
+
+.customer-dashboard-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.customer-dashboard-actions button {
+  min-height: 42px;
+  font-size: 13px;
+}
+
+.customer-dashboard-actions button:disabled {
+  opacity: .55;
+  cursor: not-allowed;
+}
+
+.customer-reservation-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.customer-reservation-top small {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.customer-reservation-top strong {
+  flex-shrink: 0;
+}
+
+.customer-reservation-details {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+  margin: 24px 0;
+}
+
+.customer-reservation-details > div,
+.customer-reservation-payment > div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.customer-reservation-details span,
+.customer-reservation-payment span {
+  color: #657168;
+  font-size: 12px;
+}
+
+.customer-reservation-details b {
+  color: #26392e;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.customer-reservation-payment {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  border-top: 1px solid #e0d9cb;
+  padding: 22px 0;
+}
+
+.customer-reservation-payment > div:first-child b {
+  font-size: 26px;
+  color: #26392e;
+  font-weight: 600;
+}
+
+.customer-reservation-payment > div:nth-child(2) b {
+  font-size: 15px;
+  color: #795d29;
+}
+
+.customer-reservation-instruction {
+  padding: 16px 20px;
+  background: #f5f2eb;
+  border-radius: 6px;
+  color: #657168;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.status-confirmed .customer-reservation-instruction {
+  background: #e1ece2;
+  color: #28613b;
+}
+
+.status-declined .customer-reservation-instruction,
+.status-cancelled .customer-reservation-instruction {
+  background: #f5e3e1;
+  color: #963d35;
+}
+
+@media (max-width: 600px) {
+  .customer-reservation-details,
+  .customer-reservation-payment {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .customer-reservation-top {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .customer-dashboard-actions {
+    width: 100%;
+  }
+
+  .customer-dashboard-actions button {
+    flex: 1;
+    padding: 10px 12px;
+  }
+
+  .customer-reservation-payment > div:first-child b {
+    font-size: 24px;
+  }
+}
