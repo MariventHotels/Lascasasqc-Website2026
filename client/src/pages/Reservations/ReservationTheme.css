@@ -1241,3 +1241,56 @@
     font-size: 12px;
   }
 }
+
+/* =========================================
+   RESERVATION & SECURE PAYMENT BACKGROUND
+========================================= */
+
+.lcqc-booking-hero,
+.lcqc-public-payment-hero {
+  background-color: #26392e;
+
+  background-image:
+    linear-gradient(
+      rgba(0, 0, 0, 0.50),
+      rgba(0, 0, 0, 0.50)
+    ),
+    url("/experiences/DayTour/TourandDine2.jpg");
+
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+
+  border-radius: 8px;
+}
+
+/* Header title */
+
+.lcqc-booking-hero h1,
+.lcqc-public-payment-hero h1 {
+  color: #ffffff;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+}
+
+/* Header description */
+
+.lcqc-booking-hero p,
+.lcqc-public-payment-hero p {
+  color: #ffffff;
+}
+
+/* Small header labels */
+
+.lcqc-booking-hero span,
+.lcqc-public-payment-hero small {
+  color: #f2dfb8;
+}
+
+/* Mobile background positioning */
+
+@media (max-width: 768px) {
+  .lcqc-booking-hero,
+  .lcqc-public-payment-hero {
+    background-position: center center;
+  }
+}
