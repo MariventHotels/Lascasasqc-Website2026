@@ -1,3 +1,5 @@
+import { useAdminNotifications } from "../services/useAdminNotifications.js";
+import { confirmAction, promptAction } from "../services/adminNotifications.js";
 import { useEffect, useState } from 'react';
 
 import {
@@ -22,6 +24,8 @@ export default function AdminVenuesPage() {
   const [search, setSearch] = useState('');
   const [error, setError] = useState('');
   const [success, setSuccess] = useState('');
+
+  useAdminNotifications(success, error);
 
   const [formOpen, setFormOpen] = useState(false);
   const [editingVenue, setEditingVenue] = useState(null);
@@ -156,7 +160,7 @@ export default function AdminVenuesPage() {
       ? 'activate'
       : 'deactivate';
 
-    const confirmed = window.confirm(
+    const confirmed = await confirmAction(
       `Are you sure you want to ${action} "${venue.name}"?`
     );
 

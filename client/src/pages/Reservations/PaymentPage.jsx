@@ -151,7 +151,49 @@ export default function PaymentPage() {
 
             </dl>
 
-            <div className="lcqc-public-payment-amount">
+                        <section className="lcqc-payment-breakdown">
+              <h3>Payment Summary</h3>
+
+              {reservation.booking_total_amount != null && (
+                <div className="lcqc-payment-breakdown-row">
+                  <span>Total Reservation Amount</span>
+                  <strong>
+                    {new Intl.NumberFormat("en-PH", {
+                      style: "currency",
+                      currency: reservation.currency,
+                    }).format(Number(reservation.booking_total_amount))}
+                  </strong>
+                </div>
+              )}
+
+              <div className="lcqc-payment-breakdown-row">
+                <span>Required Advance Payment</span>
+                <strong>
+                  {new Intl.NumberFormat("en-PH", {
+                    style: "currency",
+                    currency: reservation.currency,
+                  }).format(Number(reservation.total_amount))}
+                </strong>
+              </div>
+
+              {reservation.remaining_balance != null && (
+                <div className="lcqc-payment-breakdown-row">
+                  <span>Balance After Advance Payment</span>
+                  <strong>
+                    {new Intl.NumberFormat("en-PH", {
+                      style: "currency",
+                      currency: reservation.currency,
+                    }).format(Number(reservation.remaining_balance))}
+                  </strong>
+                </div>
+              )}
+
+              <p className="lcqc-payment-breakdown-note">
+                Your reservation will be confirmed once the required
+                advance payment has been successfully verified.
+              </p>
+            </section>
+<div className="lcqc-public-payment-amount">
               <span>Required Advance Payment</span>
 
               <strong>
@@ -165,7 +207,7 @@ export default function PaymentPage() {
             </div>
 
             <button type="button" disabled>
-              Online Payment Coming Soon
+              Proceed to Secure Payment
             </button>
 
             <p className="lcqc-public-payment-note">

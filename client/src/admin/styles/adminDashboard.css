@@ -303,3 +303,198 @@
     grid-template-columns: 1fr;
   }
 }
+/* =========================================
+   Connected Admin Dashboard
+========================================= */
+
+.lcqc-dashboard .lcqc-dashboard-stats {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.lcqc-dashboard .lcqc-stat-card {
+  position: relative;
+  border-top: 3px solid #a68a58;
+  transition: box-shadow 0.2s ease;
+}
+
+.lcqc-dashboard .lcqc-stat-card:hover {
+  box-shadow: 0 5px 20px rgba(41, 59, 49, 0.06);
+}
+
+.lcqc-dashboard .lcqc-stat-pending {
+  border-top-color: #b94b18;
+}
+
+.lcqc-dashboard .lcqc-stat-payment {
+  border-top-color: #c3a15c;
+}
+
+.lcqc-dashboard .lcqc-stat-confirmed {
+  border-top-color: #496052;
+}
+
+.lcqc-stat-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.lcqc-stat-heading .lcqc-stat-index {
+  font-size: 11px;
+  color: #a68a58;
+  letter-spacing: 1px;
+}
+
+.lcqc-dashboard .lcqc-stat-card strong {
+  font-family: Georgia, serif;
+  font-size: clamp(26px, 3vw, 36px);
+  color: #26392e;
+  overflow-wrap: anywhere;
+}
+
+.lcqc-dashboard-controls {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.lcqc-dashboard-controls > span {
+  color: #77766e;
+  font-size: 13px;
+}
+
+.lcqc-dashboard-refresh {
+  border: 1px solid #26392e;
+  border-radius: 5px;
+  background: #26392e;
+  color: white;
+  padding: 10px 18px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.lcqc-dashboard-refresh:hover {
+  background: #496052;
+}
+
+.lcqc-dashboard-refresh:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.lcqc-dashboard-panel-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.lcqc-dashboard-panel-heading h2 {
+  margin: 0 0 7px;
+}
+
+.lcqc-dashboard-panel-heading p,
+.lcqc-dashboard-panel-heading small {
+  margin: 0;
+  color: #88857d;
+  font-size: 12px;
+}
+
+.lcqc-dashboard-reference {
+  display: block;
+  max-width: 165px;
+  font-size: 11px;
+  color: #77766e;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lcqc-dashboard-venue {
+  display: block;
+  color: #88857d;
+  font-size: 11px;
+  margin-top: 5px;
+}
+
+.lcqc-dashboard-status {
+  display: inline-block;
+  padding: 7px 10px;
+  border-radius: 4px;
+  background: #eeece6;
+  color: #687269;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.lcqc-dashboard-status.pending_approval {
+  background: #fae9dc;
+  color: #a34c20;
+}
+
+.lcqc-dashboard-status.pending_payment {
+  background: #f3ead3;
+  color: #806425;
+}
+
+.lcqc-dashboard-status.confirmed,
+.lcqc-dashboard-status.completed {
+  background: #e4eee5;
+  color: #365b40;
+}
+
+.lcqc-dashboard-status.declined,
+.lcqc-dashboard-status.cancelled,
+.lcqc-dashboard-status.expired,
+.lcqc-dashboard-status.no_show {
+  background: #f8e5e3;
+  color: #a43e36;
+}
+
+.lcqc-dashboard-error {
+  margin-bottom: 20px;
+  padding: 16px;
+  background: #fae8e5;
+  color: #a43e36;
+  border-radius: 6px;
+  font-size: 13px;
+}
+
+.lcqc-dashboard-error button {
+  margin-left: 12px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-weight: bold;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.lcqc-dashboard-footer {
+  padding-top: 20px;
+  font-size: 11px;
+  color: #88857d;
+}
+
+@media (max-width: 1100px) {
+  .lcqc-dashboard .lcqc-dashboard-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  .lcqc-dashboard .lcqc-dashboard-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .lcqc-dashboard-controls {
+    align-items: flex-start;
+  }
+}

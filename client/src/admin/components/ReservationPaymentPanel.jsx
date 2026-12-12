@@ -1,3 +1,5 @@
+import { useAdminNotifications } from "../services/useAdminNotifications.js";
+import { confirmAction, promptAction } from "../services/adminNotifications.js";
 
 import { useState } from "react";
 
@@ -17,6 +19,8 @@ export default function ReservationPaymentPanel({
   const [emailSent, setEmailSent] = useState(false);
   const [error, setError] = useState("");
   const [message, setMessage] = useState("");
+
+  useAdminNotifications(message, error);
 
   const busy = loading || sendingEmail;
 
@@ -41,7 +45,7 @@ export default function ReservationPaymentPanel({
     if (!eligible || busy) return;
 
     if (
-      !window.confirm(
+      !await confirmAction(
         "Generate a payment link? Any previous unused payment link, including emailed links, will be invalidated."
       )
     ) {
@@ -83,7 +87,7 @@ export default function ReservationPaymentPanel({
     }
 
     if (
-      !window.confirm(
+      !await confirmAction(
         `Send payment instructions to ${reservation.customer_email}?\n\nA new payment link will be generated and previous unused links will be invalidated.`
       )
     ) {
@@ -152,6 +156,30 @@ export default function ReservationPaymentPanel({
       </div>
 
       <div className="lcqc-payment-panel-summary">
+
+        {reservation.booking_total_amount != null && (
+          <div style={{ marginBottom: "12px" }}>
+            <span>Total Reservation Amount</span>
+            <strong style={{ fontSize: "18px" }}>
+              {Number(reservation.booking_total_amount).toLocaleString("en-PH", {
+                style: "currency",
+                currency: reservation.currency || "PHP",
+              })}
+            </strong>
+          </div>
+        )}
+
+        {reservation.remaining_balance != null && (
+          <div style={{ marginBottom: "16px" }}>
+            <span>Balance After Advance Payment</span>
+            <strong style={{ fontSize: "18px" }}>
+              {Number(reservation.remaining_balance).toLocaleString("en-PH", {
+                style: "currency",
+                currency: reservation.currency || "PHP",
+              })}
+            </strong>
+          </div>
+        )}
 
         <span>Required Advance Payment</span>
 

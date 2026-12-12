@@ -82,6 +82,8 @@ router.post(
             end_time,
             guest_count,
             total_amount,
+            booking_total_amount,
+            remaining_balance,
             currency,
             reservation_status,
             payment_status,

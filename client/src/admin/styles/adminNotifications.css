@@ -1,0 +1,89 @@
+.lcqc-swal-popup {
+  border: 1px solid #ddd3c3 !important;
+  border-radius: 14px !important;
+  font-family: inherit !important;
+}
+
+.lcqc-swal-popup .swal2-title {
+  font-family: Georgia, serif;
+  font-size: 25px;
+  color: #26392e;
+}
+
+.lcqc-swal-popup .swal2-html-container {
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.lcqc-swal-button {
+  border-radius: 7px !important;
+  padding: 12px 24px !important;
+  font-weight: 600 !important;
+}
+
+.swal2-container {
+  z-index: 99999 !important;
+}
+
+.swal2-toast {
+  border: 1px solid #ddd3c3 !important;
+  border-radius: 10px !important;
+}
+
+.swal2-toast .swal2-title {
+  font-size: 14px !important;
+  line-height: 1.5 !important;
+}
+
+.lcqc-exp-error,
+.lcqc-settings-error,
+.lcqc-venue-error,
+.lcqc-venue-form-error,
+.lcqc-reservation-error,
+.lcqc-payment-panel-error,
+.lcqc-login-error {
+  background: #fff1ee !important;
+  color: #a12828 !important;
+  border: 1px solid #efc9c2 !important;
+  border-left: 4px solid #b83c32 !important;
+  border-radius: 8px !important;
+  padding: 14px 16px !important;
+}
+
+.lcqc-exp-success,
+.lcqc-settings-success,
+.lcqc-venue-success,
+.lcqc-reservation-success,
+.lcqc-payment-panel-message {
+  background: #edf5ee !important;
+  color: #26392e !important;
+  border: 1px solid #c8dfcd !important;
+  border-left: 4px solid #42764c !important;
+  border-radius: 8px !important;
+  padding: 14px 16px !important;
+}
+.swal2-toast {
+  min-height: 70px;
+  box-shadow: 0 8px 30px rgba(38, 57, 46, 0.15) !important;
+}
+
+.swal2-toast .swal2-timer-progress-bar {
+  background: #B94B18 !important;
+}
+
+.lcqc-swal-popup textarea {
+  font-family: inherit !important;
+  font-size: 14px !important;
+  border: 1px solid #d8cebd !important;
+  border-radius: 8px !important;
+}
+
+.lcqc-swal-popup textarea:focus {
+  border-color: #A68A58 !important;
+  box-shadow: 0 0 0 3px rgba(166, 138, 88, 0.15) !important;
+}
+
+.lcqc-swal-popup .swal2-html-container {
+  overflow-wrap: anywhere;
+}
+

@@ -1,3 +1,4 @@
+import { useAdminNotifications } from "../services/useAdminNotifications.js";
 
 import { useEffect, useState } from 'react';
 
@@ -39,6 +40,8 @@ export default function AdminSettingsPage() {
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
   const [success, setSuccess] = useState('');
+
+  useAdminNotifications(success, error);
 
   const selectedVenue = venues.find(
     venue => venue.id === selectedId

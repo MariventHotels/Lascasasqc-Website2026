@@ -1,3 +1,5 @@
+import { useAdminNotifications } from "../services/useAdminNotifications.js";
+import { confirmAction, promptAction } from "../services/adminNotifications.js";
 import { useEffect, useState } from "react";
 
 import {
@@ -97,6 +99,8 @@ export default function AdminReservationsPage() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
+
+  useAdminNotifications(success, error);
 
   async function loadData(signal) {
     const [list, options] = await Promise.all([
@@ -247,13 +251,13 @@ export default function AdminReservationsPage() {
     let reason = "";
 
     if (action === "decline") {
-      reason = window.prompt(
+      reason = await promptAction(
         "Enter the reason for declining this reservation:",
       );
 
       if (!reason?.trim()) return;
     } else {
-      const confirmed = window.confirm(
+      const confirmed = await confirmAction(
         `Do you want to ${action} reservation ${record.booking_reference}?`,
       );
 
@@ -590,7 +594,13 @@ export default function AdminReservationsPage() {
               ["Guests", selected.guest_count],
               ["Source", sources[selected.reservation_source]],
               ["Occasion", selected.occasion],
+              ...(selected.booking_total_amount != null
+                ? [["Total Reservation Amount", money(selected.booking_total_amount)]]
+                : []),
               ["Required Advance Payment", money(selected.total_amount)],
+              ...(selected.remaining_balance != null
+                ? [["Balance After Advance Payment", money(selected.remaining_balance)]]
+                : []),
               ["Reservation Status", statuses[selected.reservation_status]],
               ["Payment Status", selected.payment_status?.replaceAll("_", " ")],
               [

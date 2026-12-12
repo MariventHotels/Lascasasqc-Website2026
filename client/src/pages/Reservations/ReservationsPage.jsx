@@ -104,7 +104,11 @@ export default function ReservationsPage() {
       </Helmet>
 
       <section className="lcqc-booking-hero">
-        <img className="lcqc-header-logo" src="/logo/juico-logo3.png" alt="Las Casas Filipinas de Acuzar - Quezon City" />
+        <img
+          className="lcqc-header-logo"
+          src="/logo/juico-logo3.png"
+          alt="Las Casas Filipinas de Acuzar - Quezon City"
+        />
         <h1>Reserve Your Experience</h1>
         <span>
           Timeless heritage. Exceptional dining. Unforgettable moments.
@@ -265,7 +269,11 @@ export default function ReservationsPage() {
                 {item.image_url ? (
                   <img src={item.image_url} alt={item.name} loading="lazy" />
                 ) : (
-                  <img className="lcqc-placeholder-logo" src="/logo/juico-logo3.png" alt="Las Casas Quezon City" />
+                  <img
+                    className="lcqc-placeholder-logo"
+                    src="/logo/juico-logo3.png"
+                    alt="Las Casas Quezon City"
+                  />
                 )}
               </div>
 
@@ -281,6 +289,16 @@ export default function ReservationsPage() {
                 <p>{item.short_description}</p>
 
                 <strong>{formatPrice(item)}</strong>
+
+                <p className="lcqc-card-payment-policy">
+                  {!item.payment_required
+                    ? "No advance payment required"
+                    : item.deposit_type === "percentage"
+                      ? `${item.deposit_percentage}% down payment required`
+                      : item.payment_type === "full"
+                        ? "Full advance payment required"
+                        : "Advance payment required"}
+                </p>
 
                 <button
                   type="button"

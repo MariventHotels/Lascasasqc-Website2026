@@ -1,3 +1,5 @@
+import { useAdminNotifications } from "../services/useAdminNotifications.js";
+import { confirmAction, promptAction } from "../services/adminNotifications.js";
 import { useEffect, useState } from "react";
 
 import {
@@ -88,6 +90,8 @@ export default function AdminExperiencesPage() {
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
+
+  useAdminNotifications(success, error);
 
   async function load() {
     setLoading(true);
@@ -204,7 +208,7 @@ export default function AdminExperiencesPage() {
   async function toggleStatus(experience) {
     const action = experience.is_active ? "Deactivate" : "Activate";
 
-    if (!window.confirm(`${action} ${experience.name}?`)) {
+    if (!await confirmAction(`${action} ${experience.name}?`)) {
       return;
     }
 

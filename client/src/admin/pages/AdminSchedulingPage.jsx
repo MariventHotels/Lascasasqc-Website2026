@@ -1,3 +1,5 @@
+import { useAdminNotifications } from "../services/useAdminNotifications.js";
+import { confirmAction, promptAction } from "../services/adminNotifications.js";
 
 import { useEffect, useState } from 'react';
 
@@ -48,6 +50,8 @@ function SchedulingPage({ type }) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const [success, setSuccess] = useState('');
+
+  useAdminNotifications(success, error);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -194,7 +198,7 @@ function SchedulingPage({ type }) {
       ? 'deactivate'
       : 'activate';
 
-    if (!window.confirm(`Do you want to ${action} this record?`)) {
+    if (!await confirmAction(`Do you want to ${action} this record?`)) {
       return;
     }
 

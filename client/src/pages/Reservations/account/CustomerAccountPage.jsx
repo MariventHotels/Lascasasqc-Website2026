@@ -469,6 +469,30 @@ export default function CustomerAccountPage({
 
                     <div className="customer-reservation-payment">
                       <div>
+                        {item.booking_total_amount != null && (
+                          <div style={{ marginBottom: "12px" }}>
+                            <span>Total Reservation Amount</span>
+                            <b>
+                              {Number(item.booking_total_amount).toLocaleString("en-PH", {
+                                style: "currency",
+                                currency: item.currency || "PHP",
+                              })}
+                            </b>
+                          </div>
+                        )}
+
+                        {item.remaining_balance != null && (
+                          <div style={{ marginBottom: "12px" }}>
+                            <span>Balance After Advance Payment</span>
+                            <b>
+                              {Number(item.remaining_balance).toLocaleString("en-PH", {
+                                style: "currency",
+                                currency: item.currency || "PHP",
+                              })}
+                            </b>
+                          </div>
+                        )}
+
                         <span>Required Advance Payment</span>
                         <b>
                           {Number(item.total_amount).toLocaleString("en-PH", {

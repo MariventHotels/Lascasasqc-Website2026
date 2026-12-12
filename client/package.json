@@ -16,6 +16,7 @@
     "react-dom": "latest",
     "react-helmet-async": "latest",
     "react-router-dom": "latest",
+    "sweetalert2": "^11.26.26",
     "vite": "latest"
   },
   "engines": {

@@ -1087,3 +1087,157 @@
     font-size: 24px;
   }
 }
+
+/* =========================================
+   RESERVATION PAYMENT BREAKDOWN
+   ========================================= */
+
+.lcqc-price-breakdown {
+  margin-top: 24px;
+  padding-top: 22px;
+  border-top: 1px solid #ded5c4;
+}
+
+.lcqc-price-breakdown h3 {
+  font-family: Georgia, serif;
+  font-size: 22px;
+  font-weight: 400;
+  margin-bottom: 18px;
+}
+
+.lcqc-price-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 0;
+  font-size: 14px;
+  border-bottom: 1px solid #e5ded0;
+}
+
+.lcqc-price-row strong {
+  white-space: nowrap;
+  color: #26392e;
+}
+
+.lcqc-price-highlight {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 22px;
+  margin: 18px 0;
+  background: #e9ede6;
+  border: 1px solid #d3ddce;
+  border-radius: 8px;
+}
+
+.lcqc-price-highlight span {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #52624b;
+}
+
+.lcqc-price-highlight strong {
+  font-family: Georgia, serif;
+  font-size: 32px;
+  color: #26392e;
+}
+
+.lcqc-price-note {
+  font-size: 12px;
+  line-height: 1.7;
+  color: #657168;
+  margin-top: 16px;
+}
+
+@media (max-width: 600px) {
+  .lcqc-price-row {
+    font-size: 13px;
+  }
+
+  .lcqc-price-highlight {
+    padding: 18px;
+  }
+
+  .lcqc-price-highlight strong {
+    font-size: 28px;
+  }
+}
+
+.lcqc-booking-card-content
+.lcqc-card-payment-policy {
+  font-size: 12px;
+  color: #795d29;
+  font-weight: 600;
+  margin: 6px 0 12px;
+}
+
+/* LCQC FINAL PAYMENT SUMMARY */
+
+.lcqc-public-payment-card {
+  width: min(680px, calc(100% - 32px));
+  max-width: 680px;
+}
+
+.lcqc-payment-breakdown {
+  background: #fffcf7;
+  border: 1px solid #e0d9cb;
+  border-radius: 10px;
+  padding: 22px;
+  margin: 24px 0;
+}
+
+.lcqc-payment-breakdown h3 {
+  font-family: Georgia, serif;
+  color: #26392e;
+  font-size: 22px;
+  margin: 0 0 16px;
+}
+
+.lcqc-payment-breakdown-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 13px 0;
+  border-bottom: 1px solid #e0d9cb;
+  font-size: 14px;
+}
+
+.lcqc-payment-breakdown-row strong {
+  white-space: nowrap;
+  color: #26392e;
+}
+
+.lcqc-payment-breakdown-note {
+  font-size: 12px;
+  color: #657168;
+  margin: 16px 0 0;
+}
+
+.lcqc-public-payment .lcqc-public-payment-amount {
+  background: #faf0e6;
+  border: 1px solid #dfc4a9;
+  border-radius: 10px;
+  padding: 24px;
+}
+
+.lcqc-public-payment-amount strong {
+  color: #b94b18;
+  font-size: 32px;
+}
+
+.lcqc-public-payment-details dd {
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 480px) {
+  .lcqc-payment-breakdown {
+    padding: 16px;
+  }
+
+  .lcqc-payment-breakdown-row {
+    font-size: 12px;
+  }
+}

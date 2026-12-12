@@ -384,6 +384,8 @@ router.get(
             reservation_status,
             payment_status,
             total_amount,
+            booking_total_amount,
+            remaining_balance,
             currency,
             hold_expires_at,
             created_at,

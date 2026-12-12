@@ -143,6 +143,57 @@ router.get("/", async (req, res) => {
   }
 });
 
+// Retrieve admin dashboard statistics.
+router.get("/dashboard", async (req, res) => {
+  try {
+    res.set("Cache-Control", "no-store");
+
+    const [statisticsResult, recentResult] =
+      await Promise.all([
+        supabaseAdmin.rpc(
+          "get_admin_dashboard_statistics"
+        ),
+
+        supabaseAdmin
+          .from("dining_reservations")
+          .select(`
+            id,
+            booking_reference,
+            customer_first_name,
+            customer_last_name,
+            experience_name,
+            reservation_date,
+            guest_count,
+            reservation_status,
+            payment_status,
+            created_at,
+            dining_venues(name)
+          `)
+          .order("created_at", {
+            ascending: false,
+          })
+          .limit(10),
+      ]);
+
+    if (statisticsResult.error) {
+      throw statisticsResult.error;
+    }
+
+    if (recentResult.error) {
+      throw recentResult.error;
+    }
+
+    return res.json({
+      statistics: statisticsResult.data,
+      recent_reservations: recentResult.data || [],
+      updated_at: new Date().toISOString(),
+    });
+
+  } catch (error) {
+    return handleError(res, error);
+  }
+});
+
 // Retrieve an individual reservation.
 router.get("/:id", async (req, res) => {
   try {

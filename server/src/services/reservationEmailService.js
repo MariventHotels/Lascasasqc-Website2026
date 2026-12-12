@@ -99,7 +99,7 @@ function emailLayout(title, content) {
     <!DOCTYPE html>
     <html lang="en">
       <body style="margin:0;padding:24px 12px;
-        background:#f3f0e8;
+        background:#f8f2e8;
         font-family:Arial,sans-serif;color:#26392e;">
 
         <table width="100%" cellspacing="0"
@@ -113,7 +113,7 @@ function emailLayout(title, content) {
                 border:1px solid #ded9cd;">
 
                 <tr>
-                  <td style="background:#26392e;
+                  <td style="background:#b94b18;
                     padding:35px 20px;text-align:center;">
 
                     <div style="font-family:Georgia,serif;
@@ -148,7 +148,7 @@ function emailLayout(title, content) {
                 </tr>
 
                 <tr>
-                  <td style="background:#f3f0e8;
+                  <td style="background:#f8f2e8;
                     padding:24px;text-align:center;
                     font-size:12px;color:#69736c;">
 
@@ -269,7 +269,7 @@ export async function sendReservationReceivedEmail(reservation) {
 
         ${reservationDetails(reservation)}
 
-        <p style="background:#f3f0e8;padding:15px;">
+        <p style="background:#f8f2e8;padding:15px;">
           <strong>Status: Pending Staff Approval</strong>
         </p>
 
@@ -336,12 +336,31 @@ export async function sendReservationApprovedEmail(
 
         ${reservationDetails(reservation)}
 
-        <div style="background:#f3f0e8;padding:24px;
+                <table width="100%" cellspacing="0" cellpadding="0"
+          style="font-size:14px;margin:20px 0;">
+          ${reservation.booking_total_amount != null
+            ? detailsRow(
+                'Total Reservation Amount',
+                formatMoney(reservation.booking_total_amount)
+              )
+            : ''}
+          ${detailsRow(
+            'Required Advance Payment',
+            formatMoney(reservation.total_amount)
+          )}
+          ${reservation.remaining_balance != null
+            ? detailsRow(
+                'Balance After Advance Payment',
+                formatMoney(reservation.remaining_balance)
+              )
+            : ''}
+        </table>
+<div style="background:#f8f2e8;padding:24px;
           margin:24px 0;text-align:center;">
 
           <div>Required Advance Payment</div>
 
-          <div style="font-size:30px;font-weight:bold;
+          <div style="font-size:30px;font-weight:bold;color:#b94b18;
             margin:10px 0;">
             ${formatMoney(reservation.total_amount)}
           </div>
@@ -358,10 +377,10 @@ export async function sendReservationApprovedEmail(
 
         <p style="text-align:center;margin:30px 0;">
           <a href="${escapeHtml(url.href)}"
-            style="display:inline-block;background:#26392e;
+            style="display:inline-block;background:#b94b18;
             color:#ffffff;padding:15px 28px;
             text-decoration:none;border-radius:5px;">
-            View Secure Payment Page
+            Review Reservation &amp; Pay
           </a>
         </p>
 
