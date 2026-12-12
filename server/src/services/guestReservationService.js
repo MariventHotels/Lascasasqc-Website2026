@@ -1,3 +1,4 @@
+import { calculateExperiencePayment } from "./experiencePaymentService.js";
 
 import { createHash } from "node:crypto";
 
@@ -210,53 +211,15 @@ export async function createGuestReservation(
   // Calculate the advance payment on the server.
   // Never trust an amount submitted by the browser.
 
-  let feeCents = 0;
-  let totalCents = 0;
-
-  if (experience.payment_required) {
-    if (experience.payment_type === "deposit") {
-      feeCents = moneyToCents(
-        experience.deposit_amount
-      );
-
-      totalCents =
-        experience.deposit_type === "per_person"
-          ? feeCents * guestCount
-          : feeCents;
-    } else if (experience.payment_type === "full") {
-      if (experience.pricing_type === "on_request") {
-        throw new PublicReservationError(
-          "This experience requires a confirmed quotation.",
-          409
-        );
-      }
-
-      feeCents = moneyToCents(
-        experience.adult_price
-      );
-
-      totalCents =
-        experience.pricing_type === "per_person"
-          ? feeCents * guestCount
-          : feeCents;
-    } else {
-      throw new PublicReservationError(
-        "Invalid payment configuration.",
-        409
-      );
-    }
-
-    if (
-      totalCents <= 0 ||
-      !Number.isSafeInteger(totalCents) ||
-      totalCents > 999999999999
-    ) {
-      throw new PublicReservationError(
-        "The reservation payment is not configured correctly.",
-        409
-      );
-    }
-  }
+  const {
+    feeCents,
+    totalCents,
+    bookingTotalCents,
+    remainingBalanceCents,
+  } = calculateExperiencePayment(
+    experience,
+    guestCount
+  );
 
   const snapshot = {
     experience_id: experience.id,
@@ -269,6 +232,7 @@ export async function createGuestReservation(
     payment_type: experience.payment_type,
     deposit_amount: experience.deposit_amount,
     deposit_type: experience.deposit_type,
+    deposit_percentage: experience.deposit_percentage ?? null,
     inclusions: experience.inclusions,
     terms_and_conditions: experience.terms_and_conditions,
     cancellation_policy: experience.cancellation_policy,
@@ -320,6 +284,14 @@ export async function createGuestReservation(
 
       reservation_fee: feeCents / 100,
       total_amount: totalCents / 100,
+      booking_total_amount:
+        bookingTotalCents == null
+          ? null
+          : bookingTotalCents / 100,
+      remaining_balance:
+        remainingBalanceCents == null
+          ? null
+          : remainingBalanceCents / 100,
       currency: "PHP",
 
       reservation_source: "website",
@@ -342,6 +314,8 @@ export async function createGuestReservation(
       reservation_status,
       payment_status,
       total_amount,
+      booking_total_amount,
+      remaining_balance,
       currency
     `)
     .single();

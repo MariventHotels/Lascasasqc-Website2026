@@ -1,4 +1,3 @@
-
 import { supabaseAdmin } from "../config/supabase.js";
 
 export class PublicReservationError extends Error {
@@ -20,18 +19,14 @@ function todayInManila() {
 }
 
 function validDate(value) {
-  if (
-    typeof value !== "string" ||
-    !/^\d{4}-\d{2}-\d{2}$/.test(value)
-  ) {
+  if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) {
     return false;
   }
 
   const date = new Date(`${value}T00:00:00Z`);
 
   return (
-    !Number.isNaN(date.getTime()) &&
-    date.toISOString().slice(0, 10) === value
+    !Number.isNaN(date.getTime()) && date.toISOString().slice(0, 10) === value
   );
 }
 
@@ -42,7 +37,8 @@ function overlaps(startA, endA, startB, endB) {
 export async function getPublicExperiences() {
   const { data, error } = await supabaseAdmin
     .from("dining_experiences")
-    .select(`
+    .select(
+      `
       id,
       name,
       slug,
@@ -61,7 +57,8 @@ export async function getPublicExperiences() {
       payment_required,
       payment_type,
       deposit_amount,
-      deposit_type,
+deposit_type,
+deposit_percentage,
       terms_and_conditions,
       cancellation_policy,
       is_featured,
@@ -72,17 +69,15 @@ export async function getPublicExperiences() {
         slug,
         is_active
       )
-    `)
+    `,
+    )
     .eq("is_active", true)
     .eq("dining_venues.is_active", true)
     .order("sort_order")
     .order("name");
 
   if (error) {
-    throw new PublicReservationError(
-      "Unable to load dining experiences.",
-      500
-    );
+    throw new PublicReservationError("Unable to load dining experiences.", 500);
   }
 
   return data || [];
@@ -94,25 +89,15 @@ export async function searchAvailability(query) {
   const time = query.time || "all";
 
   if (!validDate(date) || date < todayInManila()) {
-    throw new PublicReservationError(
-      "Please select a valid reservation date."
-    );
+    throw new PublicReservationError("Please select a valid reservation date.");
   }
 
-  if (
-    !Number.isInteger(guests) ||
-    guests < 1 ||
-    guests > 10000
-  ) {
-    throw new PublicReservationError(
-      "Please select a valid number of guests."
-    );
+  if (!Number.isInteger(guests) || guests < 1 || guests > 10000) {
+    throw new PublicReservationError("Please select a valid number of guests.");
   }
 
   if (!["all", "lunch", "dinner"].includes(time)) {
-    throw new PublicReservationError(
-      "Invalid time preference."
-    );
+    throw new PublicReservationError("Invalid time preference.");
   }
 
   const experiences = await getPublicExperiences();
@@ -127,16 +112,12 @@ export async function searchAvailability(query) {
   }
 
   const venueIds = [
-    ...new Set(
-      experiences.map(item => item.dining_venues.id)
-    ),
+    ...new Set(experiences.map((item) => item.dining_venues.id)),
   ];
 
-  const experienceIds = experiences.map(item => item.id);
+  const experienceIds = experiences.map((item) => item.id);
 
-  const weekday = new Date(
-    `${date}T00:00:00Z`
-  ).getUTCDay();
+  const weekday = new Date(`${date}T00:00:00Z`).getUTCDay();
 
   const [
     settingsResult,
@@ -145,10 +126,7 @@ export async function searchAvailability(query) {
     blocksResult,
     reservationsResult,
   ] = await Promise.all([
-    supabaseAdmin
-      .from("dining_settings")
-      .select("*")
-      .in("venue_id", venueIds),
+    supabaseAdmin.from("dining_settings").select("*").in("venue_id", venueIds),
 
     supabaseAdmin
       .from("dining_time_slots")
@@ -172,13 +150,15 @@ export async function searchAvailability(query) {
 
     supabaseAdmin
       .from("dining_reservations")
-      .select(`
+      .select(
+        `
         venue_id,
         start_time,
         end_time,
         guest_count,
         reservation_status
-      `)
+      `,
+      )
       .in("venue_id", venueIds)
       .eq("reservation_date", date)
       .in("reservation_status", [
@@ -197,11 +177,8 @@ export async function searchAvailability(query) {
     reservationsResult,
   ];
 
-  if (results.some(result => result.error)) {
-    throw new PublicReservationError(
-      "Unable to check availability.",
-      500
-    );
+  if (results.some((result) => result.error)) {
+    throw new PublicReservationError("Unable to check availability.", 500);
   }
 
   const settings = settingsResult.data || [];
@@ -212,12 +189,10 @@ export async function searchAvailability(query) {
 
   const now = Date.now();
 
-  const availability = experiences.map(experience => {
+  const availability = experiences.map((experience) => {
     const venueId = experience.dining_venues.id;
 
-    const venueSettings = settings.find(
-      item => item.venue_id === venueId
-    );
+    const venueSettings = settings.find((item) => item.venue_id === venueId);
 
     const result = {
       ...experience,
@@ -234,58 +209,41 @@ export async function searchAvailability(query) {
 
     const minimumGuests = Math.max(
       experience.min_guests || 1,
-      venueSettings.min_guests || 1
+      venueSettings.min_guests || 1,
     );
 
     const maximumGuests = Math.min(
       experience.max_guests ?? Infinity,
-      venueSettings.max_guests ?? Infinity
+      venueSettings.max_guests ?? Infinity,
     );
 
-    if (
-      guests < minimumGuests ||
-      guests > maximumGuests
-    ) {
+    if (guests < minimumGuests || guests > maximumGuests) {
       return result;
     }
 
     const assignedIds = new Set(
       assignments
-        .filter(item =>
-          item.experience_id === experience.id
-        )
-        .map(item => item.time_slot_id)
+        .filter((item) => item.experience_id === experience.id)
+        .map((item) => item.time_slot_id),
     );
 
     result.available_slots = slots
-      .filter(slot =>
-        slot.venue_id === venueId &&
-        assignedIds.has(slot.id)
-      )
-      .filter(slot => {
-        const start = new Date(
-          `${date}T${slot.start_time}+08:00`
-        ).getTime();
+      .filter((slot) => slot.venue_id === venueId && assignedIds.has(slot.id))
+      .filter((slot) => {
+        const start = new Date(`${date}T${slot.start_time}+08:00`).getTime();
 
         if (start <= now) return false;
 
-        const noticeHours =
-          venueSettings.minimum_notice_hours || 0;
+        const noticeHours = venueSettings.minimum_notice_hours || 0;
 
-        if (
-          start < now + noticeHours * 3600000
-        ) {
+        if (start < now + noticeHours * 3600000) {
           return false;
         }
 
         if (venueSettings.advance_booking_days != null) {
-          const today = Date.parse(
-            `${todayInManila()}T00:00:00Z`
-          );
+          const today = Date.parse(`${todayInManila()}T00:00:00Z`);
 
-          const requested = Date.parse(
-            `${date}T00:00:00Z`
-          );
+          const requested = Date.parse(`${date}T00:00:00Z`);
 
           if (
             requested - today >
@@ -297,22 +255,16 @@ export async function searchAvailability(query) {
 
         if (
           time === "lunch" &&
-          (
-            slot.start_time < "10:00:00" ||
-            slot.start_time >= "15:00:00"
-          )
+          (slot.start_time < "10:00:00" || slot.start_time >= "15:00:00")
         ) {
           return false;
         }
 
-        if (
-          time === "dinner" &&
-          slot.start_time < "17:00:00"
-        ) {
+        if (time === "dinner" && slot.start_time < "17:00:00") {
           return false;
         }
 
-        const blocked = blocks.some(block => {
+        const blocked = blocks.some((block) => {
           if (block.venue_id !== venueId) {
             return false;
           }
@@ -325,31 +277,28 @@ export async function searchAvailability(query) {
             slot.start_time,
             slot.end_time,
             block.start_time,
-            block.end_time
+            block.end_time,
           );
         });
 
         if (blocked) return false;
 
         const occupied = reservations
-          .filter(reservation =>
-            reservation.venue_id === venueId &&
-            overlaps(
-              slot.start_time,
-              slot.end_time,
-              reservation.start_time,
-              reservation.end_time
-            )
+          .filter(
+            (reservation) =>
+              reservation.venue_id === venueId &&
+              overlaps(
+                slot.start_time,
+                slot.end_time,
+                reservation.start_time,
+                reservation.end_time,
+              ),
           )
-          .reduce(
-            (total, reservation) =>
-              total + reservation.guest_count,
-            0
-          );
+          .reduce((total, reservation) => total + reservation.guest_count, 0);
 
         return occupied + guests <= slot.max_capacity;
       })
-      .map(slot => ({
+      .map((slot) => ({
         id: slot.id,
         start_time: slot.start_time,
         end_time: slot.end_time,

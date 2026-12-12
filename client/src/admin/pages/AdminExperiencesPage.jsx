@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from "react";
 
 import {
@@ -14,8 +13,13 @@ import {
 import "../styles/adminExperiences.css";
 
 const DAYS = [
-  "Sunday", "Monday", "Tuesday",
-  "Wednesday", "Thursday", "Friday", "Saturday",
+  "Sunday",
+  "Monday",
+  "Tuesday",
+  "Wednesday",
+  "Thursday",
+  "Friday",
+  "Saturday",
 ];
 
 const CATEGORIES = {
@@ -46,6 +50,7 @@ const EMPTY = {
   payment_type: "deposit",
   deposit_amount: "",
   deposit_type: "per_person",
+  deposit_percentage: "",
   terms_and_conditions: "",
   cancellation_policy: "",
   is_featured: false,
@@ -136,17 +141,15 @@ export default function AdminExperiencesPage() {
       const { experience } = await getExperience(id);
 
       const values = Object.fromEntries(
-        Object.keys(EMPTY).map((key) => [
-          key,
-          experience[key] ?? EMPTY[key],
-        ])
+        Object.keys(EMPTY).map((key) => [key, experience[key] ?? EMPTY[key]]),
       );
 
       setForm(values);
       setEditingId(id);
       setSelectedSlots(
-        (experience.dining_experience_time_slots || [])
-          .map((slot) => slot.time_slot_id)
+        (experience.dining_experience_time_slots || []).map(
+          (slot) => slot.time_slot_id,
+        ),
       );
       setEditorOpen(true);
     } catch (err) {
@@ -160,7 +163,7 @@ export default function AdminExperiencesPage() {
     setSelectedSlots((previous) =>
       previous.includes(id)
         ? previous.filter((item) => item !== id)
-        : [...previous, id]
+        : [...previous, id],
     );
   }
 
@@ -182,10 +185,7 @@ export default function AdminExperiencesPage() {
       // Preserve the ID if schedule assignment fails.
       setEditingId(savedId);
 
-      await saveExperienceSchedules(
-        savedId,
-        selectedSlots
-      );
+      await saveExperienceSchedules(savedId, selectedSlots);
 
       setEditorOpen(false);
       await load();
@@ -194,7 +194,7 @@ export default function AdminExperiencesPage() {
       setError(
         savedId
           ? `${err.message} Review the saved experience and retry if necessary.`
-          : err.message
+          : err.message,
       );
     } finally {
       setSaving(false);
@@ -202,9 +202,7 @@ export default function AdminExperiencesPage() {
   }
 
   async function toggleStatus(experience) {
-    const action = experience.is_active
-      ? "Deactivate"
-      : "Activate";
+    const action = experience.is_active ? "Deactivate" : "Activate";
 
     if (!window.confirm(`${action} ${experience.name}?`)) {
       return;
@@ -215,10 +213,7 @@ export default function AdminExperiencesPage() {
     setSuccess("");
 
     try {
-      await updateExperienceStatus(
-        experience.id,
-        !experience.is_active
-      );
+      await updateExperienceStatus(experience.id, !experience.is_active);
 
       await load();
       setSuccess(`Experience ${action.toLowerCase()}d.`);
@@ -230,35 +225,23 @@ export default function AdminExperiencesPage() {
   }
 
   const visible = experiences.filter((item) => {
-    const matchesSearch = [
-      item.name,
-      item.dining_venues?.name,
-      item.category,
-    ]
+    const matchesSearch = [item.name, item.dining_venues?.name, item.category]
       .join(" ")
       .toLowerCase()
       .includes(search.toLowerCase());
 
-    return matchesSearch &&
-      (category === "all" || item.category === category);
+    return matchesSearch && (category === "all" || item.category === category);
   });
 
-  const venueSlots = slots.filter(
-    (slot) => slot.venue_id === form.venue_id
-  );
+  const venueSlots = slots.filter((slot) => slot.venue_id === form.venue_id);
 
   return (
     <div className="lcqc-exp-page">
       <header className="lcqc-exp-heading">
         <div>
-          <p className="lcqc-exp-eyebrow">
-            RESERVATION MANAGEMENT
-          </p>
+          <p className="lcqc-exp-eyebrow">RESERVATION MANAGEMENT</p>
           <h1>Dining & Experiences</h1>
-          <p>
-            Manage dining offers, packages, tours,
-            rates and availability.
-          </p>
+          <p>Manage dining offers, packages, tours, rates and availability.</p>
         </div>
 
         <button
@@ -285,9 +268,12 @@ export default function AdminExperiencesPage() {
       <div className="lcqc-exp-metrics">
         {[
           ["Total Experiences", experiences.length],
-          ["Active", experiences.filter(x => x.is_active).length],
-          ["Featured", experiences.filter(x => x.is_featured).length],
-          ["Online Booking", experiences.filter(x => x.booking_enabled).length],
+          ["Active", experiences.filter((x) => x.is_active).length],
+          ["Featured", experiences.filter((x) => x.is_featured).length],
+          [
+            "Online Booking",
+            experiences.filter((x) => x.booking_enabled).length,
+          ],
         ].map(([label, value]) => (
           <div key={label}>
             <span>{label}</span>
@@ -297,14 +283,9 @@ export default function AdminExperiencesPage() {
       </div>
 
       {editorOpen && (
-        <form
-          className="lcqc-exp-editor"
-          onSubmit={save}
-        >
+        <form className="lcqc-exp-editor" onSubmit={save}>
           <div className="lcqc-exp-section-heading">
-            <h2>
-              {editingId ? "Edit Experience" : "New Experience"}
-            </h2>
+            <h2>{editingId ? "Edit Experience" : "New Experience"}</h2>
             <button
               type="button"
               onClick={() => setEditorOpen(false)}
@@ -323,7 +304,7 @@ export default function AdminExperiencesPage() {
                   required
                   maxLength={150}
                   value={form.name}
-                  onChange={e => change("name", e.target.value)}
+                  onChange={(e) => change("name", e.target.value)}
                 />
               </Field>
 
@@ -332,13 +313,13 @@ export default function AdminExperiencesPage() {
                   required
                   disabled={Boolean(editingId)}
                   value={form.venue_id}
-                  onChange={e => {
+                  onChange={(e) => {
                     change("venue_id", e.target.value);
                     setSelectedSlots([]);
                   }}
                 >
                   <option value="">Select venue</option>
-                  {venues.map(venue => (
+                  {venues.map((venue) => (
                     <option key={venue.id} value={venue.id}>
                       {venue.name} ({venue.slug})
                       {!venue.is_active ? " — Inactive" : ""}
@@ -350,10 +331,12 @@ export default function AdminExperiencesPage() {
               <Field label="Category">
                 <select
                   value={form.category}
-                  onChange={e => change("category", e.target.value)}
+                  onChange={(e) => change("category", e.target.value)}
                 >
                   {Object.entries(CATEGORIES).map(([key, label]) => (
-                    <option key={key} value={key}>{label}</option>
+                    <option key={key} value={key}>
+                      {label}
+                    </option>
                   ))}
                 </select>
               </Field>
@@ -364,7 +347,7 @@ export default function AdminExperiencesPage() {
                   min="1"
                   max="1440"
                   value={form.duration_minutes}
-                  onChange={e => change("duration_minutes", e.target.value)}
+                  onChange={(e) => change("duration_minutes", e.target.value)}
                 />
               </Field>
 
@@ -372,7 +355,7 @@ export default function AdminExperiencesPage() {
                 <input
                   type="url"
                   value={form.image_url}
-                  onChange={e => change("image_url", e.target.value)}
+                  onChange={(e) => change("image_url", e.target.value)}
                 />
               </Field>
 
@@ -381,7 +364,7 @@ export default function AdminExperiencesPage() {
                   rows="2"
                   maxLength={500}
                   value={form.short_description}
-                  onChange={e => change("short_description", e.target.value)}
+                  onChange={(e) => change("short_description", e.target.value)}
                 />
               </Field>
 
@@ -389,7 +372,7 @@ export default function AdminExperiencesPage() {
                 <textarea
                   rows="4"
                   value={form.description}
-                  onChange={e => change("description", e.target.value)}
+                  onChange={(e) => change("description", e.target.value)}
                 />
               </Field>
 
@@ -397,7 +380,7 @@ export default function AdminExperiencesPage() {
                 <textarea
                   rows="3"
                   value={form.inclusions}
-                  onChange={e => change("inclusions", e.target.value)}
+                  onChange={(e) => change("inclusions", e.target.value)}
                 />
               </Field>
             </div>
@@ -408,7 +391,7 @@ export default function AdminExperiencesPage() {
               <Field label="Pricing Type">
                 <select
                   value={form.pricing_type}
-                  onChange={e => change("pricing_type", e.target.value)}
+                  onChange={(e) => change("pricing_type", e.target.value)}
                 >
                   <option value="per_person">Per Person</option>
                   <option value="per_booking">Per Booking</option>
@@ -422,7 +405,7 @@ export default function AdminExperiencesPage() {
                   min="0"
                   step="0.01"
                   value={form.adult_price}
-                  onChange={e => change("adult_price", e.target.value)}
+                  onChange={(e) => change("adult_price", e.target.value)}
                 />
               </Field>
 
@@ -432,7 +415,7 @@ export default function AdminExperiencesPage() {
                   min="0"
                   step="0.01"
                   value={form.child_price}
-                  onChange={e => change("child_price", e.target.value)}
+                  onChange={(e) => change("child_price", e.target.value)}
                 />
               </Field>
 
@@ -442,7 +425,7 @@ export default function AdminExperiencesPage() {
                   min="1"
                   required
                   value={form.min_guests}
-                  onChange={e => change("min_guests", e.target.value)}
+                  onChange={(e) => change("min_guests", e.target.value)}
                 />
               </Field>
 
@@ -451,7 +434,7 @@ export default function AdminExperiencesPage() {
                   type="number"
                   min={form.min_guests}
                   value={form.max_guests}
-                  onChange={e => change("max_guests", e.target.value)}
+                  onChange={(e) => change("max_guests", e.target.value)}
                 />
               </Field>
             </div>
@@ -462,12 +445,16 @@ export default function AdminExperiencesPage() {
               <input
                 type="checkbox"
                 checked={form.payment_required}
-                onChange={e => setForm(previous => ({
-                  ...previous,
-                  payment_required: e.target.checked,
-                  payment_type: e.target.checked ? "deposit" : "none",
-                  deposit_amount: "",
-                }))}
+                onChange={(e) =>
+                  setForm((previous) => ({
+                    ...previous,
+                    payment_required: e.target.checked,
+                    payment_type: e.target.checked ? "deposit" : "none",
+                    deposit_type: "per_person",
+                    deposit_amount: "",
+                    deposit_percentage: "",
+                  }))
+                }
               />
               Advance payment required after approval
             </label>
@@ -477,43 +464,133 @@ export default function AdminExperiencesPage() {
                 <Field label="Payment Type">
                   <select
                     value={form.payment_type}
-                    onChange={e => change("payment_type", e.target.value)}
+                    onChange={(e) =>
+                      setForm((previous) => ({
+                        ...previous,
+                        payment_type: e.target.value,
+                        deposit_type: "per_person",
+                        deposit_amount: "",
+                        deposit_percentage: "",
+                      }))
+                    }
                   >
-                    <option value="deposit">Deposit</option>
+                    <option value="deposit">Deposit / Down Payment</option>
                     <option value="full">Full Payment</option>
                   </select>
                 </Field>
 
                 {form.payment_type === "deposit" && (
                   <>
-                    <Field label="Deposit Amount (PHP)">
-                      <input
-                        type="number"
-                        min="0"
-                        step="0.01"
-                        value={form.deposit_amount}
-                        onChange={e => change("deposit_amount", e.target.value)}
-                      />
-                    </Field>
-
                     <Field label="Deposit Basis">
                       <select
                         value={form.deposit_type}
-                        onChange={e => change("deposit_type", e.target.value)}
+                        onChange={(e) =>
+                          setForm((previous) => ({
+                            ...previous,
+                            deposit_type: e.target.value,
+                            deposit_amount: "",
+                            deposit_percentage: "",
+                          }))
+                        }
                       >
-                        <option value="per_person">Per Person</option>
-                        <option value="per_booking">Per Booking</option>
+                        <option value="per_person">
+                          Fixed Amount Per Person
+                        </option>
+
+                        <option value="per_booking">
+                          Fixed Amount Per Booking
+                        </option>
+
+                        <option value="percentage">
+                          Percentage of Total Booking
+                        </option>
                       </select>
                     </Field>
+
+                    {form.deposit_type === "percentage" ? (
+                      <>
+                        <Field label="Down Payment Percentage (%)">
+                          <input
+                            type="number"
+                            min="0.01"
+                            max="100"
+                            step="0.01"
+                            required
+                            placeholder="50"
+                            value={form.deposit_percentage}
+                            onChange={(e) =>
+                              change("deposit_percentage", e.target.value)
+                            }
+                          />
+                        </Field>
+
+                        <Field label="Remaining Balance (%)">
+                          <input
+                            type="text"
+                            readOnly
+                            value={
+                              form.deposit_percentage !== "" &&
+                              Number(form.deposit_percentage) > 0 &&
+                              Number(form.deposit_percentage) <= 100
+                                ? `${(
+                                    100 - Number(form.deposit_percentage)
+                                  ).toFixed(2)}%`
+                                : "Not configured"
+                            }
+                          />
+                        </Field>
+
+                        <div className="lcqc-exp-muted">
+                          The required advance payment will be calculated
+                          automatically based on the total booking value.
+                        </div>
+
+                        {(form.pricing_type === "on_request" ||
+                          !form.adult_price ||
+                          Number(form.adult_price) <= 0) && (
+                          <p className="lcqc-exp-muted">
+                            A valid fixed booking price must be configured
+                            before this experience can accept percentage-based
+                            bookings.
+                          </p>
+                        )}
+                      </>
+                    ) : (
+                      <Field label="Deposit Amount (PHP)">
+                        <input
+                          type="number"
+                          min="0"
+                          step="0.01"
+                          value={form.deposit_amount}
+                          onChange={(e) =>
+                            change("deposit_amount", e.target.value)
+                          }
+                        />
+                      </Field>
+                    )}
                   </>
+                )}
+
+                {form.payment_type === "full" && (
+                  <p className="lcqc-exp-muted">
+                    Guests must settle the full booking value after staff
+                    approval.
+                  </p>
                 )}
               </div>
             )}
 
+            {!form.payment_required && (
+              <p className="lcqc-exp-muted">
+                No advance payment is required. Reservations will be confirmed
+                upon staff approval.
+              </p>
+            )}
+
             <h3>Operating Schedules</h3>
             <p className="lcqc-exp-muted">
-              Assign existing time slots from the selected venue.
-              Capacity is shared with other reservations at that venue.
+              Assign existing time slots from the selected venue. Capacity is
+              shared with other reservations at that venue.
             </p>
 
             <div className="lcqc-exp-schedules">
@@ -523,7 +600,7 @@ export default function AdminExperiencesPage() {
 
               {DAYS.map((day, index) => {
                 const daily = venueSlots.filter(
-                  slot => Number(slot.day_of_week) === index
+                  (slot) => Number(slot.day_of_week) === index,
                 );
 
                 if (!daily.length) return null;
@@ -531,11 +608,8 @@ export default function AdminExperiencesPage() {
                 return (
                   <div key={day} className="lcqc-exp-day">
                     <strong>{day}</strong>
-                    {daily.map(slot => (
-                      <label
-                        className="lcqc-exp-check"
-                        key={slot.id}
-                      >
+                    {daily.map((slot) => (
+                      <label className="lcqc-exp-check" key={slot.id}>
                         <input
                           type="checkbox"
                           checked={selectedSlots.includes(slot.id)}
@@ -563,7 +637,9 @@ export default function AdminExperiencesPage() {
                 <textarea
                   rows="4"
                   value={form.terms_and_conditions}
-                  onChange={e => change("terms_and_conditions", e.target.value)}
+                  onChange={(e) =>
+                    change("terms_and_conditions", e.target.value)
+                  }
                 />
               </Field>
 
@@ -571,7 +647,9 @@ export default function AdminExperiencesPage() {
                 <textarea
                   rows="3"
                   value={form.cancellation_policy}
-                  onChange={e => change("cancellation_policy", e.target.value)}
+                  onChange={(e) =>
+                    change("cancellation_policy", e.target.value)
+                  }
                 />
               </Field>
 
@@ -581,7 +659,7 @@ export default function AdminExperiencesPage() {
                   min="0"
                   max="9999"
                   value={form.sort_order}
-                  onChange={e => change("sort_order", e.target.value)}
+                  onChange={(e) => change("sort_order", e.target.value)}
                 />
               </Field>
             </div>
@@ -590,23 +668,17 @@ export default function AdminExperiencesPage() {
               <input
                 type="checkbox"
                 checked={form.is_featured}
-                onChange={e => change("is_featured", e.target.checked)}
+                onChange={(e) => change("is_featured", e.target.checked)}
               />
               Feature this experience on the booking page
             </label>
 
             <div className="lcqc-exp-actions">
-              <button
-                type="button"
-                onClick={() => setEditorOpen(false)}
-              >
+              <button type="button" onClick={() => setEditorOpen(false)}>
                 Cancel
               </button>
 
-              <button
-                type="submit"
-                className="lcqc-exp-primary"
-              >
+              <button type="submit" className="lcqc-exp-primary">
                 {saving ? "Saving..." : "Save Experience"}
               </button>
             </div>
@@ -619,16 +691,18 @@ export default function AdminExperiencesPage() {
           <input
             placeholder="Search experiences..."
             value={search}
-            onChange={e => setSearch(e.target.value)}
+            onChange={(e) => setSearch(e.target.value)}
           />
 
           <select
             value={category}
-            onChange={e => setCategory(e.target.value)}
+            onChange={(e) => setCategory(e.target.value)}
           >
             <option value="all">All Categories</option>
             {Object.entries(CATEGORIES).map(([key, label]) => (
-              <option key={key} value={key}>{label}</option>
+              <option key={key} value={key}>
+                {label}
+              </option>
             ))}
           </select>
 
@@ -646,14 +720,10 @@ export default function AdminExperiencesPage() {
           </div>
         ) : (
           <div className="lcqc-exp-cards">
-            {visible.map(item => (
+            {visible.map((item) => (
               <article className="lcqc-exp-card" key={item.id}>
                 {item.image_url ? (
-                  <img
-                    src={item.image_url}
-                    alt={item.name}
-                    loading="lazy"
-                  />
+                  <img src={item.image_url} alt={item.name} loading="lazy" />
                 ) : (
                   <div className="lcqc-exp-placeholder">
                     LAS CASAS QUEZON CITY
@@ -669,9 +739,7 @@ export default function AdminExperiencesPage() {
 
                   <h3>{item.name}</h3>
 
-                  <p className="lcqc-exp-muted">
-                    {item.dining_venues?.name}
-                  </p>
+                  <p className="lcqc-exp-muted">{item.dining_venues?.name}</p>
 
                   <p>{item.short_description || "No description yet."}</p>
 
@@ -682,14 +750,12 @@ export default function AdminExperiencesPage() {
                   </strong>
 
                   <p className="lcqc-exp-muted">
-                    Online booking: {item.booking_enabled ? "Enabled" : "Disabled"}
+                    Online booking:{" "}
+                    {item.booking_enabled ? "Enabled" : "Disabled"}
                   </p>
 
                   <div className="lcqc-exp-actions">
-                    <button
-                      onClick={() => openEdit(item.id)}
-                      disabled={saving}
-                    >
+                    <button onClick={() => openEdit(item.id)} disabled={saving}>
                       Edit
                     </button>
 
