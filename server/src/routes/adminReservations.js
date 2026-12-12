@@ -77,8 +77,14 @@ async function notifyCustomer(req, reservation, send) {
     );
 
     return result;
-  } catch {
-    console.error("[Reservations] Customer notification failed.");
+  } catch (error) {
+  console.error(
+    "[Reservations] Customer notification failed:",
+    String(error?.message || "Unknown error")
+      .replace(/https?:\/\/\S+/gi, "[URL REDACTED]")
+      .replace(/re_[a-zA-Z0-9_-]+/g, "[KEY REDACTED]")
+      .slice(0, 500)
+  );
 
     await recordActivity(req, "EMAIL_FAILED", reservation);
 

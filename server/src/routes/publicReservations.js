@@ -102,9 +102,15 @@ router.post(
           if (data.customer_email) {
             await sendReservationReceivedEmail(data);
           }
-        } catch {
-          console.error("[Reservations] Receipt email failed.");
-        }
+       } catch (error) {
+  console.error(
+    "[Reservations] Receipt email failed:",
+    String(error?.message || "Unknown error")
+      .replace(/https?:\/\/\S+/gi, "[URL REDACTED]")
+      .replace(/re_[a-zA-Z0-9_-]+/g, "[KEY REDACTED]")
+      .slice(0, 500)
+  );
+}
       }
 
       return res.status(201).json({
