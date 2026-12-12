@@ -1294,3 +1294,333 @@
     background-position: center center;
   }
 }
+
+
+/* =========================================
+   COMPACT CUSTOMER ACCOUNT & RESERVATIONS
+========================================= */
+
+/* Heritage background for customer account pages */
+
+.lcqc-customer-brand {
+  background-color: #26392e;
+  background-image:
+    linear-gradient(
+      rgba(0, 0, 0, 0.50),
+      rgba(0, 0, 0, 0.50)
+    ),
+    url("/experiences/DayTour/TourandDine2.jpg");
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  padding: 24px 20px;
+  text-align: center;
+}
+
+.lcqc-customer-brand .lcqc-header-logo {
+  width: 165px;
+  margin: 0 auto 12px;
+}
+
+.lcqc-customer-brand h1 {
+  color: #ffffff;
+  font-size: clamp(28px, 3.5vw, 40px);
+  margin: 0 0 8px;
+  text-shadow: 0 2px 8px rgba(0,0,0,.25);
+}
+
+.lcqc-customer-brand p {
+  color: #ffffff;
+  margin: 0;
+  font-size: 14px;
+}
+
+/* Wider and more compact dashboard */
+
+.lcqc-customer-card.dashboard {
+  width: calc(100% - 48px);
+  max-width: 1200px;
+  margin: 24px auto;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Welcome section */
+
+.customer-dashboard-header {
+  gap: 12px;
+  margin-bottom: 18px;
+  padding-bottom: 16px;
+}
+
+.customer-dashboard-header h2 {
+  font-size: 26px;
+  margin: 0 0 4px;
+}
+
+.customer-dashboard-header p {
+  margin: 0;
+  font-size: 13px;
+}
+
+.customer-dashboard-actions button {
+  min-height: 36px;
+  padding: 8px 16px;
+  font-size: 12px;
+}
+
+/* Compact horizontal reservation cards */
+
+.customer-reservation {
+  padding: 18px 22px;
+  margin-bottom: 14px;
+  border-radius: 8px;
+  box-sizing: border-box;
+}
+
+.customer-reservation-top {
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.customer-reservation-top small {
+  font-size: 10px;
+}
+
+.customer-reservation-top strong {
+  padding: 5px 10px;
+  font-size: 11px;
+}
+
+.customer-reservation h3 {
+  font-size: 23px;
+  line-height: 1.3;
+  margin: 8px 0 12px;
+}
+
+/* Four-column reservation information */
+
+.customer-reservation-details {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px 18px;
+  margin: 12px 0;
+}
+
+.customer-reservation-details > div,
+.customer-reservation-payment > div {
+  gap: 4px;
+}
+
+.customer-reservation-details span,
+.customer-reservation-payment span {
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.customer-reservation-details b {
+  font-size: 13px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+/* Compact payment information */
+
+.customer-reservation-payment {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 1fr);
+  gap: 12px 20px;
+  padding: 14px 0;
+  margin-top: 6px;
+}
+
+/* Horizontal payment breakdown */
+
+.customer-reservation-payment > div:first-child {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px 16px;
+  align-items: start;
+}
+
+.customer-reservation-payment > div:first-child > div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 0 !important;
+}
+
+.customer-reservation-payment > div:first-child > span {
+  grid-column: 3;
+  grid-row: 1;
+}
+
+.customer-reservation-payment > div:first-child > b {
+  grid-column: 3;
+  grid-row: 2;
+  font-size: 20px;
+  line-height: 1.3;
+}
+
+.customer-reservation-payment > div:first-child > div b {
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+/* Older reservations without full breakdown */
+
+.customer-reservation-payment > div:first-child:not(:has(> div)) {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* Reservations with only one breakdown field */
+
+.customer-reservation-payment > div:first-child:has(> div:only-of-type) {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.customer-reservation-payment > div:nth-child(2) b {
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* Compact status message */
+
+.customer-reservation-instruction {
+  padding: 10px 14px;
+  font-size: 12px;
+  line-height: 1.5;
+  border-radius: 5px;
+}
+
+/* New reservation button */
+
+.lcqc-customer-card.dashboard > .customer-primary {
+  margin-top: 18px;
+  padding: 12px 20px;
+}
+
+/* Tablet */
+
+@media (max-width: 900px) {
+
+  .customer-reservation-details {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .customer-reservation-payment {
+    grid-template-columns: 1fr;
+  }
+
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+
+  .lcqc-customer-brand {
+    padding: 20px 16px;
+  }
+
+  .lcqc-customer-brand .lcqc-header-logo {
+    width: 140px;
+    margin-bottom: 10px;
+  }
+
+  .lcqc-customer-card.dashboard {
+    width: calc(100% - 28px);
+    margin: 18px auto;
+  }
+
+  .customer-reservation {
+    padding: 16px;
+  }
+
+  .customer-reservation h3 {
+    font-size: 21px;
+  }
+
+  .customer-reservation-top {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .customer-reservation-details {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .customer-reservation-payment > div:first-child {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .customer-dashboard-actions {
+    width: 100%;
+  }
+
+  .customer-dashboard-actions button {
+    flex: 1;
+  }
+
+}
+
+@media (max-width: 360px) {
+
+  .customer-reservation-details {
+    grid-template-columns: 1fr;
+  }
+
+}
+
+/* FINAL CUSTOMER HEADER OVERRIDE */
+
+.lcqc-customer-brand {
+  background:
+    linear-gradient(
+      rgba(0, 0, 0, 0.50),
+      rgba(0, 0, 0, 0.50)
+    ),
+    url("/experiences/DayTour/TourandDine2.jpg")
+    center center / cover no-repeat !important;
+
+  padding: 24px 20px !important;
+  min-height: 0 !important;
+  height: auto !important;
+  text-align: center;
+}
+
+.lcqc-customer-brand .lcqc-header-logo {
+  width: 160px !important;
+  height: auto !important;
+  margin: 0 auto 12px !important;
+}
+
+.lcqc-customer-brand h1 {
+  font-size: clamp(28px, 3.5vw, 40px) !important;
+  line-height: 1.2 !important;
+  margin: 0 0 10px !important;
+  color: #ffffff !important;
+}
+
+.lcqc-customer-brand p {
+  font-size: 14px !important;
+  margin: 0 !important;
+  color: #ffffff !important;
+}
+
+@media (max-width: 600px) {
+  .lcqc-customer-brand {
+    padding: 20px 16px !important;
+  }
+
+  .lcqc-customer-brand .lcqc-header-logo {
+    width: 140px !important;
+  }
+}
