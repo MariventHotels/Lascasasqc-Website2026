@@ -31,18 +31,11 @@
 
 // export default HomePage;
 
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect } from "react";
 import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
 import "./styles/HomePage.css";
 
-const heroImages = [
-  "/Landing/Las Casas QC Photos-120.jpg",
-  "/Landing/Las Casas QC Photos-176.jpg",
-  "/Landing/Las Casas QC Photos-60.jpg",
-  "/Landing/Las Casas QC Photos-8.jpg",
-  "/Landing/Las Casas QC Photos-70.jpg",
-];
 
 const services = [
   {
@@ -99,8 +92,7 @@ const diningHighlights = [
 ];
 
 function HeroVideo() {
-  const videoRef = useRef(null);
-  const [allowMotion, setAllowMotion] = useState(false);
+  const [allowMotion, setAllowMotion] = useState(null);
   const [failed, setFailed] = useState(false);
 
   useEffect(() => {
@@ -120,37 +112,33 @@ function HeroVideo() {
       preference.removeEventListener("change", updatePreference);
   }, []);
 
-
   return (
     <div className="home-hero-media">
-      <img
-        className="home-hero-poster"
-        src={heroImages[0]}
-        alt="Heritage architecture at Las Casas Quezon City"
-        fetchPriority="high"
-      />
-
-      {allowMotion && !failed && (
-        <>
-          <video
-            ref={videoRef}
-            className="home-hero-video"
-            autoPlay
-            muted
-            loop
-            playsInline
-            preload="metadata"
-            poster={heroImages[0]}
-            aria-hidden="true"
+      {allowMotion === true && !failed && (
+        <video
+          className="home-hero-video"
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="auto"
+          aria-hidden="true"
+          onError={() => setFailed(true)}
+        >
+          <source
+            src="/videos/lcqc-hero.mp4"
+            type="video/mp4"
             onError={() => setFailed(true)}
-          >
-            <source
-              src="/videos/lcqc-hero.mp4"
-              type="video/mp4"
-              onError={() => setFailed(true)}
-            />
-          </video>
-        </>
+          />
+        </video>
+      )}
+
+      {(allowMotion === false || failed) && (
+        <img
+          className="home-hero-poster"
+          src="/Landing/Las Casas QC Photos-120.jpg"
+          alt="Heritage architecture at Las Casas Quezon City"
+        />
       )}
     </div>
   );
