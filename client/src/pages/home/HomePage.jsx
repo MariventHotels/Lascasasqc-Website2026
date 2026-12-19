@@ -3,8 +3,8 @@
 // import './styles/HomePage.css';
 
 // const heroImages = [
-//   '/Landing/Las Casas QC Photos-120.jpg', 
-//   '/Landing/Las Casas QC Photos-176.jpg', 
+//   '/Landing/Las Casas QC Photos-120.jpg',
+//   '/Landing/Las Casas QC Photos-176.jpg',
 //   '/Landing/Las Casas QC Photos-60.jpg',
 //   '/Landing/Las Casas QC Photos-8.jpg',
 //   '/Landing/Las Casas QC Photos-70.jpg',
@@ -32,73 +32,71 @@
 // export default HomePage;
 
 import { useState } from "react";
-import { Helmet } from 'react-helmet-async';
-import { Link } from 'react-router-dom';
-import './styles/HomePage.css';
+import { Helmet } from "react-helmet-async";
+import { Link } from "react-router-dom";
+import "./styles/HomePage.css";
 
 const heroImages = [
-  '/Landing/Las Casas QC Photos-120.jpg',
-  '/Landing/Las Casas QC Photos-176.jpg',
-  '/Landing/Las Casas QC Photos-60.jpg',
-  '/Landing/Las Casas QC Photos-8.jpg',
-  '/Landing/Las Casas QC Photos-70.jpg',
+  "/Landing/Las Casas QC Photos-120.jpg",
+  "/Landing/Las Casas QC Photos-176.jpg",
+  "/Landing/Las Casas QC Photos-60.jpg",
+  "/Landing/Las Casas QC Photos-8.jpg",
+  "/Landing/Las Casas QC Photos-70.jpg",
 ];
 
 const services = [
   {
-    title: 'Weddings',
-    image: '/homepage/services/daytour.jpg',
-    to: '/Home/Weddings',
+    title: "Weddings",
+    image: "/homepage/services/daytour.jpg",
+    to: "/Home/Weddings",
   },
   {
-    title: 'Social Events',
-    image: '/homepage/services/social events.jpg',
-    to: '/Home/SocialEvents',
+    title: "Social Events",
+    image: "/homepage/services/social events.jpg",
+    to: "/Home/SocialEvents",
   },
   {
-    title: 'Restaurant Dining',
-    image: '/homepage/services/Restaurant Dining.jpg',
-    to: '/Home/RestaurantDining',
+    title: "Restaurant Dining",
+    image: "/homepage/services/Restaurant Dining.jpg",
+    to: "/Home/RestaurantDining",
   },
   {
-    title: 'Private Dining',
-    image: '/homepage/services/Private Dining.jpg',
-    to: '/Home/PrivateDining',
+    title: "Private Dining",
+    image: "/homepage/services/Private Dining.jpg",
+    to: "/Home/PrivateDining",
   },
   {
-    title: 'Boutique Suites',
-    image: '/homepage/services/Suite.jpg',
-    to: '/Home/BoutiqueSuites',
+    title: "Boutique Suites",
+    image: "/homepage/services/Suite.jpg",
+    to: "/Home/BoutiqueSuites",
   },
   {
-    title: 'Photoshoots',
-    image: '/homepage/services/Photoshoot.jpg',
-    to: '/Home/Experiences',
+    title: "Photoshoots",
+    image: "/homepage/services/Photoshoot.jpg",
+    to: "/Home/Experiences",
   },
   {
-    title: 'Tours',
-    image: '/homepage/services/TourandDine.jpg',
-    to: '/Home/Experiences',
+    title: "Tours",
+    image: "/homepage/services/TourandDine.jpg",
+    to: "/Home/Experiences",
   },
   {
-    title: 'Activities & Entertainment',
-    image: '/homepage/services/events.jpg',
-    to: '/Home/Activities',
+    title: "Activities & Entertainment",
+    image: "/homepage/services/events.jpg",
+    to: "/Home/Activities",
   },
 ];
 
 const diningHighlights = [
   {
-    title: 'Kusina ni Nanay Maria',
-    image: '/dining/1.jpg',
+    title: "Kusina ni Nanay Maria",
+    image: "/dining/1.jpg",
   },
   {
-    title: 'Muni-Muni Bar & Cafe',
-    image: '/dining/Munimuni/cocktails.jpg',
+    title: "Muni-Muni Bar & Cafe",
+    image: "/dining/Munimuni/cocktails.jpg",
   },
 ];
-
-
 
 function HomePage() {
   const [showWeddingPromo, setShowWeddingPromo] = useState(true);
@@ -113,10 +111,7 @@ function HomePage() {
           content="Discover heritage-inspired dining, celebrations, private events, and experiences at Las Casas Quezon City."
         />
 
-        <meta
-          property="og:title"
-          content="Las Casas Quezon City"
-        />
+        <meta property="og:title" content="Las Casas Quezon City" />
 
         <meta
           property="og:description"
@@ -125,17 +120,11 @@ function HomePage() {
 
         <meta property="og:type" content="website" />
 
-        <meta
-          name="twitter:card"
-          content="summary_large_image"
-        />
+        <meta name="twitter:card" content="summary_large_image" />
       </Helmet>
 
       {/* Hero Section */}
-      <section
-        className="home-hero"
-        aria-labelledby="home-heading"
-      >
+      <section className="home-hero" aria-labelledby="home-heading">
         <div className="home-hero-images">
           {heroImages.map((image, index) => (
             <img
@@ -144,12 +133,12 @@ function HomePage() {
               alt="Las Casas Quezon City"
               width="1600"
               height="1000"
-              fetchPriority={index === 0 ? 'high' : undefined}
+              fetchPriority={index === 0 ? "high" : undefined}
             />
           ))}
         </div>
 
-          {/* Floating Weddings Ads */}
+        {/* Floating Weddings Ads */}
         {showWeddingPromo && (
           <div className="hero-floating-card">
             <button
@@ -160,10 +149,7 @@ function HomePage() {
               ×
             </button>
 
-            <img
-              src="/popup/webpop-up.jpg"
-              alt="Wedding Promo"
-            />
+            <img src="/popup/webpop-up.jpg" alt="Wedding Promo" />
 
             <div className="hero-floating-content">
               <h3>
@@ -189,61 +175,70 @@ function HomePage() {
             </div>
           </div>
         )}
-
       </section>
 
-        {/* Featured Promos */}
+      {/* Featured Promos */}
       <section className="home-promos">
         <div className="home-promos-header">
           <p className="featured-offers">Featured Offers</p>
           <h2>Discover What's New</h2>
           <p>
-            Explore curated experiences, seasonal promotions,
-            and unforgettable moments at Las Casas Quezon City.
+            Explore curated experiences, seasonal promotions, and unforgettable
+            moments at Las Casas Quezon City.
           </p>
         </div>
 
         <div className="promo-grid">
-
-          <Link to="/Home/Experiences" className="promo-card">
-            <img
-              src="/promos/promo1.jpg"
-              alt="Wedding Packages"
-            />
-            <div className="promo-content">
-              <h3>Heritage Day Tour</h3>
-              <p>
-                Explore the rich history and timeless architecture of Las Casas with a self-guided cultural day tour experience.
-              </p>
-            </div>
-          </Link>
-
           <Link to="/Home/RestaurantDining" className="promo-card">
             <img
-              src="/promos/promo2.jpg"
-              alt="Dining Experiences"
+              src="/promos/festive-buffet-2026.jpg"
+              alt="Festive Buffet Nights with Lechon Baboy"
+              loading="lazy"
+              width="1080"
+              height="1350"
             />
             <div className="promo-content">
-              <h3>Weekend Buffet Feast</h3>
+              <h3>Festive Buffet Nights</h3>
               <p>
-                Indulge in a lavish buffet experience featuring local and international flavors, available every weekend.
+                Enjoy crispy lechon baboy and Filipino favorites from December
+                17-23 for PHP 1,099 per person.
               </p>
             </div>
           </Link>
 
-          <Link to="/Home/BoutiqueSuites" className="promo-card">
+          <Link to="/Home/Activities" className="promo-card">
             <img
-              src="/promos/promo3.jpg"
-              alt="Boutique Suites"
+              src="/promos/simbang-gabi-2026.jpg"
+              alt="Simbang Gabi and Christmas Day Mass Schedule"
+              loading="lazy"
+              width="1080"
+              height="1350"
             />
             <div className="promo-content">
-              <h3>Weekday Salo-Salo Special</h3>
+              <h3>Simbang Gabi at Las Casas</h3>
               <p>
-                Enjoy a hearty set meal perfect for family gatherings, team lunches, and casual weekday dining.
+                Celebrate Simbang Gabi from December 15-23 and Christmas Day
+                Mass on December 25.
               </p>
             </div>
           </Link>
 
+          <Link to="/Home/Activities" className="promo-card">
+            <img
+              src="/promos/event-spaces.jpg"
+              alt="Elegant Function Rooms and Event Spaces"
+              loading="lazy"
+              width="1080"
+              height="1350"
+            />
+            <div className="promo-content">
+              <h3>Elegant Event Spaces</h3>
+              <p>
+                Discover charming venues for intimate gatherings, corporate
+                events, and grand celebrations.
+              </p>
+            </div>
+          </Link>
         </div>
       </section>
 
@@ -258,20 +253,16 @@ function HomePage() {
         />
 
         <div>
-          <p className="eyebrow">
-            Elegant destinations
-          </p>
+          <p className="eyebrow">Elegant destinations</p>
 
           <h2>Weddings</h2>
 
           <p>
-            Celebrate your love story in a setting with
-            character, warmth, and enduring charm.
+            Celebrate your love story in a setting with character, warmth, and
+            enduring charm.
           </p>
 
-          <Link to="/Home/Weddings">
-            Explore wedding packages
-          </Link>
+          <Link to="/Home/Weddings">Explore wedding packages</Link>
         </div>
       </section>
 
@@ -281,11 +272,7 @@ function HomePage() {
         aria-label="Explore Las Casas Quezon City"
       >
         {services.map((service) => (
-          <Link
-            className="service-card"
-            to={service.to}
-            key={service.title}
-          >
+          <Link className="service-card" to={service.to} key={service.title}>
             <img
               src={service.image}
               alt=""
@@ -299,28 +286,17 @@ function HomePage() {
         ))}
       </section>
 
-    
       {/* Dining */}
-      <section
-        className="home-dining"
-        aria-labelledby="dining-heading"
-      >
+      <section className="home-dining" aria-labelledby="dining-heading">
         <header>
-          <p className="eyebrow">
-            Gather around the table
-          </p>
+          <p className="eyebrow">Gather around the table</p>
 
-          <h2 id="dining-heading">
-            Dining experiences
-          </h2>
+          <h2 id="dining-heading">Dining experiences</h2>
         </header>
 
         <div className="dining-highlight-grid">
           {diningHighlights.map((highlight) => (
-            <Link
-              to="/Home/RestaurantDining"
-              key={highlight.title}
-            >
+            <Link to="/Home/RestaurantDining" key={highlight.title}>
               <img
                 src={highlight.image}
                 alt={highlight.title}
@@ -337,17 +313,11 @@ function HomePage() {
 
       {/* CTA */}
       <section className="home-cta">
-        <p className="eyebrow">
-          Make it memorable
-        </p>
+        <p className="eyebrow">Make it memorable</p>
 
-        <h2>
-          Begin your Las Casas story
-        </h2>
+        <h2>Begin your Las Casas story</h2>
 
-        <Link to="/Home/ContactUs">
-          Contact the team
-        </Link>
+        <Link to="/Home/ContactUs">Contact the team</Link>
       </section>
     </article>
   );

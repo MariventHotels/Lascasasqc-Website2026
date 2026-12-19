@@ -11,7 +11,7 @@ function RestaurantDiningPage() {
     <article className="restaurant-page">
       <Helmet>
         <title>Restaurant Dining | Las Casas Quezon City</title>
-        <meta name="description" content="Explore Filipino and Italian restaurant dining, plus bar and cafe offerings, at Las Casas Quezon City." />
+        <meta name="description" content="Explore authentic Filipino dining, bar and cafe offerings at Las Casas Quezon City." />
         <meta property="og:title" content="Restaurant Dining | Las Casas Quezon City" />
         <meta property="og:description" content="Explore restaurant dining at Las Casas Quezon City." />
         <meta property="og:type" content="website" />
@@ -25,7 +25,7 @@ function RestaurantDiningPage() {
           <div className='restaurant-hero-content'>
             <p className="eyebrow">Gather around the table</p>
             <h1 className='restaurant-title'>Restaurant Dining</h1>
-            <p className='restaurant-desc'>Explore familiar Filipino flavors, Italian favorites, and inviting spaces for dining with the people you love.</p>
+            <p className='restaurant-desc'>Explore familiar Filipino flavors, refreshing drinks, and inviting spaces for dining with the people you love.</p>
           </div>
       </header>
 
@@ -47,7 +47,7 @@ function RestaurantDiningPage() {
         <h2>Reservations and inquiries
         </h2>
         <p>The team is available daily from 11am to 9pm. Call 
-          <a href="tel:+639563469582">+63 956 346 9582</a>.
+          <a href="tel:+639458271932">+63 945 827 1932</a>.
           </p>
           </aside>
       {/* TODO(verify against live site): confirm current menu availability, restaurant operating hours, reservation workflow, and whether the external downloadable menu should be restored. */}

@@ -257,3 +257,124 @@ a {
     white-space: normal;
   }
 }
+
+/* =========================================
+   LCQC MINIMAL FOOTER
+========================================= */
+
+.site-footer {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  padding: 26px max(24px, calc((100% - 70rem) / 2)) 16px;
+  gap: 20px 60px;
+  background: #442d20;
+  font-family: "Futura", Arial, sans-serif;
+  font-size: 13px;
+}
+
+.site-footer section {
+  min-width: 0;
+}
+
+.site-footer h2 {
+  font-family: "Junius", Georgia, serif;
+  font-size: 22px;
+  font-weight: 400;
+  line-height: 1.2;
+  margin: 0 0 10px;
+}
+
+.site-footer p {
+  font-size: 13px;
+  line-height: 1.6;
+  margin: 0 0 8px;
+}
+
+.site-footer label {
+  display: block;
+  font-size: 12px;
+  margin-bottom: 5px;
+}
+
+.site-footer .email-row {
+  gap: 6px;
+  max-width: 420px;
+}
+
+.site-footer .email-row input {
+  padding: 9px 12px;
+  border: 1px solid #dfccb8;
+  border-radius: 2px;
+  font-size: 13px;
+}
+
+.site-footer .email-row button {
+  padding: 9px 14px;
+  font-size: 12px;
+  cursor: pointer;
+  border-radius: 2px;
+}
+
+.site-footer .social-links {
+  gap: 18px;
+  margin-top: 12px;
+}
+
+.site-footer a {
+  overflow-wrap: anywhere;
+  text-decoration: none;
+}
+
+.site-footer a:hover {
+  text-decoration: underline;
+}
+
+.site-footer .copyright {
+  grid-column: 1 / -1;
+  border-top: 1px solid rgba(255,255,255,.15);
+  padding-top: 14px;
+  margin: 0;
+  font-size: 11px;
+  text-align: center;
+}
+
+@media (max-width: 640px) {
+  .site-footer {
+    grid-template-columns: 1fr;
+    padding: 24px 20px 16px;
+    gap: 22px;
+  }
+
+  .site-footer h2 {
+    font-size: 21px;
+  }
+}
+
+
+/* LCQC FOOTER BRAND COLOR CORRECTION */
+
+.site-footer {
+  background: #c7511b;
+  color: #fff;
+}
+
+.site-footer h2,
+.site-footer p,
+.site-footer label,
+.site-footer a {
+  color: #fff;
+}
+
+.site-footer .email-row button {
+  background: #f0e3d1;
+  color: #a63e12;
+}
+
+.site-footer .email-row button:hover {
+  background: #fff;
+}
+
+.site-footer .copyright {
+  color: #fff;
+  opacity: 1;
+  border-top-color: rgba(255,255,255,.25);
+}

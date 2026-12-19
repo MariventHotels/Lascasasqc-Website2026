@@ -455,3 +455,306 @@
   .home-hero-images img { animation: none; }
   .home-hero-images img:not(:first-child) { display: none; }
 }
+
+/* =========================================
+   LCQC HOMEPAGE DESIGN REFINEMENTS
+========================================= */
+
+/* WEDDING FEATURE */
+
+.home-wedding-feature {
+  grid-template-columns: 1.15fr 1fr;
+  min-height: 0;
+  background: #f0e3d1;
+}
+
+.home-wedding-feature img {
+  width: 100%;
+  height: 100%;
+  min-height: 380px;
+  max-height: 480px;
+  object-fit: cover;
+}
+
+.home-wedding-feature > div {
+  max-width: 560px;
+  padding: clamp(28px, 4vw, 60px);
+}
+
+.home-wedding-feature .eyebrow {
+  color: #87683d;
+  font-size: 12px;
+  letter-spacing: 2.5px;
+  margin-bottom: 12px;
+}
+
+.home-wedding-feature h2 {
+  font-size: clamp(38px, 4vw, 58px);
+  font-weight: 400;
+  line-height: 1.1;
+  margin: 0 0 20px;
+}
+
+.home-wedding-feature h2::after {
+  content: "";
+  display: block;
+  width: 55px;
+  height: 2px;
+  background: #a68a58;
+  margin-top: 20px;
+}
+
+.home-wedding-feature p:not(.eyebrow) {
+  font-family: "Futura", sans-serif;
+  font-size: 16px;
+  line-height: 1.8;
+  color: #65513e;
+}
+
+.home-wedding-feature a {
+  padding: 13px 24px;
+  font-family: "Futura", sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: .5px;
+  transition: background .25s ease;
+}
+
+.home-wedding-feature a:hover {
+  background: #a64f1a;
+}
+
+
+/* DINING EXPERIENCES */
+
+.home-dining {
+  padding: 48px 24px;
+  background: #fcf8f1;
+}
+
+.home-dining header {
+  margin: 0 auto 26px;
+}
+
+.home-dining .eyebrow {
+  color: #87683d;
+  font-size: 12px;
+  letter-spacing: 2px;
+  margin: 0 0 10px;
+}
+
+.home-dining h2 {
+  font-size: clamp(32px, 4vw, 44px);
+  font-weight: 400;
+  margin: 0;
+}
+
+.dining-highlight-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  max-width: 1050px;
+  gap: 24px;
+}
+
+.dining-highlight-grid a {
+  min-height: 0;
+  aspect-ratio: 16 / 10;
+  border-radius: 4px;
+}
+
+.dining-highlight-grid img {
+  opacity: 1;
+}
+
+.dining-highlight-grid a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    transparent 40%,
+    rgba(0,0,0,.75) 100%
+  );
+  pointer-events: none;
+}
+
+.dining-highlight-grid span {
+  left: 24px;
+  bottom: 24px;
+  font-family: "Junius", Georgia, serif;
+  font-size: clamp(22px, 2.5vw, 30px);
+  line-height: 1.2;
+}
+
+
+/* FEATURED PROMOTIONS */
+
+.home-promos {
+  padding: 40px 24px;
+}
+
+.home-promos-header {
+  margin: 0 auto 24px;
+}
+
+.home-promos-header .featured-offers {
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #87683d;
+}
+
+.home-promos-header h2 {
+  font-size: clamp(32px, 4vw, 44px);
+  margin: 8px 0 12px;
+}
+
+.home-promos-header p:last-child {
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.promo-grid {
+  max-width: 1120px;
+  gap: 20px;
+}
+
+.promo-card {
+  border-radius: 4px;
+  box-shadow: 0 4px 16px rgba(0,0,0,.07);
+}
+
+.promo-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: contain;
+  background: #f0e8dc;
+}
+
+.promo-card:hover img {
+  transform: none;
+}
+
+.promo-card:hover {
+  transform: translateY(-3px);
+}
+
+.promo-content {
+  padding: 16px 18px;
+}
+
+.promo-content h3 {
+  font-size: 22px;
+  margin: 0 0 8px;
+}
+
+.promo-content p {
+  font-size: 13px;
+  line-height: 1.6;
+  margin: 0;
+}
+
+
+/* COMPACT CONTACT CTA */
+
+.home-cta {
+  padding: 32px 20px;
+  border-bottom: 1px solid rgba(255,255,255,.15);
+}
+
+.home-cta .eyebrow {
+  font-size: 11px;
+  letter-spacing: 2px;
+  margin: 0 0 8px;
+}
+
+.home-cta h2 {
+  font-size: clamp(26px, 3vw, 36px);
+  margin: 0 0 10px;
+}
+
+.home-cta a {
+  margin-top: 8px;
+  padding: 11px 24px;
+  font-size: 13px;
+  font-family: "Futura", sans-serif;
+}
+
+
+/* RESPONSIVE LAYOUT */
+
+@media (max-width: 900px) {
+  .home-wedding-feature {
+    grid-template-columns: 1fr;
+  }
+
+  .home-wedding-feature img {
+    min-height: 0;
+    height: 340px;
+  }
+
+  .home-wedding-feature > div {
+    max-width: none;
+    padding: 32px 24px;
+  }
+
+  .promo-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .home-dining,
+  .home-promos {
+    padding: 32px 16px;
+  }
+
+  .dining-highlight-grid,
+  .promo-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .dining-highlight-grid a {
+    min-height: 0;
+  }
+
+  .home-wedding-feature img {
+    height: 260px;
+  }
+
+  .home-cta {
+    padding: 26px 16px;
+  }
+}
+
+
+/* LCQC BRAND COLOR CORRECTION */
+
+.home-cta {
+  background: #c7511b;
+  color: #fff;
+}
+
+.home-cta .eyebrow,
+.home-cta h2 {
+  color: #fff;
+}
+
+.home-cta a {
+  background: #fff;
+  color: #a63e12;
+}
+
+.home-cta a:hover {
+  background: #f0e3d1;
+}
+
+.home-wedding-feature a {
+  background: #c7511b;
+  color: #fff;
+}
+
+.home-wedding-feature a:hover {
+  background: #a63e12;
+}

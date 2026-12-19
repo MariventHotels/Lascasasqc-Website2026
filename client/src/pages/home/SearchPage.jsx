@@ -7,7 +7,7 @@ const searchablePages = [
   { title: 'Our Story', description: 'The heritage story behind Las Casas Quezon City.', path: '/Home/OurStory', terms: 'history heritage casas collection' },
   { title: 'Weddings', description: 'Intimate, classic, signature, and grand wedding packages.', path: '/Home/Weddings', terms: 'wedding vows couples celebration venue' },
   { title: 'Social Events', description: 'Debuts, birthdays, baptisms, and despedida de soltera celebrations.', path: '/Home/SocialEvents', terms: 'birthday debut baptism party celebration' },
-  { title: 'Restaurant Dining', description: 'Filipino, Italian, bar, and cafe dining experiences.', path: '/Home/RestaurantDining', terms: 'food kusina la bella pizza italian filipino restaurant' },
+  { title: 'Restaurant Dining', description: 'Filipino restaurant, bar, and cafe dining experiences.', path: '/Home/RestaurantDining', terms: 'food kusina muni muni filipino restaurant bar cafe buffet' },
   { title: 'Private Dining', description: 'Private dining spaces for celebrations and small meetings.', path: '/Home/PrivateDining', terms: 'private dinner tea room casa monroy palanca castillo' },
   { title: 'Experiences', description: 'Tour and Dine and heritage-inspired photoshoots.', path: '/Home/Experiences', terms: 'tour photoshoot day tour experience' },
   { title: 'Activities & Event Spaces', description: 'Heritage-inspired spaces for gatherings and milestones.', path: '/Home/Activities', terms: 'chapel garden plaza casa juico event space' },

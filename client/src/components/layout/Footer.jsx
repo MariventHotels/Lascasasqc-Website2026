@@ -14,7 +14,7 @@ function Footer() {
       </section>
       <section aria-labelledby="contact-heading" className="footer-contact">
         <h2 id="contact-heading">Las Casas Quezon City</h2>
-        <p>For inquiries and reservations: <a href="tel:+639171366796">+63 917 136 6796</a></p>
+        <p>For general inquiries and reservations:</p>
         <p><a href="mailto:contact@lascasasqc.com">contact@lascasasqc.com</a></p>
         <div className="social-links" aria-label="Social media">
           <a href="https://www.facebook.com/LasCasasQC/" target="_blank" rel="noopener noreferrer">Facebook</a>
