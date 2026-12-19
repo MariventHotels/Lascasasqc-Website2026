@@ -758,3 +758,126 @@
 .home-wedding-feature a:hover {
   background: #a63e12;
 }
+
+/* LCQC CINEMATIC VIDEO HERO */
+
+.home-hero {
+    position: relative;
+    width: 100%;
+    height: 82vh;
+    height: 82svh;
+    min-height: 420px;
+    max-height: 900px;
+    overflow: hidden;
+    isolation: isolate;
+    background: #2c2119;
+}
+
+.home-hero-media {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.home-hero-poster,
+.home-hero-video {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+.home-hero-video {
+    z-index: 1;
+}
+
+.hero-video-toggle {
+    position: absolute;
+    right: 20px;
+    bottom: 20px;
+    z-index: 5;
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: 1px solid rgba(255,255,255,.65);
+    border-radius: 50%;
+    background: rgba(0,0,0,.35);
+    color: #fff;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.hero-video-toggle:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 4px;
+}
+
+@media (max-width: 768px) {
+
+    .home-hero {
+        height: 70vh;
+        height: 70svh;
+        min-height: 320px;
+        max-height: 680px;
+    }
+
+    .home-hero .hero-floating-card {
+        left: 12px;
+        bottom: 14px;
+        width: min(280px, calc(100% - 78px));
+        height: auto;
+        min-height: 120px;
+        max-width: 100%;
+    }
+
+    .home-hero .hero-floating-card img {
+        width: 32%;
+        height: auto;
+        object-fit: cover;
+    }
+
+    .home-hero .hero-floating-content {
+        padding: 14px 12px 12px;
+        min-width: 0;
+    }
+
+    .home-hero .hero-floating-content h3 {
+        font-size: 16px;
+        margin: 0 18px 6px 0;
+    }
+
+    .home-hero .hero-floating-content p {
+        font-size: 10px;
+        margin-bottom: 8px;
+    }
+
+    .home-hero .hero-floating-btn {
+        font-size: 10px;
+        padding: 7px 10px;
+    }
+
+    .home-hero .floating-card-close {
+        top: 8px;
+        right: 8px;
+        font-size: 18px;
+    }
+
+    .hero-video-toggle {
+        right: 12px;
+        bottom: 14px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .home-hero .hero-floating-card {
+        animation: none;
+        transform: none;
+        opacity: 1;
+    }
+}

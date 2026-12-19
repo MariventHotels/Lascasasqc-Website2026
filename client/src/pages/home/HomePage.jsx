@@ -26,12 +26,12 @@
 // ];
 
 // function HomePage() {
-//   return <article className="home-page"><Helmet><title>Las Casas Quezon City</title><meta name="description" content="Discover heritage-inspired dining, celebrations, private events, and experiences at Las Casas Quezon City." /><meta property="og:title" content="Las Casas Quezon City" /><meta property="og:description" content="Heritage-inspired dining, celebrations, and experiences in Quezon City." /><meta property="og:type" content="website" /><meta name="twitter:card" content="summary_large_image" /></Helmet><section className="home-hero" aria-labelledby="home-heading"><div className="home-hero-images">{heroImages.map((image, index) => <img key={image} src={image} alt="Las Casas Quezon City" width="1600" height="1000" fetchPriority={index === 0 ? 'high' : undefined} />)}</div><div className="home-hero-content"><img src="/logo/Logo LCQC brown.png" alt="Las Casas Quezon City" width="370" height="155" /><h1 id="home-heading">Heritage in the Heart of Metro</h1><p>Celebrate, dine, and create lasting memories in Quezon City.</p><Link to="/Home/ContactUs">Plan your visit</Link></div></section><section className="home-intro" aria-labelledby="discover-heading"><p className="eyebrow">Las Casas Quezon City</p><h2 id="discover-heading">A place for stories worth sharing</h2><p>Discover a distinctive setting for meaningful celebrations, memorable meals, and heritage-inspired experiences.</p></section><section className="service-grid" aria-label="Explore Las Casas Quezon City">{services.map((service) => <Link className="service-card" to={service.to} key={service.title}><img src={service.image} alt="" width="900" height="650" loading="lazy" /><span>{service.title}</span></Link>)}</section><section className="home-wedding-feature"><img src="/homepage/wedding/1.jpg" alt="Wedding celebration at Las Casas Quezon City" width="1200" height="800" loading="lazy" /><div><p className="eyebrow">Elegant destinations</p><h2>Weddings</h2><p>Celebrate your love story in a setting with character, warmth, and enduring charm.</p><Link to="/Home/Weddings">Explore wedding packages</Link></div></section><section className="home-dining" aria-labelledby="dining-heading"><header><p className="eyebrow">Gather around the table</p><h2 id="dining-heading">Dining experiences</h2></header><div className="dining-highlight-grid">{diningHighlights.map((highlight) => <Link to="/Home/RestaurantDining" key={highlight.title}><img src={highlight.image} alt={highlight.title} width="900" height="650" loading="lazy" /><span>{highlight.title}</span></Link>)}</div></section><section className="home-cta"><p className="eyebrow">Make it memorable</p><h2>Begin your Las Casas story</h2><Link to="/Home/ContactUs">Contact the team</Link></section>{/* TODO(verify against live site): confirm the active homepage promotion, carousel timing, Instagram integrations, and current service imagery before launch. */}</article>;
+//   return <article className="home-page"><Helmet><title>Las Casas Quezon City</title><meta name="description" content="Discover heritage-inspired dining, celebrations, private events, and experiences at Las Casas Quezon City." /><meta property="og:title" content="Las Casas Quezon City" /><meta property="og:description" content="Heritage-inspired dining, celebrations, and experiences in Quezon City." /><meta property="og:type" content="website" /><meta name="twitter:card" content="summary_large_image" /></Helmet><section className="home-hero" aria-label="Discover Las Casas Quezon City"><div className="home-hero-images">{heroImages.map((image, index) => <img key={image} src={image} alt="Las Casas Quezon City" width="1600" height="1000" fetchPriority={index === 0 ? 'high' : undefined} />)}</div><div className="home-hero-content"><img src="/logo/Logo LCQC brown.png" alt="Las Casas Quezon City" width="370" height="155" /><h1 id="home-heading">Heritage in the Heart of Metro</h1><p>Celebrate, dine, and create lasting memories in Quezon City.</p><Link to="/Home/ContactUs">Plan your visit</Link></div></section><section className="home-intro" aria-labelledby="discover-heading"><p className="eyebrow">Las Casas Quezon City</p><h2 id="discover-heading">A place for stories worth sharing</h2><p>Discover a distinctive setting for meaningful celebrations, memorable meals, and heritage-inspired experiences.</p></section><section className="service-grid" aria-label="Explore Las Casas Quezon City">{services.map((service) => <Link className="service-card" to={service.to} key={service.title}><img src={service.image} alt="" width="900" height="650" loading="lazy" /><span>{service.title}</span></Link>)}</section><section className="home-wedding-feature"><img src="/homepage/wedding/1.jpg" alt="Wedding celebration at Las Casas Quezon City" width="1200" height="800" loading="lazy" /><div><p className="eyebrow">Elegant destinations</p><h2>Weddings</h2><p>Celebrate your love story in a setting with character, warmth, and enduring charm.</p><Link to="/Home/Weddings">Explore wedding packages</Link></div></section><section className="home-dining" aria-labelledby="dining-heading"><header><p className="eyebrow">Gather around the table</p><h2 id="dining-heading">Dining experiences</h2></header><div className="dining-highlight-grid">{diningHighlights.map((highlight) => <Link to="/Home/RestaurantDining" key={highlight.title}><img src={highlight.image} alt={highlight.title} width="900" height="650" loading="lazy" /><span>{highlight.title}</span></Link>)}</div></section><section className="home-cta"><p className="eyebrow">Make it memorable</p><h2>Begin your Las Casas story</h2><Link to="/Home/ContactUs">Contact the team</Link></section>{/* TODO(verify against live site): confirm the active homepage promotion, carousel timing, Instagram integrations, and current service imagery before launch. */}</article>;
 // }
 
 // export default HomePage;
 
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
 import "./styles/HomePage.css";
@@ -98,6 +98,64 @@ const diningHighlights = [
   },
 ];
 
+function HeroVideo() {
+  const videoRef = useRef(null);
+  const [allowMotion, setAllowMotion] = useState(false);
+  const [failed, setFailed] = useState(false);
+
+  useEffect(() => {
+    const preference = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    );
+
+    function updatePreference() {
+      setAllowMotion(!preference.matches);
+    }
+
+    updatePreference();
+
+    preference.addEventListener("change", updatePreference);
+
+    return () =>
+      preference.removeEventListener("change", updatePreference);
+  }, []);
+
+
+  return (
+    <div className="home-hero-media">
+      <img
+        className="home-hero-poster"
+        src={heroImages[0]}
+        alt="Heritage architecture at Las Casas Quezon City"
+        fetchPriority="high"
+      />
+
+      {allowMotion && !failed && (
+        <>
+          <video
+            ref={videoRef}
+            className="home-hero-video"
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="metadata"
+            poster={heroImages[0]}
+            aria-hidden="true"
+            onError={() => setFailed(true)}
+          >
+            <source
+              src="/videos/lcqc-hero.mp4"
+              type="video/mp4"
+              onError={() => setFailed(true)}
+            />
+          </video>
+        </>
+      )}
+    </div>
+  );
+}
+
 function HomePage() {
   const [showWeddingPromo, setShowWeddingPromo] = useState(true);
 
@@ -124,19 +182,8 @@ function HomePage() {
       </Helmet>
 
       {/* Hero Section */}
-      <section className="home-hero" aria-labelledby="home-heading">
-        <div className="home-hero-images">
-          {heroImages.map((image, index) => (
-            <img
-              key={image}
-              src={image}
-              alt="Las Casas Quezon City"
-              width="1600"
-              height="1000"
-              fetchPriority={index === 0 ? "high" : undefined}
-            />
-          ))}
-        </div>
+      <section className="home-hero" aria-label="Discover Las Casas Quezon City">
+        <HeroVideo />
 
         {/* Floating Weddings Ads */}
         {showWeddingPromo && (
