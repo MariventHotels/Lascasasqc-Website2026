@@ -455,3 +455,601 @@
   .home-hero-images img { animation: none; }
   .home-hero-images img:not(:first-child) { display: none; }
 }
+
+/* =========================================
+   LCQC HOMEPAGE DESIGN REFINEMENTS
+========================================= */
+
+/* WEDDING FEATURE */
+
+.home-wedding-feature {
+  grid-template-columns: 1.15fr 1fr;
+  min-height: 0;
+  background: #f0e3d1;
+}
+
+.home-wedding-feature img {
+  width: 100%;
+  height: 100%;
+  min-height: 380px;
+  max-height: 480px;
+  object-fit: cover;
+}
+
+.home-wedding-feature > div {
+  max-width: 560px;
+  padding: clamp(28px, 4vw, 60px);
+}
+
+.home-wedding-feature .eyebrow {
+  color: #87683d;
+  font-size: 12px;
+  letter-spacing: 2.5px;
+  margin-bottom: 12px;
+}
+
+.home-wedding-feature h2 {
+  font-size: clamp(38px, 4vw, 58px);
+  font-weight: 400;
+  line-height: 1.1;
+  margin: 0 0 20px;
+}
+
+.home-wedding-feature h2::after {
+  content: "";
+  display: block;
+  width: 55px;
+  height: 2px;
+  background: #a68a58;
+  margin-top: 20px;
+}
+
+.home-wedding-feature p:not(.eyebrow) {
+  font-family: "Futura", sans-serif;
+  font-size: 16px;
+  line-height: 1.8;
+  color: #65513e;
+}
+
+.home-wedding-feature a {
+  padding: 13px 24px;
+  font-family: "Futura", sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: .5px;
+  transition: background .25s ease;
+}
+
+.home-wedding-feature a:hover {
+  background: #a64f1a;
+}
+
+
+/* DINING EXPERIENCES */
+
+.home-dining {
+  padding: 48px 24px;
+  background: #fcf8f1;
+}
+
+.home-dining header {
+  margin: 0 auto 26px;
+}
+
+.home-dining .eyebrow {
+  color: #87683d;
+  font-size: 12px;
+  letter-spacing: 2px;
+  margin: 0 0 10px;
+}
+
+.home-dining h2 {
+  font-size: clamp(32px, 4vw, 44px);
+  font-weight: 400;
+  margin: 0;
+}
+
+.dining-highlight-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  max-width: 1050px;
+  gap: 24px;
+}
+
+.dining-highlight-grid a {
+  min-height: 0;
+  aspect-ratio: 16 / 10;
+  border-radius: 4px;
+}
+
+.dining-highlight-grid img {
+  opacity: 1;
+}
+
+.dining-highlight-grid a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    transparent 40%,
+    rgba(0,0,0,.75) 100%
+  );
+  pointer-events: none;
+}
+
+.dining-highlight-grid span {
+  left: 24px;
+  bottom: 24px;
+  font-family: "Junius", Georgia, serif;
+  font-size: clamp(22px, 2.5vw, 30px);
+  line-height: 1.2;
+}
+
+
+/* FEATURED PROMOTIONS */
+
+.home-promos {
+  padding: 40px 24px;
+}
+
+.home-promos-header {
+  margin: 0 auto 24px;
+}
+
+.home-promos-header .featured-offers {
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #87683d;
+}
+
+.home-promos-header h2 {
+  font-size: clamp(32px, 4vw, 44px);
+  margin: 8px 0 12px;
+}
+
+.home-promos-header p:last-child {
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.promo-grid {
+  max-width: 1120px;
+  gap: 20px;
+}
+
+.promo-card {
+  border-radius: 4px;
+  box-shadow: 0 4px 16px rgba(0,0,0,.07);
+}
+
+.promo-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: contain;
+  background: #f0e8dc;
+}
+
+.promo-card:hover img {
+  transform: none;
+}
+
+.promo-card:hover {
+  transform: translateY(-3px);
+}
+
+.promo-content {
+  padding: 16px 18px;
+}
+
+.promo-content h3 {
+  font-size: 22px;
+  margin: 0 0 8px;
+}
+
+.promo-content p {
+  font-size: 13px;
+  line-height: 1.6;
+  margin: 0;
+}
+
+
+/* COMPACT CONTACT CTA */
+
+.home-cta {
+  padding: 32px 20px;
+  border-bottom: 1px solid rgba(255,255,255,.15);
+}
+
+.home-cta .eyebrow {
+  font-size: 11px;
+  letter-spacing: 2px;
+  margin: 0 0 8px;
+}
+
+.home-cta h2 {
+  font-size: clamp(26px, 3vw, 36px);
+  margin: 0 0 10px;
+}
+
+.home-cta a {
+  margin-top: 8px;
+  padding: 11px 24px;
+  font-size: 13px;
+  font-family: "Futura", sans-serif;
+}
+
+
+/* RESPONSIVE LAYOUT */
+
+@media (max-width: 900px) {
+  .home-wedding-feature {
+    grid-template-columns: 1fr;
+  }
+
+  .home-wedding-feature img {
+    min-height: 0;
+    height: 340px;
+  }
+
+  .home-wedding-feature > div {
+    max-width: none;
+    padding: 32px 24px;
+  }
+
+  .promo-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .home-dining,
+  .home-promos {
+    padding: 32px 16px;
+  }
+
+  .dining-highlight-grid,
+  .promo-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .dining-highlight-grid a {
+    min-height: 0;
+  }
+
+  .home-wedding-feature img {
+    height: 260px;
+  }
+
+  .home-cta {
+    padding: 26px 16px;
+  }
+}
+
+
+/* LCQC BRAND COLOR CORRECTION */
+
+.home-cta {
+  background: #c7511b;
+  color: #fff;
+}
+
+.home-cta .eyebrow,
+.home-cta h2 {
+  color: #fff;
+}
+
+.home-cta a {
+  background: #fff;
+  color: #a63e12;
+}
+
+.home-cta a:hover {
+  background: #f0e3d1;
+}
+
+.home-wedding-feature a {
+  background: #c7511b;
+  color: #fff;
+}
+
+.home-wedding-feature a:hover {
+  background: #a63e12;
+}
+
+/* LCQC CINEMATIC VIDEO HERO */
+
+.home-hero {
+    position: relative;
+    width: 100%;
+    height: 82vh;
+    height: 82svh;
+    min-height: 420px;
+    max-height: 900px;
+    overflow: hidden;
+    isolation: isolate;
+    background: #2c2119;
+}
+
+.home-hero-media {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.home-hero-poster,
+.home-hero-video {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+.home-hero-video {
+    z-index: 1;
+}
+
+.hero-video-toggle {
+    position: absolute;
+    right: 20px;
+    bottom: 20px;
+    z-index: 5;
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: 1px solid rgba(255,255,255,.65);
+    border-radius: 50%;
+    background: rgba(0,0,0,.35);
+    color: #fff;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.hero-video-toggle:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 4px;
+}
+
+@media (max-width: 768px) {
+
+    .home-hero {
+        height: 70vh;
+        height: 70svh;
+        min-height: 320px;
+        max-height: 680px;
+    }
+
+    .home-hero .hero-floating-card {
+        left: 12px;
+        bottom: 14px;
+        width: min(280px, calc(100% - 78px));
+        height: auto;
+        min-height: 120px;
+        max-width: 100%;
+    }
+
+    .home-hero .hero-floating-card img {
+        width: 32%;
+        height: auto;
+        object-fit: cover;
+    }
+
+    .home-hero .hero-floating-content {
+        padding: 14px 12px 12px;
+        min-width: 0;
+    }
+
+    .home-hero .hero-floating-content h3 {
+        font-size: 16px;
+        margin: 0 18px 6px 0;
+    }
+
+    .home-hero .hero-floating-content p {
+        font-size: 10px;
+        margin-bottom: 8px;
+    }
+
+    .home-hero .hero-floating-btn {
+        font-size: 10px;
+        padding: 7px 10px;
+    }
+
+    .home-hero .floating-card-close {
+        top: 8px;
+        right: 8px;
+        font-size: 18px;
+    }
+
+    .hero-video-toggle {
+        right: 12px;
+        bottom: 14px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .home-hero .hero-floating-card {
+        animation: none;
+        transform: none;
+        opacity: 1;
+    }
+}
+
+/* LCQC RESPONSIVE PROMOTIONAL CAROUSEL */
+
+.promo-carousel {
+  max-width: 1230px;
+  margin: 0 auto;
+}
+
+.promo-carousel-layout {
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr) 42px;
+  align-items: center;
+  gap: 14px;
+}
+
+.promo-carousel-track {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+  padding: 8px 0 18px;
+  min-width: 0;
+}
+
+.promo-carousel-track::-webkit-scrollbar {
+  display: none;
+}
+
+.promo-carousel-track .promo-card {
+  flex: 0 0 calc((100% - 40px) / 3);
+  min-width: 0;
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
+  border-radius: 4px;
+}
+
+.promo-carousel-track .promo-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: contain;
+  background: #f0e8dc;
+  transform: none;
+}
+
+.promo-carousel-track .promo-card:hover {
+  transform: none;
+  box-shadow: 0 6px 16px rgba(0,0,0,.10);
+}
+
+.promo-carousel-track .promo-content {
+  flex: 1;
+  padding: 18px;
+}
+
+.promo-carousel-arrow {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border: 1px solid #c7511b;
+  border-radius: 50%;
+  background: transparent;
+  color: #c7511b;
+  cursor: pointer;
+  padding: 10px;
+  transition: background .2s, color .2s;
+}
+
+.promo-carousel-arrow svg {
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.promo-carousel-arrow:hover:not(:disabled) {
+  background: #c7511b;
+  color: white;
+}
+
+.promo-carousel-arrow:disabled {
+  opacity: .3;
+  cursor: default;
+}
+
+.promo-carousel-dots {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 4px;
+  margin-top: 6px;
+}
+
+.promo-carousel-dots button {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.promo-carousel-dots button::after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #cbb9a5;
+}
+
+.promo-carousel-dots button.active::after {
+  background: #c7511b;
+  width: 20px;
+  border-radius: 8px;
+}
+
+.promo-carousel button:focus-visible,
+.promo-carousel-track:focus-visible,
+.promo-carousel .promo-card:focus-visible {
+  outline: 2px solid #a63e12;
+  outline-offset: -2px;
+}
+
+@media (max-width: 900px) {
+  .promo-carousel-track .promo-card {
+    flex-basis: calc((100% - 20px) / 2);
+  }
+}
+
+@media (max-width: 600px) {
+  .promo-carousel-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  .promo-carousel-arrow {
+    display: none;
+  }
+
+  .promo-carousel-track {
+    gap: 14px;
+  }
+
+  .promo-carousel-track .promo-card {
+    flex-basis: 88%;
+  }
+
+  .promo-carousel-track .promo-content {
+    padding: 16px;
+  }
+
+  .promo-carousel-track .promo-content h3 {
+    font-size: 21px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .promo-carousel * {
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

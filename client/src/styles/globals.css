@@ -257,358 +257,344 @@ a {
     white-space: normal;
   }
 }
-/* =========================================
-   LCQC Reservation Navigation Button
-   ========================================= */
 
-.primary-nav a.nav-reserve-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  background-color: #c3a575;
-  color: #26392e;
-  border: 1px solid #c3a575;
-  padding: 10px 20px;
-  border-radius: 3px;
-  font-weight: 600;
-  letter-spacing: 1px;
+/* =========================================
+   LCQC MINIMAL FOOTER
+========================================= */
+
+.site-footer {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  padding: 26px max(24px, calc((100% - 70rem) / 2)) 16px;
+  gap: 20px 60px;
+  background: #442d20;
+  font-family: "Futura", Arial, sans-serif;
+  font-size: 13px;
+}
+
+.site-footer section {
+  min-width: 0;
+}
+
+.site-footer h2 {
+  font-family: "Junius", Georgia, serif;
+  font-size: 22px;
+  font-weight: 400;
+  line-height: 1.2;
+  margin: 0 0 10px;
+}
+
+.site-footer p {
+  font-size: 13px;
+  line-height: 1.6;
+  margin: 0 0 8px;
+}
+
+.site-footer label {
+  display: block;
+  font-size: 12px;
+  margin-bottom: 5px;
+}
+
+.site-footer .email-row {
+  gap: 6px;
+  max-width: 420px;
+}
+
+.site-footer .email-row input {
+  padding: 9px 12px;
+  border: 1px solid #dfccb8;
+  border-radius: 2px;
+  font-size: 13px;
+}
+
+.site-footer .email-row button {
+  padding: 9px 14px;
+  font-size: 12px;
+  cursor: pointer;
+  border-radius: 2px;
+}
+
+.site-footer .social-links {
+  gap: 18px;
+  margin-top: 12px;
+}
+
+.site-footer a {
+  overflow-wrap: anywhere;
   text-decoration: none;
-  white-space: nowrap;
-  transition: background-color 0.25s ease,
-              color 0.25s ease,
-              border-color 0.25s ease;
 }
 
-.primary-nav a.nav-reserve-btn:hover,
-.primary-nav a.nav-reserve-btn.active {
-  background-color: #26392e;
-  color: #ffffff;
-  border-color: #c3a575;
+.site-footer a:hover {
+  text-decoration: underline;
 }
 
-.primary-nav a.nav-reserve-btn:focus-visible {
-  outline: 2px solid #c3a575;
-  outline-offset: 4px;
+.site-footer .copyright {
+  grid-column: 1 / -1;
+  border-top: 1px solid rgba(255,255,255,.15);
+  padding-top: 14px;
+  margin: 0;
+  font-size: 11px;
+  text-align: center;
 }
 
-/* Mobile reservation button */
-@media (max-width: 768px) {
-  .primary-nav a.nav-reserve-btn {
-    padding: 8px 16px;
-    font-size: 12px;
-    margin: 4px 0;
+@media (max-width: 640px) {
+  .site-footer {
+    grid-template-columns: 1fr;
+    padding: 24px 20px 16px;
+    gap: 22px;
+  }
+
+  .site-footer h2 {
+    font-size: 21px;
   }
 }
 
-/* =========================================
-   LCQC Responsive Header & Mobile Navigation
-   ========================================= */
 
-/* Desktop defaults */
+/* LCQC FOOTER BRAND COLOR CORRECTION */
 
-.site-header .mobile-menu-toggle,
-.site-header .mobile-reserve-btn {
-  display: none;
+.site-footer {
+  background: #c7511b;
+  color: #fff;
 }
 
-.site-header .primary-nav {
-  align-items: center;
+.site-footer h2,
+.site-footer p,
+.site-footer label,
+.site-footer a {
+  color: #fff;
 }
 
-.site-header .nav-dropdown-menu[hidden] {
-  display: none !important;
+.site-footer .email-row button {
+  background: #f0e3d1;
+  color: #a63e12;
 }
 
-/* Mobile and tablet navigation */
+.site-footer .email-row button:hover {
+  background: #fff;
+}
 
-@media (max-width: 1100px) {
+.site-footer .copyright {
+  color: #fff;
+  opacity: 1;
+  border-top-color: rgba(255,255,255,.25);
+}
 
-  .site-header {
+/* LCQC RESPONSIVE MOBILE NAVIGATION */
+
+.lcqc-responsive-header {
     position: relative;
-    z-index: 100;
-    background: #c7511b;
-  }
+    z-index: 1000;
+}
 
-  /* Compact header */
+.lcqc-responsive-header .brand-bar {
+    position: relative;
+}
 
-  .site-header .brand-bar {
-    display: grid;
-    grid-template-columns: 40px minmax(0, 1fr) auto;
-    align-items: center;
-    gap: 10px;
-    padding: 12px;
-    background: #c7511b;
-  }
+.lcqc-responsive-header .lcqc-menu-toggle {
+    display: none;
+}
 
-  .site-header .brand {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    min-width: 0;
-  }
+.lcqc-responsive-header .nav-dropdown-menu[hidden] {
+    display: none !important;
+}
 
-  .site-header .brand img {
-    width: 100%;
-    max-width: 190px;
-    height: auto;
-    object-fit: contain;
-  }
+@media (max-width: 1200px) {
 
-  /* Hamburger button */
+    .lcqc-responsive-header .brand-bar {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 80px;
+        padding: 10px 60px;
+        box-sizing: border-box;
+        background: #c7511b;
+    }
 
-  .site-header .mobile-menu-toggle {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 5px;
-    width: 40px;
-    height: 44px;
-    padding: 8px;
-    background: transparent;
-    border: none;
-    cursor: pointer;
-  }
+    .lcqc-responsive-header .brand {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto;
+    }
 
-  .mobile-menu-toggle span {
-    display: block;
-    width: 23px;
-    height: 2px;
-    background: #ffffff;
-    border-radius: 2px;
-    transition: transform 0.25s ease,
-                opacity 0.25s ease;
-  }
+    .lcqc-responsive-header .brand img {
+        display: block;
+        width: min(190px, 50vw);
+        height: auto;
+    }
 
-  .mobile-menu-toggle.is-open span:nth-child(1) {
-    transform: translateY(7px) rotate(45deg);
-  }
+    .lcqc-responsive-header .lcqc-menu-toggle {
+        position: absolute;
+        top: 50%;
+        right: 16px;
+        transform: translateY(-50%);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 5px;
+        width: 44px;
+        height: 44px;
+        border: 0;
+        padding: 8px;
+        background: transparent;
+        cursor: pointer;
+    }
 
-  .mobile-menu-toggle.is-open span:nth-child(2) {
-    opacity: 0;
-  }
+    .lcqc-menu-toggle span {
+        display: block;
+        width: 24px;
+        height: 2px;
+        background: #fff;
+        border-radius: 2px;
+        transition: transform .25s ease, opacity .25s ease;
+    }
 
-  .mobile-menu-toggle.is-open span:nth-child(3) {
-    transform: translateY(-7px) rotate(-45deg);
-  }
+    .lcqc-menu-toggle.is-open span:nth-child(1) {
+        transform: translateY(7px) rotate(45deg);
+    }
 
-  /* Always-visible reservation button */
+    .lcqc-menu-toggle.is-open span:nth-child(2) {
+        opacity: 0;
+    }
 
-  .site-header .mobile-reserve-btn {
+    .lcqc-menu-toggle.is-open span:nth-child(3) {
+        transform: translateY(-7px) rotate(-45deg);
+    }
+
+    .lcqc-responsive-header .primary-nav {
+        display: none;
+    }
+
+    .lcqc-responsive-header .primary-nav.is-mobile-open {
+        display: flex;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        width: 100%;
+        max-width: none;
+        max-height: calc(100dvh - 85px);
+        overflow-y: auto;
+        flex-direction: column;
+        align-items: stretch;
+        justify-content: flex-start;
+        flex-wrap: nowrap;
+        gap: 0;
+        margin: 0;
+        padding: 8px 20px 20px;
+        box-sizing: border-box;
+        background: #c7511b;
+        box-shadow: 0 12px 24px rgba(0,0,0,.15);
+    }
+
+    .lcqc-responsive-header .primary-nav > a,
+    .lcqc-responsive-header .nav-dropdown-summary {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+        padding: 15px 4px;
+        border: 0;
+        border-bottom: 1px solid rgba(255,255,255,.18);
+        background: transparent;
+        color: #fff;
+        font-family: "Futura", sans-serif;
+        font-size: 14px;
+        line-height: 1.5;
+        letter-spacing: .5px;
+        text-align: left;
+        text-decoration: none;
+        box-sizing: border-box;
+        white-space: normal;
+    }
+
+    .lcqc-responsive-header .nav-dropdown {
+        display: block;
+        width: 100%;
+    }
+
+    .lcqc-responsive-header .nav-dropdown-menu:not([hidden]) {
+        position: static;
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        min-width: 0;
+        margin: 0;
+        padding: 6px 12px;
+        background: rgba(0,0,0,.08);
+        box-shadow: none;
+        transform: none;
+        box-sizing: border-box;
+    }
+
+    .lcqc-responsive-header .nav-dropdown-menu a {
+        display: block;
+        padding: 12px;
+        color: #fff;
+        font-size: 12px;
+        text-decoration: none;
+        white-space: normal;
+    }
+}
+
+.lcqc-menu-toggle:focus-visible,
+.lcqc-responsive-header .primary-nav a:focus-visible,
+.lcqc-responsive-header .nav-dropdown-summary:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .lcqc-menu-toggle span {
+        transition: none;
+    }
+}
+
+/* LCQC RESERVATION NAVIGATION INTEGRATION */
+
+.lcqc-responsive-header .primary-nav a.nav-reserve-btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-height: 40px;
-    padding: 8px 12px;
     background: #c3a575;
     color: #26392e;
     border: 1px solid #c3a575;
     border-radius: 3px;
-    font-family: 'Futura Medium', sans-serif;
-    font-size: 11px;
+    padding: 10px 18px;
     font-weight: 600;
-    letter-spacing: 0.05em;
+    letter-spacing: .5px;
     text-decoration: none;
     white-space: nowrap;
-  }
+    box-sizing: border-box;
+    transition: background-color .25s ease, color .25s ease;
+}
 
-  .site-header .mobile-reserve-btn:hover,
-  .site-header .mobile-reserve-btn.active {
+.lcqc-responsive-header .primary-nav a.nav-reserve-btn:hover,
+.lcqc-responsive-header .primary-nav a.nav-reserve-btn.active {
     background: #26392e;
-    color: #ffffff;
-  }
-
-  /* Hide navigation until hamburger is opened */
-
-  .site-header .primary-nav {
-    display: none;
-    width: 100%;
-    box-sizing: border-box;
-    padding: 0 16px;
-    background: #c7511b;
-    border: none;
-  }
-
-  .site-header .primary-nav.mobile-is-open {
-    display: flex;
-    flex-direction: column;
-    flex-wrap: nowrap;
-    align-items: stretch;
-    justify-content: flex-start;
-    gap: 0;
-    padding: 8px 16px 20px;
-    border-top: 1px solid rgba(255, 255, 255, 0.2);
-    max-height: 70vh;
-    overflow-y: auto;
-  }
-
-  /* Main navigation links */
-
-  .site-header .primary-nav > a,
-  .site-header .nav-dropdown-summary {
-    display: flex;
-    align-items: center;
-    width: 100%;
-    min-height: 48px;
-    box-sizing: border-box;
-    padding: 14px 8px;
-    font-size: 13px;
-    line-height: 1.5;
-    letter-spacing: 0.04em;
-    text-align: left;
-    color: #ffffff;
-    border: none;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
-    white-space: normal;
-  }
-
-  .site-header .nav-dropdown-summary {
-    justify-content: space-between;
-  }
-
-  .site-header .primary-nav > a[aria-current="page"] {
-    color: #f5dcae;
-  }
-
-  /* Expandable dropdowns */
-
-  .site-header .nav-dropdown {
-    width: 100%;
-  }
-
-  .site-header .nav-dropdown-menu {
-    position: static;
-    inset: auto;
-    transform: none;
-    min-width: 0;
-    width: 100%;
-    box-sizing: border-box;
-    margin: 0;
-    padding: 4px 0 8px 12px;
-    background: rgba(0, 0, 0, 0.08);
-    border: none;
-    border-radius: 0;
-    box-shadow: none;
-    opacity: 1;
-    visibility: visible;
-  }
-
-  .site-header .nav-dropdown-menu::before {
-    display: none;
-  }
-
-  .site-header .nav-dropdown-menu a {
-    display: block;
-    padding: 13px 12px;
-    color: #ffffff;
-    font-size: 12px;
-    line-height: 1.5;
-    white-space: normal;
-  }
-
-  .site-header .nav-dropdown-menu a:hover,
-  .site-header .nav-dropdown-menu a:focus-visible {
-    background: rgba(255, 255, 255, 0.12);
-    color: #ffffff;
-  }
-
-  /* Avoid duplicate reservation buttons */
-
-  .site-header .primary-nav a.nav-reserve-btn {
-    display: none;
-  }
-
-  .site-header button:focus-visible,
-  .site-header a:focus-visible {
-    outline: 2px solid #f5dcae;
-    outline-offset: 2px;
-  }
+    color: #fff;
+    border-color: #c3a575;
 }
 
-/* Extra-small mobile screens */
-
-@media (max-width: 380px) {
-
-  .site-header .brand-bar {
-    grid-template-columns: 32px minmax(0, 1fr) auto;
-    gap: 7px;
-    padding: 10px 8px;
-  }
-
-  .site-header .mobile-menu-toggle {
-    width: 32px;
-    padding: 4px;
-  }
-
-  .site-header .brand img {
-    max-width: 160px;
-  }
-
-  .site-header .mobile-reserve-btn {
-    font-size: 10px;
-    padding: 8px;
-    letter-spacing: 0.02em;
-  }
+.lcqc-responsive-header .primary-nav a.nav-reserve-btn:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 3px;
 }
-/* =========================================
-   LCQC Mobile Dropdown Visibility Fix
-   ========================================= */
 
-@media (max-width: 1100px) {
+@media (max-width: 1200px) {
+    .lcqc-responsive-header .primary-nav a.nav-reserve-btn {
+        width: 100%;
+        min-height: 44px;
+        margin-top: 12px;
+        padding: 12px 16px;
+        font-size: 13px;
+        text-align: center;
+    }
+}
 
-  .site-header .primary-nav .nav-dropdown {
-    display: block;
-    width: 100%;
-  }
-
-  .site-header .primary-nav .nav-dropdown-menu:not([hidden]) {
-    display: flex !important;
-    flex-direction: column;
-    position: static !important;
-    width: 100% !important;
-    min-width: 0;
-    max-width: none;
-    height: auto;
-    max-height: none;
-    box-sizing: border-box;
-    transform: none !important;
-    opacity: 1 !important;
-    visibility: visible !important;
-    overflow: visible;
-    pointer-events: auto !important;
-    background: rgba(0, 0, 0, 0.08);
-    margin: 0;
-    padding: 4px 0 8px 12px;
-    animation: none !important;
-    transition: none !important;
-  }
-
-  .site-header .primary-nav .nav-dropdown-menu a {
-    display: block !important;
-    position: relative;
-    width: 100%;
-    box-sizing: border-box;
-    padding: 14px 16px;
-    color: #ffffff !important;
-    opacity: 1 !important;
-    visibility: visible !important;
-    transform: none !important;
-    pointer-events: auto;
-    font-size: 12px;
-    line-height: 1.5;
-    text-align: left;
-    text-decoration: none;
-    white-space: normal;
-    animation: none !important;
-  }
-
-  .site-header .primary-nav .nav-dropdown-menu a:hover,
-  .site-header .primary-nav .nav-dropdown-menu a.active {
-    background: rgba(255, 255, 255, 0.12);
-    color: #f5dcae !important;
-  }
-
-  .site-header .primary-nav .nav-dropdown-menu[hidden] {
-    display: none !important;
-  }
+@media (prefers-reduced-motion: reduce) {
+    .lcqc-responsive-header .primary-nav a.nav-reserve-btn {
+        transition: none;
+    }
 }
