@@ -17,6 +17,11 @@ const navigation = [
     roles: allRoles,
   },
   {
+    label: "Website Inquiries",
+    path: "/admin/website-inquiries",
+    roles: allRoles,
+  },
+  {
     label: "Reservations",
     path: "/admin/reservations",
     roles: allRoles,

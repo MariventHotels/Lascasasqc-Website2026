@@ -6,6 +6,7 @@ import ProtectedRoute from "./components/ProtectedRoute.jsx";
 import AdminLayout from "./layouts/AdminLayout.jsx";
 import AdminLoginPage from "./pages/AdminLoginPage.jsx";
 import AdminDashboardPage from "./pages/AdminDashboardPage.jsx";
+import AdminWebsiteInquiriesPage from "./pages/AdminWebsiteInquiriesPage.jsx";
 import AdminVenuesPage from "./pages/AdminVenuesPage.jsx";
 import AdminSettingsPage from "./pages/AdminSettingsPage.jsx";
 import AdminSchedulingPage from "./pages/AdminSchedulingPage.jsx";
@@ -32,6 +33,7 @@ export default function AdminRoutes() {
             <Route index element={<Navigate to="dashboard" replace />} />
 
             <Route path="dashboard" element={<AdminDashboardPage />} />
+            <Route path="website-inquiries" element={<AdminWebsiteInquiriesPage />} />
 
             <Route path="reservations" element={<AdminReservationsPage />} />
 

@@ -109,6 +109,25 @@ router.get('/', async (req, res) => {
       });
     }
 
+    const search = req.query.search;
+    let searchTerm = '';
+
+    if (search !== undefined) {
+      if (typeof search !== 'string' || search.length > 100) {
+        return res.status(400).json({
+          message: 'Invalid search term.',
+        });
+      }
+
+      searchTerm = search.trim();
+
+      if (!/^[\p{L}\p{M}\p{N} .'\u2019-]*$/u.test(searchTerm)) {
+        return res.status(400).json({
+          message: 'Search using a name or reference number.',
+        });
+      }
+    }
+
     const from = (pageNumber - 1) * pageSize;
 
     let query = supabaseAdmin
@@ -121,6 +140,12 @@ router.get('/', async (req, res) => {
 
     if (inquiryType) {
       query = query.eq('inquiry_type', inquiryType);
+    }
+
+    if (searchTerm) {
+      query = query.or(
+        `full_name.ilike."%${searchTerm}%",reference_number.ilike."%${searchTerm}%"`
+      );
     }
 
     const { data, count, error } = await query
@@ -144,6 +169,41 @@ router.get('/', async (req, res) => {
   } catch {
     return res.status(500).json({
       message: 'Unable to retrieve website inquiries.',
+    });
+  }
+});
+
+router.get('/statistics', async (req, res) => {
+  try {
+    const results = await Promise.all(
+      inquiryStatuses.map((status) =>
+        supabaseAdmin
+          .from('website_inquiries')
+          .select('id', { count: 'exact', head: true })
+          .eq('status', status)
+      )
+    );
+
+    if (results.some((result) =>
+      result.error || result.count == null
+    )) {
+      throw new Error('Count failed.');
+    }
+
+    const statistics = Object.fromEntries(
+      inquiryStatuses.map((status, index) => [
+        status,
+        results[index].count,
+      ])
+    );
+
+    statistics.total = Object.values(statistics)
+      .reduce((total, count) => total + count, 0);
+
+    return res.status(200).json({ statistics });
+  } catch {
+    return res.status(500).json({
+      message: 'Unable to retrieve inquiry statistics.',
     });
   }
 });
@@ -192,7 +252,7 @@ router.patch(
   async (req, res) => {
     try {
       const { id } = req.params;
-      const { status } = req.body ?? {};
+      const { status, expected_updated_at } = req.body ?? {};
 
       if (!uuidPattern.test(id)) {
         return res.status(400).json({
@@ -220,6 +280,15 @@ router.patch(
       if (!existing) {
         return res.status(404).json({
           message: 'Inquiry not found.',
+        });
+      }
+
+      if (
+        expected_updated_at !== undefined &&
+        expected_updated_at !== existing.updated_at
+      ) {
+        return res.status(409).json({
+          message: 'This inquiry has changed. Reload its details first.',
         });
       }
 
