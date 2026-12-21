@@ -9,6 +9,8 @@ import { issueCsrfToken } from './middleware/csrf.js';
 import { healthRouter } from './routes/health.js';
 import { inquiriesRouter } from './routes/inquiries.js';
 import { meetingsRouter } from './routes/meetings.js';
+import websiteInquiriesRouter from './routes/websiteInquiries.js';
+import adminWebsiteInquiriesRouter from './routes/adminWebsiteInquiries.js';
 import { authRouter } from './routes/auth.js';
 import adminAuthRouter from './routes/adminAuth.js';
 import adminVenuesRouter from './routes/adminVenues.js';
@@ -41,10 +43,12 @@ app.use('/api', healthRouter);
 app.get('/api/csrf-token', issueCsrfToken);
 app.use('/api/inquiries', formLimiter, inquiriesRouter);
 app.use('/api/meetings', formLimiter, meetingsRouter);
+app.use('/api/website-inquiries', websiteInquiriesRouter);
 app.use('/api/auth', formLimiter, authRouter);
 
 // LCQC Admin Authentication
 app.use('/api/admin/auth', adminAuthRouter);
+app.use('/api/admin/website-inquiries', adminWebsiteInquiriesRouter);
 app.use('/api/admin/venues', adminVenuesRouter);
 app.use('/api/admin/settings', adminSettingsRouter);
 app.use('/api/admin/reservations', adminReservationsRouter);
