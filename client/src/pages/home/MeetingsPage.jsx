@@ -116,7 +116,9 @@ function MeetingsPage() {
           amenities, lights and sounds, catering amenities, and an LCD
           projector.
         </p>
-      </header>
+
+<a className="lcqc-event-hero-action" href="#proposal-heading">Request a Proposal</a>
+</header>
       <section className="meeting-room-list" aria-label="Meeting rooms">
         {rooms.map((room) => (
           <article className="meeting-room-card" key={room.name}>

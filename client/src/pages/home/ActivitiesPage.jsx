@@ -75,7 +75,7 @@ function ActivitiesPage() {
         <p className="eyebrow">Las Casas Quezon City</p>
         <h1>Activities &amp; Event Spaces</h1>
         <p>Explore distinctive spaces for celebrations, gatherings, and heritage-inspired experiences.</p>
-      </header>
+      <a className="lcqc-guest-action" href="#activity-inquiry">Inquire About a Venue</a></header>
       <section className="venue-grid" aria-label="Event spaces">
         {venues.map((venue, index) => (
           <article className="venue-card" key={venue.name}>

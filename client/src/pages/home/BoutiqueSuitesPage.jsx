@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { Helmet } from 'react-helmet-async';
 import './styles/BoutiqueSuitesPage.css';
 
@@ -32,6 +33,9 @@ function BoutiqueSuitesPage() {
           <h2 id="casa-boix-heading">A home with a continuing story</h2>
           <p>Sometimes called the Teotico House, the original Casa Boix still stands on A. Bautista Street, formerly Barbosa Street, in Quiapo, Manila.</p>
           <p>Casa Boix at Las Casas will soon house one of the museums on the ground floor. A separate stair access will lead to the second floor, where four rooms are planned for wedding rentals.</p>
+          <Link className="lcqc-guest-action" to="/Home/ContactUs">
+            Inquire About Casa Boix
+          </Link>
         </div>
       </section>
       {/* TODO(verify against live site): confirm whether the planned museum and wedding-rental rooms are now open, and add live availability only after a booking system is selected. */}

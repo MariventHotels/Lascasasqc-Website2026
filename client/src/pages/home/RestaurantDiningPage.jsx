@@ -1,5 +1,6 @@
 import { Helmet } from 'react-helmet-async';
 import './styles/RestaurantDiningPage.css';
+import './styles/DiningRefresh.css';
 
 const restaurants = [
   { name: 'Kusina ni Nanay Maria', image: '/dining/Kusina/Kusina1.jpg', description: ['Celebrating Pinoy classics, Kusina ni Nanay Maria presents a contemporary and interesting take on familiar flavors close to home, made with quality ingredients.', 'Perfect for family gatherings, special events, or a simple dine-out, this haven will surely make hearts flutter and tummies full.'] },
@@ -26,6 +27,9 @@ function RestaurantDiningPage() {
             <p className="eyebrow">Gather around the table</p>
             <h1 className='restaurant-title'>Restaurant Dining</h1>
             <p className='restaurant-desc'>Explore familiar Filipino flavors, refreshing drinks, and inviting spaces for dining with the people you love.</p>
+            <a className="lcqc-dining-hero-button" href="#restaurant-reservations">
+              Reservations & Inquiries
+            </a>
           </div>
       </header>
 
@@ -43,13 +47,13 @@ function RestaurantDiningPage() {
         </article>)}
       </section>
 
-      <aside className="restaurant-contact">
-        <h2>Reservations and inquiries
-        </h2>
-        <p>The team is available daily from 11am to 9pm. Call 
-          <a href="tel:+639458271932">+63 945 827 1932</a>.
-          </p>
-          </aside>
+      <aside className="restaurant-contact" id="restaurant-reservations">
+  <h2>Reservations & Inquiries</h2>
+  <p>Our team is available daily from 11am to 9pm.</p>
+  <div className="lcqc-dining-contact-actions">
+    <a href="tel:+639458271932">Call +63 945 827 1932</a>
+  </div>
+</aside>
       {/* TODO(verify against live site): confirm current menu availability, restaurant operating hours, reservation workflow, and whether the external downloadable menu should be restored. */}
     </article>
   );

@@ -83,7 +83,7 @@ function ExperiencesPage() {
         <meta property="og:type" content="website" />
         <meta name="twitter:card" content="summary_large_image" />
       </Helmet>
-      <header className="experiences-intro"><p className="eyebrow">Make a day of it</p><h1>{pageTitle}</h1><p>Slow down, celebrate, and make memories in the heart of Quezon City.</p></header>
+      <header className={`experiences-intro ${isPhotoView ? "is-photo-view" : ""}`}><p className="eyebrow">Make a day of it</p><h1>{pageTitle}</h1><p>Slow down, celebrate, and make memories in the heart of Quezon City.</p><a className="lcqc-guest-action" href="#experience-inquiry">Plan Your Experience</a></header>
       <section className="experience-list" aria-label="Available experiences">
         {displayedExperiences.map((experience, index) => <article className="experience-card" key={experience.name}><img src={experience.image} alt={`${experience.name} at Las Casas Quezon City`} width="1200" height="800" loading={index ? 'lazy' : 'eager'} /><div><h2>{experience.name}</h2><p>{experience.description}</p><button type="button" onClick={() => selectExperience(experience.name)}>Inquire about {experience.name}</button></div></article>)}
       </section>

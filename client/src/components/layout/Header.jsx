@@ -1,3 +1,4 @@
+import "../../styles/lcqcVisualRefresh.css";
 import { useState, useRef, useEffect } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 
@@ -44,6 +45,21 @@ function Header() {
   const headerRef = useRef(null);
   const menuButtonRef = useRef(null);
   const location = useLocation();
+  const [scrolled, setScrolled] = useState(false);
+
+  const isHome = ["/", "/home/index"].includes(
+    location.pathname.toLowerCase()
+  );
+
+  useEffect(() => {
+    const updateScroll = () => setScrolled(window.scrollY > 32);
+    updateScroll();
+    window.addEventListener("scroll", updateScroll, { passive: true });
+
+    return () => {
+      window.removeEventListener("scroll", updateScroll);
+    };
+  }, [location.pathname]);
 
   function closeMenu() {
     setMobileOpen(false);
@@ -162,7 +178,7 @@ function Header() {
   }
 
   return (
-    <header className="site-header lcqc-responsive-header" ref={headerRef}>
+    <header className={`site-header lcqc-responsive-header lcqc-visual-header ${isHome ? "is-home" : ""} ${scrolled ? "is-scrolled" : ""} ${mobileOpen ? "is-menu-open" : ""}`} ref={headerRef}>
       <a className="skip-link" href="#main-content">
         Skip to content
       </a>

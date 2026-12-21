@@ -1,3 +1,4 @@
+import { promotions } from "../../data/lcqcPromotions.js";
 import { Link as PopupRouterLink } from "react-router-dom";
 // import { Helmet } from 'react-helmet-async';
 // import { Link } from 'react-router-dom';
@@ -92,36 +93,7 @@ const diningHighlights = [
   },
 ];
 
-const promotions = [
-  {
-    title: "Festive Buffet Nights",
-    image: "/promos/festive-buffet-2026.jpg",
-    description:
-      "Enjoy crispy lechon baboy and Filipino favorites from December 17-23 for PHP 1,099 per person.",
-    to: "/Home/RestaurantDining",
-  },
-  {
-    title: "Simbang Gabi at Las Casas",
-    image: "/promos/simbang-gabi-2026.jpg",
-    description:
-      "Celebrate Simbang Gabi from December 15-23 and Christmas Day Mass on December 25.",
-    to: "/Home/Activities",
-  },
-  {
-    title: "Live Entertainment",
-    image: "/promos/tiangco.jpg",
-    description:
-      "Experience memorable celebrations and live entertainment at Las Casas Quezon City.",
-    to: "/Home/Activities",
-  },
-  {
-    title: "Elegant Event Spaces",
-    image: "/promos/event-spaces.jpg",
-    description:
-      "Discover charming venues for intimate gatherings, corporate events, and grand celebrations.",
-    to: "/Home/Activities",
-  },
-];
+
 
 function PromoCarousel() {
   const trackRef = useRef(null);
@@ -347,8 +319,35 @@ function HomePage() {
       </Helmet>
 
       {/* Hero Section */}
-      <section className="home-hero" aria-label="Discover Las Casas Quezon City">
+      <section className="home-hero lcqc-cinematic-hero" aria-labelledby="lcqc-hero-heading">
         <HeroVideo />
+
+        <div className="lcqc-hero-copy">
+          <p className="lcqc-hero-location">
+            LAS CASAS QUEZON CITY
+          </p>
+
+          <h1 id="lcqc-hero-heading">
+            Where Heritage
+            <br />
+            Meets Celebration
+          </h1>
+
+          <p className="lcqc-hero-description">
+            Discover timeless architecture, distinctive Filipino dining,
+            and unforgettable celebrations in the heart of Quezon City.
+          </p>
+
+          <div className="lcqc-hero-actions">
+            <Link to="/Home/Experiences">
+              Explore Las Casas
+            </Link>
+
+            <Link to="/Home/ContactUs">
+              Plan Your Event
+            </Link>
+          </div>
+        </div>
 
         {/* Floating Weddings Ads */}
         {showWeddingPromo && (
@@ -387,97 +386,182 @@ function HomePage() {
         )}
       </section>
 
-      {/* Featured Promos */}
-      <section className="home-promos">
-        <div className="home-promos-header">
-          <p className="featured-offers">Featured Offers</p>
-          <h2>Discover What's New</h2>
-          <p>
-            Explore curated experiences, seasonal promotions, and unforgettable
-            moments at Las Casas Quezon City.
-          </p>
-        </div>
+      <div className="lcqc-editorial">
 
-        <PromoCarousel />
-      </section>
+        {/* Heritage Introduction */}
+        <section className="lcqc-discover">
+          <div className="lcqc-discover-copy">
+            <p className="lcqc-section-label">Discover Las Casas</p>
 
-      {/* Weddings */}
-      <section className="home-wedding-feature">
-        <img
-          src="/homepage/wedding/1.jpg"
-          alt="Wedding celebration at Las Casas Quezon City"
-          width="1200"
-          height="800"
-          loading="lazy"
-        />
+            <h2>
+              A piece of heritage
+              <br />
+              in the heart of the city.
+            </h2>
 
-        <div>
-          <p className="eyebrow">Elegant destinations</p>
+            <p>
+              Step into a distinctive setting where Filipino architecture,
+              dining, culture, and meaningful celebrations come together.
+              Discover the charm of Las Casas Quezon City.
+            </p>
 
-          <h2>Weddings</h2>
-
-          <p>
-            Celebrate your love story in a setting with character, warmth, and
-            enduring charm.
-          </p>
-
-          <Link to="/Home/Weddings">Explore wedding packages</Link>
-        </div>
-      </section>
-
-      {/* Services */}
-      <section
-        className="service-grid"
-        aria-label="Explore Las Casas Quezon City"
-      >
-        {services.map((service) => (
-          <Link className="service-card" to={service.to} key={service.title}>
-            <img
-              src={service.image}
-              alt=""
-              width="900"
-              height="650"
-              loading="lazy"
-            />
-
-            <span>{service.title}</span>
-          </Link>
-        ))}
-      </section>
-
-      {/* Dining */}
-      <section className="home-dining" aria-labelledby="dining-heading">
-        <header>
-          <p className="eyebrow">Gather around the table</p>
-
-          <h2 id="dining-heading">Dining experiences</h2>
-        </header>
-
-        <div className="dining-highlight-grid">
-          {diningHighlights.map((highlight) => (
-            <Link to="/Home/RestaurantDining" key={highlight.title}>
-              <img
-                src={highlight.image}
-                alt={highlight.title}
-                width="900"
-                height="650"
-                loading="lazy"
-              />
-
-              <span>{highlight.title}</span>
+            <Link className="lcqc-text-link" to="/Home/OurStory">
+              Discover Our Story <span aria-hidden="true">&rarr;</span>
             </Link>
-          ))}
-        </div>
-      </section>
+          </div>
 
-      {/* CTA */}
-      <section className="home-cta">
-        <p className="eyebrow">Make it memorable</p>
+          <div className="lcqc-discover-image">
+            <img
+              src="/Landing/Las Casas QC Photos-120.jpg"
+              alt="Traditional heritage architecture at Las Casas Quezon City"
+              width="1200"
+              height="900"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+        </section>
 
-        <h2>Begin your Las Casas story</h2>
+        {/* Promotions */}
+        <section className="home-promos lcqc-editorial-promos">
+          <div className="home-promos-header">
+            <p className="lcqc-section-label">Featured Offers</p>
+            <h2>Discover What's New</h2>
+            <p>
+              Seasonal offers and memorable experiences at Las Casas Quezon City.
+            </p>
+          </div>
 
-        <Link to="/Home/ContactUs">Contact the team</Link>
-      </section>
+          <PromoCarousel />
+        </section>
+
+        {/* Dining Experiences */}
+        <section className="lcqc-editorial-section">
+          <div className="lcqc-section-heading">
+            <div>
+              <p className="lcqc-section-label">Dining</p>
+              <h2>Flavors worth discovering</h2>
+            </div>
+
+            <Link className="lcqc-text-link" to="/Home/RestaurantDining">
+              Explore Dining <span aria-hidden="true">&rarr;</span>
+            </Link>
+          </div>
+
+          <div className="lcqc-dining-grid">
+            {diningHighlights.map((highlight) => (
+              <Link
+                className="lcqc-dining-card"
+                to="/Home/RestaurantDining"
+                key={highlight.title}
+              >
+                <div className="lcqc-image-frame">
+                  <img
+                    src={highlight.image}
+                    alt=""
+                    width="1000"
+                    height="700"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+
+                <div className="lcqc-card-title">
+                  <h3>{highlight.title}</h3>
+                  <span aria-hidden="true">&rarr;</span>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </section>
+
+        {/* Weddings */}
+        <section className="lcqc-editorial-wedding">
+          <div className="lcqc-wedding-photo">
+            <img
+              src="/homepage/wedding/1.jpg"
+              alt="Wedding celebration at Las Casas Quezon City"
+              width="1200"
+              height="800"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+
+          <div className="lcqc-wedding-copy">
+            <p className="lcqc-section-label">Las Casas Weddings</p>
+
+            <h2>Timeless moments. Lasting memories.</h2>
+
+            <p>
+              Celebrate your love story amid heritage architecture
+              and an atmosphere of timeless elegance.
+            </p>
+
+            <Link className="lcqc-editorial-button" to="/Home/Weddings">
+              Explore Wedding Packages
+            </Link>
+          </div>
+        </section>
+
+        {/* Events and Experiences */}
+        <section className="lcqc-editorial-section lcqc-experiences">
+          <div className="lcqc-section-heading">
+            <div>
+              <p className="lcqc-section-label">Events & Experiences</p>
+              <h2>Make every visit memorable</h2>
+            </div>
+          </div>
+
+          <div className="lcqc-experience-grid">
+            {[
+              ...services.filter((item) => item.title === "Social Events"),
+              {
+                title: "Meetings & Conferences",
+                image: "/meeting/quezon.jpg",
+                to: "/Home/Meetings",
+              },
+              ...services.filter(
+                (item) =>
+                  !["Weddings", "Restaurant Dining", "Social Events"].includes(
+                    item.title
+                  )
+              ),
+            ].map((service) => (
+              <Link
+                className="lcqc-experience-card"
+                to={service.to}
+                key={service.title}
+              >
+                <img
+                  src={service.image}
+                  alt=""
+                  width="900"
+                  height="650"
+                  loading="lazy"
+                  decoding="async"
+                />
+
+                <div className="lcqc-experience-title">
+                  <h3>{service.title}</h3>
+                  <span aria-hidden="true">&rarr;</span>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </section>
+
+        {/* Contact */}
+        <section className="lcqc-editorial-contact">
+          <h2>Begin your Las Casas story.</h2>
+
+          <p>Let us help you plan your next visit or celebration.</p>
+
+          <Link to="/Home/ContactUs">
+            Contact Our Team
+          </Link>
+        </section>
+      </div>
     </article>
   );
 }
