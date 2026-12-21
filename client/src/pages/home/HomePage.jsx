@@ -376,9 +376,7 @@ function HomePage() {
               </p>
 
               <a
-                href="https://www.lascasasfilipinas.com/Weddings"
-                target="_blank"
-                rel="noopener noreferrer"
+                href="/Home/Weddings"
                 className="hero-floating-btn"
               >
                 Learn more
