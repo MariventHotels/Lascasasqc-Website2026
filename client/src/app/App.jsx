@@ -1,4 +1,4 @@
-import { Routes, Route, useLocation } from "react-router-dom";
+import { Routes, Route, useLocation, Navigate } from "react-router-dom";
 import { useEffect, useState } from "react";
 import Loader from "../components/Loader.jsx";
 import AdminRoutes from "../admin/AdminRoutes.jsx";
@@ -38,6 +38,12 @@ import CustomerAccountPage from "../pages/Reservations/account/CustomerAccountPa
 function App() {
   const location = useLocation();
 
+  const reservationsEnabled =
+    import.meta.env.VITE_RESERVATIONS_ENABLED === "true";
+
+  const isReservationRoute =
+    /^\/reservations(?:\/|$)/i.test(location.pathname);
+
   const isCustomerAccountRoute =
   /^\/reservations\/account(?:\/|$)/i.test(
     location.pathname
@@ -65,7 +71,11 @@ function App() {
     );
   }
 
-  if (isCustomerAccountRoute) {
+  if (!reservationsEnabled && isReservationRoute) {
+    return <Navigate to="/" replace />;
+  }
+
+  if (isCustomerAccountRoute && reservationsEnabled) {
   return (
     <ErrorBoundary>
       <Routes>
@@ -118,14 +128,35 @@ function App() {
         <Routes>
           <Route path="/" element={<HomePage />} />
 
-          <Route path="/reservations" element={<ReservationsPage />} />
+          <Route
+            path="/reservations"
+            element={
+              reservationsEnabled
+                ? <ReservationsPage />
+                : <Navigate to="/" replace />
+            }
+          />
+
+          {!reservationsEnabled && (
+            <Route
+              path="/reservations/*"
+              element={<Navigate to="/" replace />}
+            />
+          )}
           <Route path="/Home/Index" element={<HomePage />} />
           <Route path="/Home/About" element={<LegacyInfoPage type="about" />} />
           <Route
             path="/Home/Contact"
             element={<LegacyInfoPage type="contact" />}
           />
-          <Route path="/reservations/payment" element={<PaymentPage />} />
+          <Route
+            path="/reservations/payment"
+            element={
+              reservationsEnabled
+                ? <PaymentPage />
+                : <Navigate to="/" replace />
+            }
+          />
           <Route path="/Error" element={<LegacyInfoPage type="error" />} />
           <Route path="/Home/News" element={<NewsPage />} />
           <Route path="/Home/Search" element={<SearchPage />} />

@@ -54,13 +54,36 @@ app.use('/api/admin/settings', adminSettingsRouter);
 app.use('/api/admin/reservations', adminReservationsRouter);
 app.use('/api/admin', adminSchedulingRouter);
 app.use("/api/admin/experiences", adminExperiencesRouter);
+// Public reservation availability.
+// Disabled by default until the payment gateway is ready.
+function requirePublicReservationsEnabled(req, res, next) {
+  if (process.env.RESERVATIONS_ENABLED !== "true") {
+    res.set("Cache-Control", "no-store");
+
+    return res.status(503).json({
+      message: "Online reservations are temporarily unavailable.",
+      code: "RESERVATIONS_DISABLED",
+    });
+  }
+
+  return next();
+}
+
 app.use(
   "/api/reservations",
+  requirePublicReservationsEnabled,
   publicReservationsRouter
 );
-app.use("/api/payments", publicPaymentsRouter);
+
+app.use(
+  "/api/payments",
+  requirePublicReservationsEnabled,
+  publicPaymentsRouter
+);
+
 app.use(
   "/api/customer/auth",
+  requirePublicReservationsEnabled,
   customerAuthRouter
 );
 
