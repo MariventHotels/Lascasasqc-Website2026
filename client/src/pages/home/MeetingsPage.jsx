@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useSearchParams } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import { submitMeeting } from "../../services/api.js";
 import "./styles/MeetingsPage.css";
@@ -55,6 +56,15 @@ const blankProposal = {
 };
 
 function MeetingsPage() {
+  const [searchParams] = useSearchParams();
+  const eventType = searchParams.get("type");
+
+  const pageTitle =
+    eventType === "corporate"
+      ? "Corporate Events"
+      : eventType === "government"
+        ? "Government Events"
+        : "Meetings & Conferences";
   // This state holds the organization and event requirements needed for a proposal request.
   const [proposal, setProposal] = useState(blankProposal);
   // This state prevents sending duplicate proposal requests while the API is processing one.
@@ -82,7 +92,7 @@ function MeetingsPage() {
   return (
     <article className="meetings-page">
       <Helmet>
-        <title>Meetings & Conferences | Las Casas QC</title>
+        <title>{pageTitle} | Las Casas QC</title>
         <meta
           name="description"
           content="Plan meetings and conferences in versatile heritage-inspired venues at Las Casas Quezon City."
@@ -100,7 +110,7 @@ function MeetingsPage() {
       </Helmet>
       <header className="meetings-intro">
         <p className="eyebrow">Meet with purpose</p>
-        <h1>Meetings &amp; Conferences</h1>
+        <h1>{pageTitle}</h1>
         <p>
           Choose from versatile venues with meeting essentials such as
           amenities, lights and sounds, catering amenities, and an LCD
@@ -159,7 +169,7 @@ function MeetingsPage() {
         </div>
         <form onSubmit={sendProposal}>
           <label>
-            Company name
+            Company or organization name
             <input
               name="companyName"
               value={proposal.companyName}

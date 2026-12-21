@@ -10,16 +10,26 @@ const dropdowns = [
     ],
   },
   {
-    label: "EXPERIENCES",
+    label: "EVENTS",
     links: [
-      { label: "WEDDINGS", to: "/Home/Weddings" },
+      { label: "CORPORATE EVENTS", to: "/Home/Meetings?type=corporate" },
       { label: "SOCIAL EVENTS", to: "/Home/SocialEvents" },
-      { label: "HERITAGE EXPERIENCES", to: "/Home/Experiences" },
+      { label: "GOVERNMENT EVENTS", to: "/Home/Meetings?type=government" },
+      { label: "PHOTOSHOOTS", to: "/Home/Experiences?type=photoshoots" },
+    ],
+  },
+  {
+    label: "WEDDINGS",
+    links: [
+      { label: "PRENUP", to: "/Home/Experiences?type=prenup" },
+      { label: "CIVIL WEDDINGS", to: "/Home/Weddings?type=civil" },
+      { label: "WEDDING PACKAGES", to: "/Home/Weddings" },
     ],
   },
   {
     label: "MORE",
     links: [
+      { label: "HERITAGE EXPERIENCES", to: "/Home/Experiences" },
       { label: "BOUTIQUE SUITE", to: "/Home/BoutiqueSuites" },
       { label: "OUR STORY", to: "/Home/OurStory" },
       { label: "PRESS", to: "/Home/News" },
@@ -129,11 +139,23 @@ function Header() {
           className="nav-dropdown-menu"
           hidden={!isOpen}
         >
-          {links.map(({ label: linkLabel, to }) => (
-            <NavLink key={to} to={to} onClick={closeMenu}>
-              {linkLabel}
-            </NavLink>
-          ))}
+          {links.map(({ label: linkLabel, to }) => {
+            const active =
+              `${location.pathname}${location.search}`.toLowerCase() ===
+              to.toLowerCase();
+
+            return (
+              <Link
+                key={to}
+                to={to}
+                className={active ? "active" : undefined}
+                aria-current={active ? "page" : undefined}
+                onClick={closeMenu}
+              >
+                {linkLabel}
+              </Link>
+            );
+          })}
         </div>
       </div>
     );
@@ -187,7 +209,7 @@ function Header() {
           HOME
         </NavLink>
 
-        {dropdowns.slice(0, 2).map(renderDropdown)}
+        {dropdowns.slice(0, 3).map(renderDropdown)}
 
         <NavLink to="/Home/Activities" onClick={closeMenu}>
           ACTIVITIES &amp; ENTERTAINMENT
@@ -197,7 +219,7 @@ function Header() {
           MEETINGS &amp; CONFERENCES
         </NavLink>
 
-        {dropdowns.slice(2).map(renderDropdown)}
+        {dropdowns.slice(3).map(renderDropdown)}
       </nav>
     </header>
   );
