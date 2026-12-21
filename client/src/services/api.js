@@ -92,3 +92,98 @@ export async function confirmEmail(token) {
   if (!response.ok) throw new Error(payload.message ?? 'Unable to confirm email.');
   return payload;
 }
+
+// Centralized website inquiry submission.
+// Same-origin requests support both Vite and Vercel.
+export async function submitWebsiteInquiry(inquiryType, values) {
+  const isMeeting = inquiryType === 'meetings';
+
+  const inquiry = {
+    inquiry_type: inquiryType,
+    full_name: isMeeting ? values.contactPerson : values.name,
+    email: values.email,
+    phone: values.contactNumber,
+    event_type: isMeeting
+      ? 'Meeting / Corporate Event'
+      : values.eventType,
+    event_date: values.eventDate,
+    guest_count: isMeeting ? values.paxNum : values.guestCount,
+    company_name: isMeeting ? values.companyName : null,
+    event_time: isMeeting ? values.eventTime : null,
+    message: isMeeting ? values.otherReq : null,
+  };
+
+  const csrfResponse = await fetch('/api/csrf-token', {
+    credentials: 'include',
+    cache: 'no-store',
+  });
+
+  if (!csrfResponse.ok) {
+    throw new Error(
+      'Unable to prepare your inquiry. Please try again.'
+    );
+  }
+
+  const { csrfToken } = await csrfResponse.json();
+
+  if (!csrfToken) {
+    throw new Error(
+      'Unable to prepare your inquiry. Please refresh the page.'
+    );
+  }
+
+  const response = await fetch('/api/website-inquiries', {
+    method: 'POST',
+    credentials: 'include',
+    cache: 'no-store',
+    headers: {
+      'Content-Type': 'application/json',
+      'x-csrf-token': csrfToken,
+    },
+    body: JSON.stringify(inquiry),
+  });
+
+  let payload;
+
+  try {
+    payload = await response.json();
+  } catch {
+    throw new Error(
+      'Unable to confirm your inquiry. Please contact our team before submitting again.'
+    );
+  }
+
+  if (!response.ok) {
+    const fieldLabels = {
+      full_name: 'Name',
+      email: 'Email',
+      phone: 'Contact number',
+      event_type: 'Event type',
+      event_date: 'Event date',
+      guest_count: 'Number of guests',
+      company_name: 'Company name',
+      event_time: 'Event time',
+      message: 'Other requirements',
+    };
+
+    const errors = Object.entries(payload.errors ?? {})
+      .map(([field, message]) =>
+        `${fieldLabels[field] ?? field}: ${message}`
+      )
+      .join(' ');
+
+    throw new Error(
+      errors ||
+      payload.message ||
+      'Unable to submit your inquiry. Please try again.'
+    );
+  }
+
+  if (!payload.reference_number) {
+    throw new Error(
+      'Unable to confirm your inquiry. Please contact our team before submitting again.'
+    );
+  }
+
+  return payload;
+}

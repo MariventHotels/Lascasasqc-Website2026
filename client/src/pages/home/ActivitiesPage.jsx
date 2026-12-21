@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Helmet } from 'react-helmet-async';
-import { submitInquiry } from '../../services/api.js';
+import { submitWebsiteInquiry } from '../../services/api.js';
 import './styles/ActivitiesPage.css';
 
 const venues = [
@@ -14,7 +14,7 @@ const venues = [
   { name: 'Shops', image: '/spaces/SHOPS/Shops1.jpg', description: 'Coming soon.' },
 ];
 
-const emptyInquiry = { name: '', age: '', address: '', email: '', contactNumber: '', eventType: 'St. Joseph Chapel', guestCount: '', eventDate: '' };
+const emptyInquiry = { name: '', email: '', contactNumber: '', eventType: 'St. Joseph Chapel', guestCount: '', eventDate: '' };
 
 function ActivitiesPage() {
   // This state holds the visitor's form values so React can validate and submit them safely.
@@ -29,8 +29,6 @@ function ActivitiesPage() {
   function validate(values) {
     const nextErrors = {};
     if (!values.name.trim() || values.name.trim().length > 100) nextErrors.name = 'Enter a name of up to 100 characters.';
-    if (!Number.isInteger(Number(values.age)) || Number(values.age) < 1 || Number(values.age) > 120) nextErrors.age = 'Enter an age from 1 to 120.';
-    if (!values.address.trim() || values.address.trim().length > 250) nextErrors.address = 'Enter an address of up to 250 characters.';
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email)) nextErrors.email = 'Enter a valid email address.';
     if (!/^[+\d][\d\s()-]{6,24}$/.test(values.contactNumber)) nextErrors.contactNumber = 'Enter a valid contact number.';
     if (!Number.isInteger(Number(values.guestCount)) || Number(values.guestCount) < 1 || Number(values.guestCount) > 10000) nextErrors.guestCount = 'Enter a guest count from 1 to 10,000.';
@@ -44,15 +42,15 @@ function ActivitiesPage() {
   }
 
   async function handleSubmit(event) {
-    event.preventDefault();
+    event.preventDefault(); if (isSubmitting) return;
     const nextErrors = validate(inquiry);
     setErrors(nextErrors);
     setStatusMessage('');
     if (Object.keys(nextErrors).length) return;
     setIsSubmitting(true);
     try {
-      await submitInquiry(inquiry);
-      setStatusMessage('Thank you. Your inquiry has been sent.');
+      const result = await submitWebsiteInquiry('activities', inquiry);
+      setStatusMessage(`Thank you! Your inquiry has been received. Our team will contact you. Reference: ${result.reference_number}`);
       setInquiry(emptyInquiry);
     } catch (error) {
       setStatusMessage(error.message);
@@ -89,8 +87,6 @@ function ActivitiesPage() {
         <form onSubmit={handleSubmit} noValidate>
           <div className="form-grid">
             <Field label="Name" name="name" value={inquiry.name} error={errors.name} onChange={updateField} autoComplete="name" />
-            <Field label="Age" name="age" type="number" value={inquiry.age} error={errors.age} onChange={updateField} min="1" max="120" />
-            <Field label="Address" name="address" value={inquiry.address} error={errors.address} onChange={updateField} autoComplete="street-address" />
             <Field label="Email" name="email" type="email" value={inquiry.email} error={errors.email} onChange={updateField} autoComplete="email" />
             <Field label="Contact number" name="contactNumber" type="tel" value={inquiry.contactNumber} error={errors.contactNumber} onChange={updateField} autoComplete="tel" />
             <label>Type of event<select name="eventType" value={inquiry.eventType} onChange={updateField}>{venues.slice(0, 5).map((venue) => <option key={venue.name}>{venue.name}</option>)}</select></label>

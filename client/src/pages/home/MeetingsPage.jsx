@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Helmet } from "react-helmet-async";
-import { submitMeeting } from "../../services/api.js";
+import { submitWebsiteInquiry } from "../../services/api.js";
 import "./styles/MeetingsPage.css";
 
 const rooms = [
@@ -66,12 +66,12 @@ function MeetingsPage() {
     setProposal((current) => ({ ...current, [name]: value }));
   }
   async function sendProposal(event) {
-    event.preventDefault();
+    event.preventDefault(); if (isSubmitting) return;
     setMessage("");
     setIsSubmitting(true);
     try {
-      await submitMeeting(proposal);
-      setMessage("Thank you. Your proposal request has been sent.");
+      const result = await submitWebsiteInquiry('meetings', proposal);
+      setMessage(`Thank you! Your inquiry has been received. Our team will contact you. Reference: ${result.reference_number}`);
       setProposal(blankProposal);
     } catch (error) {
       setMessage(error.message);
@@ -198,7 +198,7 @@ function MeetingsPage() {
               type="tel"
               value={proposal.contactNumber}
               onChange={updateProposal}
-              pattern="[+0-9][0-9 ()-]{6,24}"
+              pattern="[+0-9][0-9 \(\)\-]{6,24}"
               required
               autoComplete="tel"
             />
