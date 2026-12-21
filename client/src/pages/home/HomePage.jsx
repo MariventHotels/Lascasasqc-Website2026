@@ -31,7 +31,7 @@
 
 // export default HomePage;
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
 import "./styles/HomePage.css";
@@ -90,6 +90,182 @@ const diningHighlights = [
     image: "/dining/Munimuni/cocktails.jpg",
   },
 ];
+
+const promotions = [
+  {
+    title: "Festive Buffet Nights",
+    image: "/promos/festive-buffet-2026.jpg",
+    description:
+      "Enjoy crispy lechon baboy and Filipino favorites from December 17-23 for PHP 1,099 per person.",
+    to: "/Home/RestaurantDining",
+  },
+  {
+    title: "Simbang Gabi at Las Casas",
+    image: "/promos/simbang-gabi-2026.jpg",
+    description:
+      "Celebrate Simbang Gabi from December 15-23 and Christmas Day Mass on December 25.",
+    to: "/Home/Activities",
+  },
+  {
+    title: "Live Entertainment",
+    image: "/promos/tiangco.jpg",
+    description:
+      "Experience memorable celebrations and live entertainment at Las Casas Quezon City.",
+    to: "/Home/Activities",
+  },
+  {
+    title: "Elegant Event Spaces",
+    image: "/promos/event-spaces.jpg",
+    description:
+      "Discover charming venues for intimate gatherings, corporate events, and grand celebrations.",
+    to: "/Home/Activities",
+  },
+];
+
+function PromoCarousel() {
+  const trackRef = useRef(null);
+  const [active, setActive] = useState(0);
+  const [lastIndex, setLastIndex] = useState(0);
+
+  function getMetrics() {
+    const track = trackRef.current;
+
+    if (!track || !track.children.length) return null;
+
+    const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+    const step = track.children[0].getBoundingClientRect().width + gap;
+    const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
+    const last = Math.ceil(Math.max(0, maxScroll - 1) / step);
+
+    return { track, step, maxScroll, last };
+  }
+
+  function updatePosition() {
+    const metrics = getMetrics();
+
+    if (!metrics) return;
+
+    const { track, step, maxScroll, last } = metrics;
+
+    setLastIndex(last);
+
+    setActive(
+      track.scrollLeft >= maxScroll - 2
+        ? last
+        : Math.min(last, Math.round(track.scrollLeft / step))
+    );
+  }
+
+  function goTo(index) {
+    const metrics = getMetrics();
+
+    if (!metrics) return;
+
+    const { track, step, maxScroll, last } = metrics;
+    const target = Math.max(0, Math.min(index, last));
+
+    const reducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    track.scrollTo({
+      left: Math.min(target * step, maxScroll),
+      behavior: reducedMotion ? "auto" : "smooth",
+    });
+  }
+
+  useEffect(() => {
+    const track = trackRef.current;
+
+    if (!track) return;
+
+    const observer = new ResizeObserver(updatePosition);
+
+    observer.observe(track);
+    updatePosition();
+
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <div
+      className="promo-carousel"
+      role="region"
+      aria-label="Featured promotions carousel"
+    >
+      <div className="promo-carousel-layout">
+        <button
+          type="button"
+          className="promo-carousel-arrow"
+          aria-label="Previous promotion"
+          disabled={active === 0}
+          onClick={() => goTo(active - 1)}
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M15 5l-7 7 7 7" />
+          </svg>
+        </button>
+
+        <div
+          className="promo-carousel-track"
+          ref={trackRef}
+          onScroll={updatePosition}
+          tabIndex={0}
+          aria-label="Browse promotional offers"
+        >
+          {promotions.map((promo) => (
+            <Link
+              key={promo.image}
+              to={promo.to}
+              className="promo-card"
+            >
+              <img
+                src={promo.image}
+                alt={promo.title}
+                loading="lazy"
+                decoding="async"
+                width="1080"
+                height="1350"
+              />
+
+              <div className="promo-content">
+                <h3>{promo.title}</h3>
+                <p>{promo.description}</p>
+              </div>
+            </Link>
+          ))}
+        </div>
+
+        <button
+          type="button"
+          className="promo-carousel-arrow"
+          aria-label="Next promotion"
+          disabled={active >= lastIndex}
+          onClick={() => goTo(active + 1)}
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M9 5l7 7-7 7" />
+          </svg>
+        </button>
+      </div>
+
+      {lastIndex > 0 && (
+        <div className="promo-carousel-dots">
+          {Array.from({ length: lastIndex + 1 }, (_, index) => (
+            <button
+              key={index}
+              type="button"
+              className={index === active ? "active" : ""}
+              aria-label={`Go to promotion position ${index + 1}`}
+              aria-current={index === active ? "true" : undefined}
+              onClick={() => goTo(index)}
+            />
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
 
 function HeroVideo() {
   const [allowMotion, setAllowMotion] = useState(null);
@@ -223,58 +399,7 @@ function HomePage() {
           </p>
         </div>
 
-        <div className="promo-grid">
-          <Link to="/Home/RestaurantDining" className="promo-card">
-            <img
-              src="/promos/festive-buffet-2026.jpg"
-              alt="Festive Buffet Nights with Lechon Baboy"
-              loading="lazy"
-              width="1080"
-              height="1350"
-            />
-            <div className="promo-content">
-              <h3>Festive Buffet Nights</h3>
-              <p>
-                Enjoy crispy lechon baboy and Filipino favorites from December
-                17-23 for PHP 1,099 per person.
-              </p>
-            </div>
-          </Link>
-
-          <Link to="/Home/Activities" className="promo-card">
-            <img
-              src="/promos/simbang-gabi-2026.jpg"
-              alt="Simbang Gabi and Christmas Day Mass Schedule"
-              loading="lazy"
-              width="1080"
-              height="1350"
-            />
-            <div className="promo-content">
-              <h3>Simbang Gabi at Las Casas</h3>
-              <p>
-                Celebrate Simbang Gabi from December 15-23 and Christmas Day
-                Mass on December 25.
-              </p>
-            </div>
-          </Link>
-
-          <Link to="/Home/Activities" className="promo-card">
-            <img
-              src="/promos/event-spaces.jpg"
-              alt="Elegant Function Rooms and Event Spaces"
-              loading="lazy"
-              width="1080"
-              height="1350"
-            />
-            <div className="promo-content">
-              <h3>Elegant Event Spaces</h3>
-              <p>
-                Discover charming venues for intimate gatherings, corporate
-                events, and grand celebrations.
-              </p>
-            </div>
-          </Link>
-        </div>
+        <PromoCarousel />
       </section>
 
       {/* Weddings */}
