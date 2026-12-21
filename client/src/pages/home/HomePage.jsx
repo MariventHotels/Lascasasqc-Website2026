@@ -1,3 +1,4 @@
+import { Link as PopupRouterLink } from "react-router-dom";
 // import { Helmet } from 'react-helmet-async';
 // import { Link } from 'react-router-dom';
 // import './styles/HomePage.css';
@@ -375,14 +376,12 @@ function HomePage() {
                 beyond your expectations
               </p>
 
-              <a
-                href="https://www.lascasasfilipinas.com/Weddings"
-                target="_blank"
-                rel="noopener noreferrer"
+              <PopupRouterLink
+                to="/Home/Weddings"
                 className="hero-floating-btn"
               >
                 Learn more
-              </a>
+              </PopupRouterLink>
             </div>
           </div>
         )}
