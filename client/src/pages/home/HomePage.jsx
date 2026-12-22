@@ -332,8 +332,13 @@ function PromoCarousel() {
 }
 
 function HeroVideo() {
-  const [allowMotion, setAllowMotion] = useState(null);
+  const [allowMotion, setAllowMotion] = useState(() =>
+    typeof window !== "undefined" &&
+    !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  );
+
   const [failed, setFailed] = useState(false);
+  const [ready, setReady] = useState(false);
 
   useEffect(() => {
     const preference = window.matchMedia(
@@ -342,6 +347,7 @@ function HeroVideo() {
 
     function updatePreference() {
       setAllowMotion(!preference.matches);
+      if (preference.matches) setReady(false);
     }
 
     updatePreference();
@@ -354,15 +360,31 @@ function HeroVideo() {
 
   return (
     <div className="home-hero-media">
-      {allowMotion === true && !failed && (
+
+      <img
+        className="home-hero-poster"
+        src="/videos/lcqc-hero-poster.webp"
+        alt="Las Casas Quezon City heritage architecture"
+        loading="eager"
+        fetchPriority="high"
+        decoding="async"
+      />
+
+      {allowMotion && !failed && (
         <video
           className="home-hero-video"
+          poster="/videos/lcqc-hero-poster.webp"
           autoPlay
           muted
           loop
           playsInline
           preload="auto"
           aria-hidden="true"
+          style={{
+            opacity: ready ? 1 : 0,
+            transition: "opacity 220ms ease"
+          }}
+          onPlaying={() => setReady(true)}
           onError={() => setFailed(true)}
         >
           <source
@@ -373,13 +395,6 @@ function HeroVideo() {
         </video>
       )}
 
-      {(allowMotion === false || failed) && (
-        <img
-          className="home-hero-poster"
-          src="/Landing/Las Casas QC Photos-120.jpg"
-          alt="Heritage architecture at Las Casas Quezon City"
-        />
-      )}
     </div>
   );
 }
