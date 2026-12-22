@@ -50,7 +50,7 @@ const listFields = `
 
 router.use(
   requireAdmin,
-  requireRole('super_admin', 'admin', 'staff')
+  requireRole('super_admin', 'admin', 'staff', 'inquiry_staff')
 );
 
 // Retrieve inquiries with pagination and filters.

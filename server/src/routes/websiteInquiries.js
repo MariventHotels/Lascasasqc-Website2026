@@ -1,3 +1,4 @@
+import { sendWebsiteInquiryNotification } from '../services/websiteInquiryEmailService.js';
 import { Router } from 'express';
 import rateLimit from 'express-rate-limit';
 
@@ -61,6 +62,22 @@ router.post(
 
       if (error) {
         throw error;
+      }
+
+      try {
+        const notification = await sendWebsiteInquiryNotification({
+          reference_number: data.reference_number,
+          category: validation.data.inquiry_type,
+        });
+
+        if (notification.sent) {
+          console.info("[Website Inquiries] Notification accepted.");
+        }
+      } catch (emailError) {
+        console.warn(
+          "[Website Inquiries] Notification failed:",
+          emailError.message
+        );
       }
 
       return res.status(201).json({

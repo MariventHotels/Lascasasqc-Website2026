@@ -135,7 +135,7 @@ router.post(
       if (
         !admin ||
         !admin.is_active ||
-        !['super_admin', 'admin', 'staff'].includes(admin.role)
+        !['super_admin', 'admin', 'staff', 'inquiry_staff'].includes(admin.role)
       ) {
         return res.status(403).json({
           message: 'Admin access denied.',

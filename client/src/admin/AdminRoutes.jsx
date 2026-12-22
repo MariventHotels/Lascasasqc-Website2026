@@ -1,6 +1,6 @@
-import { Routes, Route, Navigate } from "react-router-dom";
+import { Routes, Route, Navigate, useLocation } from "react-router-dom";
 
-import { AdminAuthProvider } from "./context/AdminAuthContext.jsx";
+import { AdminAuthProvider, useAdminAuth } from "./context/AdminAuthContext.jsx";
 
 import ProtectedRoute from "./components/ProtectedRoute.jsx";
 import AdminLayout from "./layouts/AdminLayout.jsx";
@@ -22,6 +22,24 @@ function ComingSoon({ title }) {
   );
 }
 
+function AdminAccessLayout() {
+  const { admin } = useAdminAuth();
+  const location = useLocation();
+
+  const pathname = location.pathname
+    .replace(/\/+$/, "")
+    .toLowerCase();
+
+  if (
+    admin?.role === "inquiry_staff" &&
+    pathname !== "/admin/website-inquiries"
+  ) {
+    return <Navigate to="/admin/website-inquiries" replace />;
+  }
+
+  return <AdminLayout />;
+}
+
 export default function AdminRoutes() {
   return (
     <AdminAuthProvider>
@@ -29,7 +47,7 @@ export default function AdminRoutes() {
         <Route path="login" element={<AdminLoginPage />} />
 
         <Route element={<ProtectedRoute />}>
-          <Route element={<AdminLayout />}>
+          <Route element={<AdminAccessLayout />}>
             <Route index element={<Navigate to="dashboard" replace />} />
 
             <Route path="dashboard" element={<AdminDashboardPage />} />

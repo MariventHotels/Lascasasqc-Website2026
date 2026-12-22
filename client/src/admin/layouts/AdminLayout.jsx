@@ -19,7 +19,7 @@ const navigation = [
   {
     label: "Website Inquiries",
     path: "/admin/website-inquiries",
-    roles: allRoles,
+    roles: [...allRoles, "inquiry_staff"],
   },
   {
     label: "Reservations",
@@ -81,6 +81,7 @@ export default function AdminLayout() {
     super_admin: "Super Admin",
     admin: "Administrator",
     staff: "Staff",
+    inquiry_staff: "Inquiry Staff",
   }[admin.role];
 
   async function handleLogout() {

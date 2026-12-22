@@ -49,7 +49,7 @@ export async function requireAdmin(req, res, next) {
     if (
       !admin ||
       !admin.is_active ||
-      !['super_admin', 'admin', 'staff'].includes(admin.role)
+      !['super_admin', 'admin', 'staff', 'inquiry_staff'].includes(admin.role)
     ) {
       clearAdminSessionCookies(res);
 
