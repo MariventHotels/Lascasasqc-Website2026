@@ -1,21 +1,30 @@
 
 import { createClient } from "@supabase/supabase-js";
 
-const supabase = createClient(
-  import.meta.env.VITE_SUPABASE_URL,
-  import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY,
-  {
-    auth: {
-      persistSession: true,
-      autoRefreshToken: true,
-      detectSessionInUrl: false,
-      storageKey: "lcqc-customer-auth",
-      storage: window.sessionStorage,
-    },
-  }
-);
+const supabaseUrl = import.meta.env.VITE_SUPABASE_URL?.trim();
+const supabaseKey = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY?.trim();
 
-export const customerAuth = supabase.auth;
+let supabase = null;
+
+function getCustomerAuth() {
+  if (!supabaseUrl || !supabaseKey) {
+    throw new Error("Customer accounts are currently unavailable.");
+  }
+
+  if (!supabase) {
+    supabase = createClient(supabaseUrl, supabaseKey, {
+      auth: {
+        persistSession: true,
+        autoRefreshToken: true,
+        detectSessionInUrl: false,
+        storageKey: "lcqc-customer-auth",
+        storage: window.sessionStorage,
+      },
+    });
+  }
+
+  return supabase.auth;
+}
 
 const BASE = "/api/customer/auth";
 
@@ -63,12 +72,13 @@ export function registerCustomer(details) {
 }
 
 export async function loginCustomer(email, password) {
+  getCustomerAuth();
   const result = await request("/login", {
     email,
     password,
   });
 
-  const { error } = await customerAuth.setSession({
+  const { error } = await getCustomerAuth().setSession({
     access_token: result.session.access_token,
     refresh_token: result.session.refresh_token,
   });
@@ -84,8 +94,10 @@ export async function loginCustomer(email, password) {
 }
 
 export async function getCustomerAccessToken() {
+  if (!supabaseUrl || !supabaseKey) return null;
+
   const { data, error } =
-    await customerAuth.getSession();
+    await getCustomerAuth().getSession();
 
   if (error) throw error;
 
@@ -117,7 +129,7 @@ export function forgotCustomerPassword(email) {
 }
 
 export async function logoutCustomer() {
-  const { error } = await customerAuth.signOut({
+  const { error } = await getCustomerAuth().signOut({
     scope: "local",
   });
 
@@ -125,6 +137,7 @@ export async function logoutCustomer() {
 }
 
 export async function consumeCustomerEmailLink() {
+  getCustomerAuth();
   const hash = new URLSearchParams(
     window.location.hash.slice(1)
   );
@@ -151,7 +164,7 @@ export async function consumeCustomerEmailLink() {
     );
   }
 
-  const { error } = await customerAuth.setSession({
+  const { error } = await getCustomerAuth().setSession({
     access_token: accessToken,
     refresh_token: refreshToken,
   });
@@ -162,7 +175,7 @@ export async function consumeCustomerEmailLink() {
 }
 
 export async function resetCustomerPassword(password) {
-  const { error } = await customerAuth.updateUser({
+  const { error } = await getCustomerAuth().updateUser({
     password,
   });
 
