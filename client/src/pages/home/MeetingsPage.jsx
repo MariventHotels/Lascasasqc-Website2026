@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useSearchParams } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import { submitWebsiteInquiry } from "../../services/api.js";
 import "./styles/MeetingsPage.css";
@@ -55,6 +56,15 @@ const blankProposal = {
 };
 
 function MeetingsPage() {
+  const [searchParams] = useSearchParams();
+  const eventType = searchParams.get("type");
+
+  const pageTitle =
+    eventType === "corporate"
+      ? "Corporate Events"
+      : eventType === "government"
+        ? "Government Events"
+        : "Meetings & Conferences";
   // This state holds the organization and event requirements needed for a proposal request.
   const [proposal, setProposal] = useState(blankProposal);
   // This state prevents sending duplicate proposal requests while the API is processing one.
@@ -82,7 +92,7 @@ function MeetingsPage() {
   return (
     <article className="meetings-page">
       <Helmet>
-        <title>Meetings & Conferences | Las Casas QC</title>
+        <title>{pageTitle} | Las Casas QC</title>
         <meta
           name="description"
           content="Plan meetings and conferences in versatile heritage-inspired venues at Las Casas Quezon City."
@@ -100,13 +110,15 @@ function MeetingsPage() {
       </Helmet>
       <header className="meetings-intro">
         <p className="eyebrow">Meet with purpose</p>
-        <h1>Meetings &amp; Conferences</h1>
+        <h1>{pageTitle}</h1>
         <p>
           Choose from versatile venues with meeting essentials such as
           amenities, lights and sounds, catering amenities, and an LCD
           projector.
         </p>
-      </header>
+
+<a className="lcqc-event-hero-action" href="#proposal-heading">Request a Proposal</a>
+</header>
       <section className="meeting-room-list" aria-label="Meeting rooms">
         {rooms.map((room) => (
           <article className="meeting-room-card" key={room.name}>
@@ -148,18 +160,18 @@ function MeetingsPage() {
             <strong>Corporate &amp; Government inquiries:</strong>
           </p>
           <p>
-            <a href="tel:+639104850380">+63 910 485 0380</a>
+            <span>+63 910 485 0380</span>
           </p>
           <p>
-            <a href="tel:+639267667516">+63 926 676 7516</a>
+            <span>+63 926 676 7516</span>
           </p>
           <p>
-            <a href="tel:+639458271933">+63 945 827 1933</a>
+            <span>+63 945 827 1933</span>
           </p>
         </div>
         <form onSubmit={sendProposal}>
           <label>
-            Company name
+            Company or organization name
             <input
               name="companyName"
               value={proposal.companyName}

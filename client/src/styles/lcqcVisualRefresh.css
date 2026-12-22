@@ -1,0 +1,2937 @@
+/* LCQC CONTEMPORARY HERITAGE DESIGN */
+
+:root {
+    --lcqc-terracotta: #B94B18;
+    --lcqc-ivory: #F5F0E6;
+    --lcqc-espresso: #2B2118;
+    --lcqc-gold: #B69B63;
+}
+
+/* PREMIUM NAVIGATION */
+
+.lcqc-responsive-header.lcqc-visual-header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: var(--lcqc-espresso);
+    color: white;
+    transition: background .3s ease, box-shadow .3s ease;
+}
+
+.lcqc-visual-header.is-home {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(
+        180deg,
+        rgba(24,17,12,.76),
+        rgba(24,17,12,.16)
+    );
+}
+
+.lcqc-visual-header.is-scrolled,
+.lcqc-visual-header.is-menu-open {
+    background: var(--lcqc-espresso);
+    box-shadow: 0 4px 24px rgba(0,0,0,.12);
+}
+
+.lcqc-visual-header .brand-bar,
+.lcqc-visual-header .primary-nav {
+    background: transparent;
+    border: 0;
+}
+
+.lcqc-visual-header .brand img {
+    width: 175px;
+    height: auto;
+}
+
+.lcqc-visual-header .primary-nav > a,
+.lcqc-visual-header .nav-dropdown-summary {
+    color: #fff;
+    font-family: "Futura Medium", Arial, sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: .065em;
+}
+
+.lcqc-visual-header .primary-nav > a:hover,
+.lcqc-visual-header .nav-dropdown-summary:hover {
+    color: #E7D0A3;
+}
+
+.lcqc-visual-header .primary-nav a[aria-current="page"] {
+    border-color: var(--lcqc-gold);
+}
+
+.lcqc-visual-header .nav-dropdown-menu {
+    background: var(--lcqc-espresso);
+    border: 1px solid rgba(182,155,99,.45);
+    border-top: 2px solid var(--lcqc-gold);
+    padding: 8px;
+    animation: none;
+    opacity: 1;
+}
+
+.lcqc-visual-header .nav-dropdown-menu::before {
+    display: none;
+}
+
+.lcqc-visual-header .nav-dropdown-menu a {
+    color: white;
+    font-size: 12px;
+    padding: 13px 15px;
+    letter-spacing: .06em;
+}
+
+.lcqc-visual-header .nav-dropdown-menu a:hover,
+.lcqc-visual-header .nav-dropdown-menu a:focus-visible {
+    background: rgba(182,155,99,.14);
+    color: #E7D0A3;
+}
+
+@media (min-width: 1201px) {
+    .lcqc-responsive-header.lcqc-visual-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+        min-height: 88px;
+        padding: 14px clamp(24px, 3.2vw, 64px);
+    }
+
+    .lcqc-visual-header .brand-bar {
+        display: flex;
+        flex-shrink: 0;
+        padding: 0;
+    }
+
+    .lcqc-visual-header .primary-nav {
+        flex-wrap: nowrap;
+        align-items: center;
+        justify-content: flex-end;
+        gap: clamp(8px, 1vw, 20px);
+        padding: 0;
+    }
+
+    .lcqc-visual-header .primary-nav > a,
+    .lcqc-visual-header .nav-dropdown-summary {
+        white-space: nowrap;
+        padding: 13px 3px;
+    }
+
+    .lcqc-visual-header .nav-dropdown-menu {
+        transform: translateX(-50%);
+    }
+
+    .lcqc-visual-header .nav-dropdown:last-child .nav-dropdown-menu {
+        left: auto;
+        right: 0;
+        transform: none;
+    }
+}
+
+/* FULL-SCREEN CINEMATIC HERO */
+
+.home-page .lcqc-cinematic-hero {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: center;
+    width: 100%;
+    height: auto;
+    min-height: 100vh;
+    min-height: 100svh;
+    max-height: none;
+    padding: 130px 6.5vw 32px;
+    gap: 28px;
+    isolation: isolate;
+    background: var(--lcqc-espresso);
+}
+
+.lcqc-cinematic-hero .home-hero-media {
+    z-index: -2;
+}
+
+.lcqc-cinematic-hero .home-hero-media::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    background:
+        linear-gradient(
+            90deg,
+            rgba(23,16,11,.76) 0%,
+            rgba(23,16,11,.38) 53%,
+            rgba(23,16,11,.06) 100%
+        ),
+        linear-gradient(
+            0deg,
+            rgba(23,16,11,.4),
+            transparent 50%
+        );
+}
+
+.lcqc-hero-copy {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    max-width: 850px;
+    padding: 30px 0;
+    color: var(--lcqc-ivory);
+}
+
+.lcqc-hero-location {
+    margin: 0 0 24px;
+    color: #E7D0A3;
+    font-family: "Futura Medium", sans-serif;
+    font-size: 12px;
+    letter-spacing: .3em;
+}
+
+.lcqc-hero-copy h1 {
+    font-family: "Junius", Georgia, serif;
+    font-size: clamp(54px, 6.5vw, 110px);
+    line-height: .99;
+    font-weight: 400;
+    letter-spacing: -.025em;
+    margin: 0 0 24px;
+    color: var(--lcqc-ivory);
+    text-shadow: 0 4px 28px rgba(0,0,0,.2);
+}
+
+.lcqc-hero-description {
+    max-width: 520px;
+    font-family: "Futura Medium", Arial, sans-serif;
+    font-size: clamp(15px, 1.4vw, 18px);
+    line-height: 1.8;
+    margin: 0;
+}
+
+.lcqc-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 30px;
+}
+
+.lcqc-hero-actions a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 50px;
+    padding: 14px 25px;
+    background: var(--lcqc-ivory);
+    color: var(--lcqc-espresso);
+    border: 1px solid var(--lcqc-ivory);
+    text-decoration: none;
+    font-family: "Futura Medium", sans-serif;
+    font-size: 12px;
+    letter-spacing: .07em;
+    text-transform: uppercase;
+    transition: background .25s ease, color .25s ease;
+}
+
+.lcqc-hero-actions a:last-child {
+    background: rgba(43,33,24,.25);
+    color: white;
+}
+
+.lcqc-hero-actions a:hover {
+    background: var(--lcqc-terracotta);
+    border-color: var(--lcqc-terracotta);
+    color: white;
+}
+
+/* REFINED WEDDING PROMOTION */
+
+.home-page .lcqc-cinematic-hero .hero-floating-card {
+    position: relative;
+    align-self: flex-end;
+    inset: auto;
+    width: min(340px, 100%);
+    height: 150px;
+    min-height: 0;
+    margin: 0;
+    background: rgba(43,33,24,.93);
+    border: 1px solid rgba(182,155,99,.6);
+    box-shadow: 0 8px 28px rgba(0,0,0,.18);
+    animation: none;
+    transform: none;
+    opacity: 1;
+}
+
+.home-page .lcqc-cinematic-hero .hero-floating-card img {
+    width: 34%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.home-page .lcqc-cinematic-hero .hero-floating-content {
+    padding: 16px;
+}
+
+.home-page .lcqc-cinematic-hero .hero-floating-content h3 {
+    font-size: 19px;
+    margin: 0 18px 8px 0;
+}
+
+.home-page .lcqc-cinematic-hero .hero-floating-content p {
+    color: #E7D0A3;
+    font-size: 11px;
+    margin-bottom: 8px;
+}
+
+.home-page .lcqc-cinematic-hero .hero-floating-btn {
+    background: transparent;
+    color: white;
+    padding: 5px 0;
+    border-bottom: 1px solid var(--lcqc-gold);
+}
+
+.lcqc-cinematic-hero a:focus-visible,
+.lcqc-cinematic-hero button:focus-visible {
+    outline: 2px solid white;
+    outline-offset: 3px;
+}
+
+/* TABLET AND MOBILE */
+
+@media (max-width: 1200px) {
+    .lcqc-visual-header .brand-bar {
+        background: transparent;
+    }
+
+    .lcqc-visual-header .primary-nav.is-mobile-open {
+        background: var(--lcqc-espresso);
+    }
+
+    .lcqc-visual-header .nav-dropdown-menu:not([hidden]) {
+        background: rgba(182,155,99,.08);
+    }
+}
+
+@media (max-width: 768px) {
+    .home-page .lcqc-cinematic-hero {
+        padding: 105px 24px 24px;
+        gap: 12px;
+    }
+
+    .lcqc-hero-copy {
+        padding: 24px 0;
+    }
+
+    .lcqc-hero-copy h1 {
+        font-size: clamp(42px, 9vw, 66px);
+        line-height: 1.04;
+        margin-bottom: 18px;
+    }
+
+    .lcqc-hero-location {
+        font-size: 10px;
+        margin-bottom: 18px;
+        letter-spacing: .22em;
+    }
+
+    .lcqc-hero-description {
+        font-size: 14px;
+        line-height: 1.7;
+    }
+
+    .lcqc-hero-actions {
+        margin-top: 22px;
+        gap: 8px;
+    }
+
+    .lcqc-hero-actions a {
+        padding: 13px 15px;
+        font-size: 10px;
+    }
+
+    .home-page .lcqc-cinematic-hero .hero-floating-card {
+        align-self: flex-start;
+        width: min(290px, 100%);
+        height: 132px;
+    }
+
+    .home-page .lcqc-cinematic-hero .hero-floating-content {
+        padding: 12px;
+    }
+
+    .home-page .lcqc-cinematic-hero .hero-floating-content h3 {
+        font-size: 16px;
+    }
+
+    .home-page .lcqc-cinematic-hero .hero-floating-content p {
+        font-size: 10px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .lcqc-visual-header,
+    .lcqc-hero-actions a {
+        transition: none;
+    }
+}
+
+/* LCQC TERRACOTTA BRAND IDENTITY */
+
+.lcqc-responsive-header.lcqc-visual-header {
+    background: #B94B18;
+}
+
+.lcqc-visual-header.is-home {
+    background: rgba(185, 75, 24, .9);
+}
+
+.lcqc-visual-header.is-scrolled,
+.lcqc-visual-header.is-menu-open {
+    background: #B94B18;
+}
+
+.lcqc-visual-header .nav-dropdown-menu {
+    background: #B94B18;
+    border: 1px solid rgba(255,255,255,.25);
+}
+
+.lcqc-visual-header .nav-dropdown-menu a:hover {
+    background: rgba(255,255,255,.14);
+    color: white;
+}
+
+.lcqc-visual-header .primary-nav a[aria-current="page"] {
+    border-color: #F5F0E6;
+}
+
+/* NATURAL VIDEO COLORS */
+
+.lcqc-cinematic-hero .home-hero-media::after {
+    background: linear-gradient(
+        90deg,
+        rgba(0,0,0,.63) 0%,
+        rgba(0,0,0,.23) 55%,
+        rgba(0,0,0,.04) 100%
+    );
+}
+
+/* DISTINCT LCQC TYPOGRAPHY */
+
+.lcqc-hero-copy h1 {
+    font-family: "Futura Bold", "Futura", Arial, sans-serif;
+    font-size: clamp(44px, 4.6vw, 78px);
+    font-weight: 700;
+    line-height: 1.12;
+    letter-spacing: -.025em;
+    color: #FFFFFF;
+}
+
+.lcqc-hero-location {
+    color: #FFFFFF;
+    border-left: 3px solid #B94B18;
+    padding-left: 14px;
+}
+
+.lcqc-hero-description {
+    color: #FFFFFF;
+}
+
+.lcqc-hero-actions a:first-child {
+    background: #B94B18;
+    border-color: #B94B18;
+    color: white;
+}
+
+.lcqc-hero-actions a:first-child:hover {
+    background: #963A12;
+    border-color: #963A12;
+}
+
+.lcqc-hero-actions a:last-child {
+    background: transparent;
+    color: white;
+}
+
+/* WEDDING PROMOTION */
+
+.home-page .lcqc-cinematic-hero .hero-floating-card {
+    background: #B94B18;
+    border-color: rgba(255,255,255,.25);
+}
+
+.home-page .lcqc-cinematic-hero .hero-floating-content p {
+    color: #FFFFFF;
+}
+
+.home-page .lcqc-cinematic-hero .hero-floating-btn {
+    border-color: white;
+}
+
+/* MOBILE */
+
+@media (max-width: 1200px) {
+
+    .lcqc-visual-header .primary-nav.is-mobile-open {
+        background: #B94B18;
+    }
+
+    .lcqc-visual-header .nav-dropdown-menu:not([hidden]) {
+        background: rgba(0,0,0,.08);
+    }
+}
+
+@media (max-width: 768px) {
+
+    .lcqc-hero-copy h1 {
+        font-size: clamp(32px, 7.8vw, 54px);
+        line-height: 1.13;
+    }
+
+    .lcqc-hero-location {
+        letter-spacing: .16em;
+    }
+}
+
+/* LCQC HERITAGE HERO TYPOGRAPHY */
+
+.lcqc-hero-copy h1 {
+    font-family: "Junius", Georgia, serif;
+    font-size: clamp(48px, 5.2vw, 88px);
+    font-weight: 400;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    color: #FFFFFF;
+}
+
+@media (max-width: 768px) {
+    .lcqc-hero-copy h1 {
+        font-size: clamp(36px, 8vw, 56px);
+        line-height: 1.1;
+    }
+}
+
+/* LCQC FINAL HERO REFINEMENTS */
+
+@media (min-width: 1201px) {
+    .lcqc-responsive-header.lcqc-visual-header {
+        min-height: 76px;
+        padding-top: 9px;
+        padding-bottom: 9px;
+    }
+
+    .lcqc-visual-header .brand img {
+        width: 170px;
+    }
+
+    .lcqc-visual-header .primary-nav {
+        flex: 1;
+        max-width: 1120px;
+        justify-content: space-between;
+    }
+}
+
+.lcqc-hero-copy h1 {
+    font-size: clamp(44px, 4.7vw, 80px);
+}
+
+.lcqc-cinematic-hero .home-hero-media::after {
+    background: linear-gradient(
+        90deg,
+        rgba(0,0,0,.58),
+        rgba(0,0,0,.18) 55%,
+        rgba(0,0,0,.02) 100%
+    );
+}
+
+.lcqc-hero-actions a {
+    transition:
+        background .3s ease,
+        color .3s ease,
+        border-color .3s ease,
+        transform .3s ease;
+}
+
+.lcqc-hero-actions a:hover {
+    transform: translateY(-2px);
+}
+
+.home-page .lcqc-cinematic-hero .hero-floating-card {
+    visibility: hidden;
+    opacity: 0;
+    animation: lcqcPromoReveal .5s ease 6s forwards;
+}
+
+@keyframes lcqcPromoReveal {
+    from {
+        visibility: visible;
+        opacity: 0;
+    }
+
+    to {
+        visibility: visible;
+        opacity: 1;
+    }
+}
+
+@media (max-width: 768px) {
+    .lcqc-hero-copy h1 {
+        font-size: clamp(36px, 8vw, 56px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .home-page .lcqc-cinematic-hero .hero-floating-card {
+        animation-duration: 0s;
+    }
+
+    .lcqc-hero-actions a {
+        transition: none;
+    }
+
+    .lcqc-hero-actions a:hover {
+        transform: none;
+    }
+}
+
+
+/* LCQC EDITORIAL HOMEPAGE */
+
+.lcqc-editorial {
+    --editorial-terracotta: #B94B18;
+    --editorial-ivory: #F5F0E6;
+    --editorial-text: #442D20;
+    background: #FFFFFF;
+    color: var(--editorial-text);
+}
+
+.lcqc-editorial h2,
+.lcqc-editorial h3 {
+    font-family: "Junius", Georgia, serif;
+    font-weight: 400;
+    color: var(--editorial-text);
+}
+
+.lcqc-editorial h2 {
+    font-size: clamp(34px, 3.5vw, 60px);
+    line-height: 1.12;
+    margin: 0 0 20px;
+}
+
+.lcqc-editorial p {
+    font-family: "Futura Medium", Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+.lcqc-section-label {
+    color: #B94B18;
+    font-size: 11px !important;
+    letter-spacing: .22em;
+    text-transform: uppercase;
+    margin: 0 0 16px;
+}
+
+.lcqc-text-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 18px;
+    width: fit-content;
+    padding: 8px 0;
+    border-bottom: 1px solid #B94B18;
+    color: #B94B18;
+    font-family: "Futura Medium", Arial, sans-serif;
+    font-size: 13px;
+    text-decoration: none;
+}
+
+.lcqc-text-link span {
+    font-size: 20px;
+    transition: transform .25s ease;
+}
+
+.lcqc-text-link:hover span {
+    transform: translateX(5px);
+}
+
+/* Heritage Introduction */
+
+.lcqc-discover {
+    display: grid;
+    grid-template-columns: .9fr 1.1fr;
+    align-items: center;
+    gap: clamp(36px, 6vw, 110px);
+    max-width: 1440px;
+    padding: clamp(55px, 7vw, 105px) 6.5%;
+    margin: 0 auto;
+}
+
+.lcqc-discover-copy p:not(.lcqc-section-label) {
+    max-width: 480px;
+    margin: 0 0 22px;
+}
+
+.lcqc-discover-image {
+    position: relative;
+}
+
+.lcqc-discover-image img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+}
+
+.lcqc-discover-image::before {
+    content: "";
+    position: absolute;
+    top: 14px;
+    right: -14px;
+    bottom: -14px;
+    left: 14px;
+    border: 1px solid #B94B18;
+    pointer-events: none;
+}
+
+/* Promotions */
+
+.lcqc-editorial .lcqc-editorial-promos {
+    background: #F5F0E6;
+    padding: clamp(48px, 5.5vw, 85px) 5%;
+}
+
+.lcqc-editorial .home-promos-header {
+    margin-bottom: 28px;
+}
+
+.lcqc-editorial .home-promos-header h2 {
+    margin-bottom: 10px;
+}
+
+.lcqc-editorial .promo-carousel-track .promo-card {
+    border-radius: 0;
+    background: #FFFFFF;
+    box-shadow: none;
+}
+
+.lcqc-editorial .promo-carousel-track .promo-content {
+    padding: 20px;
+}
+
+.lcqc-editorial .promo-content h3 {
+    font-size: 24px;
+}
+
+.lcqc-editorial .promo-content p {
+    font-size: 13px;
+    line-height: 1.65;
+}
+
+/* Editorial Sections */
+
+.lcqc-editorial-section {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: clamp(50px, 6vw, 90px) 6.5%;
+}
+
+.lcqc-section-heading {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 28px;
+}
+
+.lcqc-section-heading h2 {
+    margin: 0;
+}
+
+/* Dining */
+
+.lcqc-dining-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px;
+}
+
+.lcqc-dining-card {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+}
+
+.lcqc-image-frame {
+    overflow: hidden;
+    background: #F5F0E6;
+}
+
+.lcqc-dining-card img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 5 / 3;
+    object-fit: cover;
+    transition: transform .6s ease;
+}
+
+.lcqc-dining-card:hover img {
+    transform: scale(1.045);
+}
+
+.lcqc-card-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 18px 0;
+    border-bottom: 1px solid #dfd5c8;
+}
+
+.lcqc-card-title h3 {
+    margin: 0;
+    font-size: clamp(24px, 2.3vw, 34px);
+}
+
+.lcqc-card-title span {
+    font-size: 24px;
+    color: #B94B18;
+}
+
+/* Weddings */
+
+.lcqc-editorial-wedding {
+    display: grid;
+    grid-template-columns: 1.15fr .85fr;
+    align-items: stretch;
+    background: #F5F0E6;
+}
+
+.lcqc-wedding-photo img {
+    width: 100%;
+    height: 100%;
+    min-height: 460px;
+    display: block;
+    object-fit: cover;
+}
+
+.lcqc-wedding-copy {
+    align-self: center;
+    max-width: 610px;
+    padding: clamp(30px, 5vw, 80px);
+}
+
+.lcqc-editorial-button {
+    display: inline-block;
+    background: #B94B18;
+    color: #FFFFFF;
+    padding: 16px 24px;
+    font-family: "Futura Medium", Arial, sans-serif;
+    font-size: 12px;
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    margin-top: 10px;
+}
+
+.lcqc-editorial-button:hover {
+    background: #963A12;
+}
+
+/* Asymmetrical Events and Experiences */
+
+.lcqc-experience-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.lcqc-experience-card {
+    position: relative;
+    min-height: 260px;
+    overflow: hidden;
+    display: flex;
+    align-items: flex-end;
+    text-decoration: none;
+    background: #F5F0E6;
+}
+
+.lcqc-experience-card:first-child {
+    grid-column: span 2;
+}
+
+.lcqc-experience-card img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .6s ease;
+}
+
+.lcqc-experience-card:hover img {
+    transform: scale(1.06);
+}
+
+.lcqc-experience-card::after {
+    position: absolute;
+    inset: 0;
+    content: "";
+    background: linear-gradient(
+        transparent 25%,
+        rgba(0,0,0,.78)
+    );
+}
+
+.lcqc-experience-title {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    padding: 22px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.lcqc-experience-title h3 {
+    color: #FFFFFF;
+    font-size: clamp(22px, 2vw, 30px);
+    margin: 0;
+}
+
+.lcqc-experience-title span {
+    color: #FFFFFF;
+    font-size: 24px;
+}
+
+/* Contact */
+
+.lcqc-editorial-contact {
+    text-align: center;
+    padding: clamp(40px, 5vw, 70px) 24px;
+    background: #B94B18;
+    color: #FFFFFF;
+}
+
+.lcqc-editorial-contact h2 {
+    color: #FFFFFF;
+    margin-bottom: 12px;
+}
+
+.lcqc-editorial-contact p {
+    margin: 0 0 20px;
+}
+
+.lcqc-editorial-contact a {
+    display: inline-block;
+    background: #FFFFFF;
+    color: #B94B18;
+    padding: 14px 24px;
+    font-family: "Futura Medium", Arial, sans-serif;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+.lcqc-editorial a:focus-visible {
+    outline: 2px solid #B94B18;
+    outline-offset: 4px;
+}
+
+.lcqc-editorial-contact a:focus-visible {
+    outline-color: #FFFFFF;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 950px) {
+    .lcqc-discover,
+    .lcqc-editorial-wedding {
+        grid-template-columns: 1fr;
+    }
+
+    .lcqc-wedding-photo img {
+        min-height: 0;
+        max-height: 480px;
+        aspect-ratio: 16 / 10;
+    }
+
+    .lcqc-experience-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .lcqc-discover,
+    .lcqc-editorial-section {
+        padding: 42px 22px;
+    }
+
+    .lcqc-discover {
+        gap: 28px;
+    }
+
+    .lcqc-discover-image::before {
+        top: 8px;
+        right: -8px;
+        bottom: -8px;
+        left: 8px;
+    }
+
+    .lcqc-dining-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+
+    .lcqc-section-heading {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .lcqc-experience-grid {
+        gap: 10px;
+    }
+
+    .lcqc-experience-card {
+        min-height: 190px;
+    }
+
+    .lcqc-experience-title {
+        padding: 12px;
+    }
+
+    .lcqc-experience-title h3 {
+        font-size: 20px;
+    }
+
+    .lcqc-wedding-copy {
+        padding: 32px 22px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .lcqc-editorial img,
+    .lcqc-text-link span {
+        transition: none;
+    }
+}
+
+/* COMPACT HERITAGE INTRODUCTION */
+
+.lcqc-editorial .lcqc-discover {
+    max-width: 1280px;
+    grid-template-columns: 1fr 1.05fr;
+    gap: clamp(28px, 4vw, 60px);
+    padding: 48px 5%;
+}
+
+.lcqc-discover-copy h2 {
+    font-size: clamp(32px, 2.7vw, 46px);
+    line-height: 1.12;
+    margin-bottom: 16px;
+}
+
+.lcqc-discover-copy p:not(.lcqc-section-label) {
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 14px;
+}
+
+.lcqc-discover-image img {
+    width: 100%;
+    height: clamp(280px, 27vw, 380px);
+    aspect-ratio: auto;
+    object-fit: cover;
+    object-position: center;
+}
+
+.lcqc-discover-image::before {
+    top: 9px;
+    right: -9px;
+    bottom: -9px;
+    left: 9px;
+}
+
+@media (max-width: 950px) {
+    .lcqc-editorial .lcqc-discover {
+        grid-template-columns: 1fr;
+        padding: 36px 24px;
+        gap: 24px;
+    }
+
+    .lcqc-discover-image img {
+        height: clamp(220px, 48vw, 340px);
+    }
+}
+
+/* COMPACT DINING EXPERIENCE SECTION */
+
+.lcqc-editorial-section:has(> .lcqc-dining-grid) {
+    max-width: 1280px;
+    padding: 44px 5%;
+}
+
+.lcqc-editorial-section:has(> .lcqc-dining-grid) h2 {
+    font-size: clamp(32px, 2.8vw, 46px);
+}
+
+.lcqc-dining-grid {
+    gap: 24px;
+}
+
+.lcqc-dining-card img {
+    width: 100%;
+    height: clamp(230px, 25vw, 340px);
+    aspect-ratio: auto;
+    object-fit: cover;
+    object-position: center;
+}
+
+.lcqc-card-title {
+    padding: 14px 0;
+}
+
+.lcqc-card-title h3 {
+    font-size: clamp(22px, 2vw, 28px);
+}
+
+@media (max-width: 600px) {
+    .lcqc-editorial-section:has(> .lcqc-dining-grid) {
+        padding: 32px 22px;
+    }
+
+    .lcqc-dining-card img {
+        height: 230px;
+    }
+}
+
+
+/* LCQC CREATIVE EVENTS AND WEDDINGS */
+
+.weddings-page,
+.social-events-page,
+.meetings-page {
+    background: #FFFFFF;
+    color: #442D20;
+}
+
+/* SHARED HERO TYPOGRAPHY */
+
+.weddings-page .weddings-intro,
+.social-events-page .social-intro,
+.meetings-page .meetings-intro {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    max-width: none;
+    margin: 0;
+    min-height: 380px;
+    overflow: hidden;
+    text-align: left;
+    box-sizing: border-box;
+}
+
+.weddings-page .weddings-intro h1,
+.social-events-page .social-intro h1,
+.meetings-page .meetings-intro h1 {
+    font-family: "Junius", Georgia, serif;
+    font-weight: 400;
+    font-size: clamp(40px, 4.2vw, 68px);
+    line-height: 1.08;
+    margin: 0 0 18px;
+    color: #442D20;
+}
+
+.weddings-page .weddings-intro .eyebrow,
+.social-events-page .social-intro .eyebrow,
+.meetings-page .meetings-intro .eyebrow {
+    font-family: "Futura Medium", Arial, sans-serif;
+    font-size: 11px;
+    letter-spacing: .22em;
+    text-transform: uppercase;
+    color: #B94B18;
+    margin: 0 0 16px;
+}
+
+.weddings-page .weddings-intro p:not(.eyebrow),
+.social-events-page .social-intro p:not(.eyebrow),
+.meetings-page .meetings-intro p:not(.eyebrow) {
+    max-width: 540px;
+    font-family: "Futura Medium", Arial, sans-serif;
+    font-size: 15px;
+    line-height: 1.8;
+    margin: 0;
+}
+
+.lcqc-event-hero-action {
+    display: inline-block;
+    width: fit-content;
+    padding: 15px 23px;
+    margin-top: 24px;
+    background: #B94B18;
+    color: #FFFFFF;
+    font-family: "Futura Medium", Arial, sans-serif;
+    font-size: 12px;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: background .25s ease;
+}
+
+.lcqc-event-hero-action:hover {
+    background: #963A12;
+}
+
+/* WEDDING EDITORIAL HERO */
+
+.weddings-page .weddings-intro {
+    background: #F5F0E6;
+    padding: 50px 53% 50px 8%;
+    min-height: 440px;
+}
+
+.weddings-page .weddings-intro::after {
+    content: "";
+    position: absolute;
+    top: 24px;
+    right: 3%;
+    bottom: 24px;
+    width: 46%;
+    background: url("/wedding/Grand/grand1.jpg")
+        center / cover no-repeat;
+    border-left: 4px solid #B94B18;
+    z-index: -1;
+}
+
+/* LAYERED WEDDING PACKAGE CARDS */
+
+.weddings-page .wedding-package-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: 1280px;
+    padding: 48px 5%;
+    margin: 0 auto;
+    gap: 28px;
+}
+
+.weddings-page .wedding-package-card,
+.weddings-page .wedding-package-card:nth-child(even) {
+    display: flex;
+    flex-direction: column;
+    direction: ltr;
+    background: #FFFFFF;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.weddings-page .wedding-package-card > img {
+    display: block;
+    width: 100%;
+    height: clamp(240px, 27vw, 350px);
+    min-height: 0;
+    object-fit: cover;
+}
+
+.weddings-page .wedding-package-card > div {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    align-self: stretch;
+    max-width: none;
+    margin: -24px 18px 0;
+    padding: 24px;
+    background: #F5F0E6;
+    border-top: 2px solid #B94B18;
+}
+
+.weddings-page .wedding-package-card h2 {
+    color: #442D20;
+    font-family: "Junius", Georgia, serif;
+    font-weight: 400;
+    font-size: 32px;
+    line-height: 1.15;
+    margin: 0 0 12px;
+}
+
+.weddings-page .wedding-package-card p {
+    font-family: "Futura Medium", Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.75;
+    margin: 0 0 20px;
+}
+
+/* SOCIAL EVENTS CINEMATIC HERO */
+
+.social-events-page .social-intro {
+    min-height: 390px;
+    padding: 48px 8%;
+    background:
+        linear-gradient(
+            90deg,
+            rgba(0,0,0,.76),
+            rgba(0,0,0,.30) 65%,
+            rgba(0,0,0,.08)
+        ),
+        url("/events/Debut/Debut1.jpg") center / cover no-repeat;
+    color: #FFFFFF;
+}
+
+.social-events-page .social-intro h1,
+.social-events-page .social-intro p,
+.social-events-page .social-intro .eyebrow {
+    color: #FFFFFF;
+}
+
+/* COMPACT CELEBRATION SHOWCASES */
+
+.social-events-page .social-event-list {
+    max-width: 1280px;
+    margin: auto;
+    padding: 48px 5%;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.social-events-page .social-event-card,
+.social-events-page .social-event-card:nth-child(even) {
+    display: grid;
+    grid-template-columns: .85fr 1.15fr;
+    align-items: stretch;
+    direction: ltr;
+    min-height: 0;
+    background: #F5F0E6;
+}
+
+.social-events-page .social-event-card > img {
+    width: 100%;
+    height: 250px;
+    min-height: 0;
+    align-self: center;
+    object-fit: cover;
+}
+
+.social-events-page .social-event-card > div {
+    display: flex;
+    flex-direction: column;
+    align-self: center;
+    max-width: none;
+    padding: 22px;
+}
+
+.social-events-page .social-event-card h2 {
+    font-family: "Junius", Georgia, serif;
+    color: #442D20;
+    font-weight: 400;
+    font-size: 28px;
+    margin: 0 0 12px;
+}
+
+.social-events-page .social-event-card p {
+    font-family: "Futura Medium", Arial, sans-serif;
+    font-size: 13px;
+    line-height: 1.7;
+    margin: 0 0 18px;
+}
+
+/* PACKAGE AND EVENT BUTTONS */
+
+.weddings-page .wedding-package-card button,
+.social-events-page .social-event-card button {
+    width: fit-content;
+    padding: 12px 16px;
+    margin-top: auto;
+    border: 1px solid #B94B18;
+    background: transparent;
+    color: #B94B18;
+    font-family: "Futura Medium", Arial, sans-serif;
+    font-size: 12px;
+    cursor: pointer;
+    transition: background .25s ease, color .25s ease;
+}
+
+.weddings-page .wedding-package-card button:hover,
+.social-events-page .social-event-card button:hover {
+    background: #B94B18;
+    color: #FFFFFF;
+}
+
+/* MEETINGS AND CONFERENCES HERO */
+
+.meetings-page .meetings-intro {
+    background: #F5F0E6;
+    min-height: 390px;
+    padding: 42px 5% 42px 47%;
+}
+
+.meetings-page .meetings-intro::after {
+    content: "";
+    position: absolute;
+    top: 22px;
+    bottom: 22px;
+    left: 3%;
+    width: 40%;
+    background: url("/meeting/quezon.jpg")
+        center / cover no-repeat;
+    border-right: 4px solid #B94B18;
+    z-index: -1;
+}
+
+.meetings-page .meetings-intro h1 {
+    font-size: clamp(30px, 2.7vw, 48px);
+}
+
+/* MEETING VENUES */
+
+.meetings-page .meeting-room-list {
+    max-width: 1280px;
+    margin: auto;
+    padding: 48px 5%;
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.meetings-page .meeting-room-card,
+.meetings-page .meeting-room-card:nth-child(even) {
+    grid-column: span 2;
+    display: flex;
+    flex-direction: column;
+    direction: ltr;
+    min-height: 0;
+    background: #F5F0E6;
+}
+
+.meetings-page .meeting-room-card:nth-child(4),
+.meetings-page .meeting-room-card:nth-child(5) {
+    grid-column: span 3;
+}
+
+.meetings-page .meeting-room-card > img {
+    display: block;
+    width: 100%;
+    height: 230px;
+    min-height: 0;
+    object-fit: cover;
+}
+
+.meetings-page .meeting-room-card > div {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    max-width: none;
+    align-self: stretch;
+    padding: 24px;
+}
+
+.meetings-page .meeting-room-card h2 {
+    font-family: "Junius", Georgia, serif;
+    color: #442D20;
+    font-weight: 400;
+    font-size: 28px;
+    margin: 0 0 10px;
+}
+
+.meetings-page .meeting-room-card p {
+    font-family: "Futura Medium", Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.meetings-page .meeting-room-card table {
+    margin-top: auto;
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.meetings-page .meeting-room-card th {
+    background: #FFFFFF;
+    color: #B94B18;
+}
+
+.meetings-page .meeting-room-card th,
+.meetings-page .meeting-room-card td {
+    border: 1px solid #DFD5C8;
+    padding: 10px;
+}
+
+/* PREMIUM INQUIRY FORM PRESENTATION */
+
+.weddings-page .wedding-inquiry,
+.social-events-page .social-inquiry,
+.meetings-page .proposal-section {
+    display: grid;
+    grid-template-columns: .8fr 1.2fr;
+    align-items: start;
+    gap: 42px;
+    max-width: 1280px;
+    margin: 0 auto 40px;
+    padding: 40px;
+    background: #F5F0E6;
+    scroll-margin-top: 100px;
+}
+
+.wedding-inquiry h2,
+.social-inquiry h2,
+.proposal-section h2 {
+    font-family: "Junius", Georgia, serif;
+    font-weight: 400;
+    font-size: clamp(30px, 3vw, 44px);
+    color: #442D20;
+    margin: 0 0 18px;
+    scroll-margin-top: 100px;
+}
+
+.wedding-inquiry > div,
+.social-inquiry > div,
+.proposal-section > div {
+    min-width: 0;
+    padding: 12px 0;
+}
+
+.wedding-inquiry > div p,
+.social-inquiry > div p,
+.proposal-section > div p {
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+.wedding-inquiry form,
+.social-inquiry form,
+.proposal-section form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    background: #FFFFFF;
+    padding: 26px;
+    border: 1px solid #E2D9CC;
+    min-width: 0;
+}
+
+.wedding-inquiry form label,
+.social-inquiry form label,
+.proposal-section form label {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 0;
+    font-family: "Futura Medium", Arial, sans-serif;
+    font-size: 13px;
+    color: #442D20;
+}
+
+.wedding-inquiry form input,
+.wedding-inquiry form select,
+.social-inquiry form input,
+.social-inquiry form select,
+.proposal-section form input,
+.proposal-section form textarea {
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    box-sizing: border-box;
+    padding: 10px 12px;
+    background: #FFFFFF;
+    border: 1px solid #D6CABC;
+    color: #442D20;
+    font-size: 14px;
+    border-radius: 0;
+}
+
+.wedding-inquiry form :is(input, select):focus,
+.social-inquiry form :is(input, select):focus,
+.proposal-section form :is(input, textarea):focus {
+    border-color: #B94B18;
+    outline: 1px solid #B94B18;
+    outline-offset: 1px;
+}
+
+.proposal-section .wide-field,
+.wedding-inquiry .form-status,
+.social-inquiry .form-status,
+.proposal-section .form-status {
+    grid-column: 1 / -1;
+}
+
+.wedding-inquiry form button,
+.social-inquiry form button,
+.proposal-section form button {
+    grid-column: 1 / -1;
+    width: 100%;
+    padding: 15px 24px;
+    background: #B94B18;
+    color: #FFFFFF;
+    border: 0;
+    font-family: "Futura Medium", Arial, sans-serif;
+    cursor: pointer;
+}
+
+.wedding-inquiry form button:disabled,
+.social-inquiry form button:disabled,
+.proposal-section form button:disabled {
+    opacity: .65;
+    cursor: not-allowed;
+}
+
+.weddings-page button:focus-visible,
+.social-events-page button:focus-visible,
+.meetings-page button:focus-visible,
+.lcqc-event-hero-action:focus-visible {
+    outline: 2px solid #B94B18;
+    outline-offset: 4px;
+}
+
+/* RESPONSIVE LAYOUTS */
+
+@media (max-width: 950px) {
+    .weddings-page .weddings-intro,
+    .meetings-page .meetings-intro {
+        min-height: 340px;
+        padding: 40px 50% 40px 5%;
+    }
+
+    .meetings-page .meetings-intro {
+        padding: 40px 5% 40px 48%;
+    }
+
+    .social-events-page .social-event-list {
+        grid-template-columns: 1fr;
+    }
+
+    .meetings-page .meeting-room-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .meetings-page .meeting-room-card:nth-child(n) {
+        grid-column: auto;
+    }
+
+    .weddings-page .wedding-inquiry,
+    .social-events-page .social-inquiry,
+    .meetings-page .proposal-section {
+        grid-template-columns: 1fr;
+        gap: 24px;
+        margin: 0 20px 32px;
+        padding: 24px;
+    }
+}
+
+@media (max-width: 650px) {
+    .weddings-page .weddings-intro,
+    .meetings-page .meetings-intro {
+        padding: 28px 24px 260px;
+        min-height: 0;
+    }
+
+    .weddings-page .weddings-intro::after,
+    .meetings-page .meetings-intro::after {
+        top: auto;
+        left: 24px;
+        right: 24px;
+        bottom: 24px;
+        width: auto;
+        height: 210px;
+        border: 0;
+    }
+
+    .social-events-page .social-intro {
+        min-height: 340px;
+        padding: 32px 24px;
+    }
+
+    .weddings-page .weddings-intro h1,
+    .social-events-page .social-intro h1,
+    .meetings-page .meetings-intro h1 {
+        font-size: clamp(36px, 8vw, 48px);
+    }
+
+    .weddings-page .wedding-package-list,
+    .social-events-page .social-event-list,
+    .meetings-page .meeting-room-list {
+        grid-template-columns: 1fr;
+        padding: 30px 20px;
+        gap: 24px;
+    }
+
+    .social-events-page .social-event-card {
+        grid-template-columns: 1fr;
+    }
+
+    .social-events-page .social-event-card > img,
+    .weddings-page .wedding-package-card > img,
+    .meetings-page .meeting-room-card > img {
+        height: 230px;
+    }
+
+    .weddings-page .wedding-package-card > div {
+        margin-left: 12px;
+        margin-right: 12px;
+        padding: 20px;
+    }
+
+    .wedding-inquiry form,
+    .social-inquiry form,
+    .proposal-section form {
+        grid-template-columns: 1fr;
+        padding: 18px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .lcqc-event-hero-action,
+    .wedding-package-card button,
+    .social-event-card button {
+        transition: none;
+    }
+}
+
+
+/* LCQC GUEST EXPERIENCES REFRESH */
+
+.experiences-page,
+.activities-page,
+.boutique-page {
+    background: #FFFFFF;
+    color: #442D20;
+}
+
+/* PHOTOGRAPHIC HEADERS */
+
+.experiences-page .experiences-intro,
+.activities-page .activities-intro {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    max-width: none;
+    min-height: 380px;
+    margin: 0;
+    padding: 48px 8%;
+    text-align: left;
+    color: #FFFFFF;
+}
+
+.experiences-page .experiences-intro {
+    background:
+        linear-gradient(90deg, rgba(0,0,0,.72), rgba(0,0,0,.12)),
+        url("/experiences/DayTour/TourandDine1.jpg")
+        center / cover no-repeat;
+}
+
+.experiences-page .experiences-intro.is-photo-view {
+    background:
+        linear-gradient(90deg, rgba(0,0,0,.72), rgba(0,0,0,.12)),
+        url("/experiences/PhotoShoots/Photoshoot.jpg")
+        center / cover no-repeat;
+}
+
+.activities-page .activities-intro {
+    background:
+        linear-gradient(90deg, rgba(0,0,0,.74), rgba(0,0,0,.08)),
+        url("/spaces/PLAZA/Plaza.jpg")
+        center / cover no-repeat;
+}
+
+.experiences-page .experiences-intro h1,
+.activities-page .activities-intro h1 {
+    font-family: "Junius", Georgia, serif;
+    font-weight: 400;
+    font-size: clamp(40px, 4.3vw, 70px);
+    line-height: 1.08;
+    color: #FFFFFF;
+    margin: 0 0 20px;
+}
+
+.experiences-intro .eyebrow,
+.activities-intro .eyebrow {
+    color: #FFFFFF;
+    font-family: "Futura Medium", Arial, sans-serif;
+    font-size: 11px;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    border-left: 3px solid #B94B18;
+    padding-left: 14px;
+    margin: 0 0 16px;
+}
+
+.experiences-intro p:not(.eyebrow),
+.activities-intro p:not(.eyebrow) {
+    color: #FFFFFF;
+    font-family: "Futura Medium", Arial, sans-serif;
+    font-size: 15px;
+    max-width: 560px;
+    line-height: 1.8;
+    margin: 0;
+}
+
+.lcqc-guest-action {
+    display: inline-block;
+    width: fit-content;
+    padding: 14px 22px;
+    margin-top: 24px;
+    background: #B94B18;
+    color: #FFFFFF;
+    font-family: "Futura Medium", Arial, sans-serif;
+    font-size: 12px;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    text-decoration: none;
+}
+
+.lcqc-guest-action:hover {
+    background: #963A12;
+}
+
+/* HERITAGE EXPERIENCE CARDS */
+
+.experiences-page .experience-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 48px 5%;
+    gap: 26px;
+}
+
+.experiences-page .experience-card,
+.experiences-page .experience-card:nth-child(even) {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    direction: ltr;
+    background: #FFFFFF;
+}
+
+.experiences-page .experience-card > img {
+    width: 100%;
+    min-height: 0;
+    height: clamp(240px, 27vw, 340px);
+    object-fit: cover;
+}
+
+.experiences-page .experience-card > div {
+    position: relative;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-self: stretch;
+    max-width: none;
+    padding: 26px;
+    margin: -24px 18px 0;
+    background: #F5F0E6;
+    border-top: 2px solid #B94B18;
+}
+
+.experiences-page .experience-card h2 {
+    color: #442D20;
+    font-family: "Junius", Georgia, serif;
+    font-size: 34px;
+    font-weight: 400;
+    margin: 0 0 14px;
+}
+
+.experiences-page .experience-card p {
+    font-family: "Futura Medium", Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.8;
+    margin: 0 0 20px;
+}
+
+.experiences-page .experience-card button {
+    align-self: flex-start;
+    width: fit-content;
+    margin-top: auto;
+    padding: 12px 18px;
+    border: 1px solid #B94B18;
+    background: transparent;
+    color: #B94B18;
+    font-weight: 400;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.experiences-page .experience-card button:hover {
+    background: #B94B18;
+    color: #FFFFFF;
+}
+
+/* SINGLE PHOTOSHOOT FEATURE */
+
+.experiences-page .experience-card:only-child {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 1.1fr .9fr;
+    align-items: center;
+    background: #F5F0E6;
+}
+
+.experiences-page .experience-card:only-child > div {
+    margin: 0;
+    padding: 32px;
+    border: 0;
+}
+
+/* ASYMMETRICAL VENUE GALLERY */
+
+.activities-page .venue-grid {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 48px 5%;
+    gap: 22px;
+}
+
+.activities-page .venue-card,
+.activities-page .venue-card:nth-child(even) {
+    display: flex;
+    flex-direction: column;
+    direction: ltr;
+    grid-column: span 2;
+    min-height: 0;
+    overflow: hidden;
+    background: #F5F0E6;
+}
+
+.activities-page .venue-card:nth-child(-n+2) {
+    grid-column: span 3;
+}
+
+.activities-page .venue-card > img {
+    display: block;
+    width: 100%;
+    height: 220px;
+    min-height: 0;
+    object-fit: cover;
+}
+
+.activities-page .venue-card:nth-child(-n+2) > img {
+    height: 280px;
+}
+
+.activities-page .venue-card > div {
+    display: flex;
+    flex-direction: column;
+    align-self: stretch;
+    flex: 1;
+    padding: 22px;
+}
+
+.activities-page .venue-card h2 {
+    font-family: "Junius", Georgia, serif;
+    font-size: 28px;
+    font-weight: 400;
+    color: #442D20;
+    margin: 0 0 12px;
+}
+
+.activities-page .venue-card p {
+    font-family: "Futura Medium", Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.75;
+    margin: 0 0 16px;
+}
+
+.activities-page .venue-card a {
+    width: fit-content;
+    margin-top: auto;
+    padding-bottom: 5px;
+    border-bottom: 1px solid #B94B18;
+    color: #B94B18;
+    font-family: "Futura Medium", Arial, sans-serif;
+    font-weight: 400;
+    font-size: 12px;
+    text-decoration: none;
+}
+
+/* BOUTIQUE SUITES EDITORIAL GALLERY */
+
+.boutique-page .boutique-intro {
+    max-width: 1280px;
+    margin: auto;
+    padding: 42px 5% 16px;
+    text-align: left;
+}
+
+.boutique-page .boutique-intro .eyebrow,
+.boutique-page .boutique-copy .eyebrow {
+    font-family: "Futura Medium", Arial, sans-serif;
+    font-size: 11px;
+    letter-spacing: .22em;
+    text-transform: uppercase;
+    color: #B94B18;
+}
+
+.boutique-page .boutique-intro h1 {
+    font-family: "Junius", Georgia, serif;
+    font-weight: 400;
+    font-size: clamp(42px, 4.5vw, 68px);
+    margin: 0;
+    color: #442D20;
+}
+
+.boutique-page .boutique-feature {
+    display: grid;
+    grid-template-columns: 1.15fr .85fr;
+    align-items: center;
+    min-height: 0;
+    gap: 40px;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 16px 5% 52px;
+}
+
+.boutique-page .boutique-gallery {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.boutique-page .boutique-gallery img {
+    display: block;
+    width: 100%;
+    height: 125px;
+    min-height: 0;
+    object-fit: cover;
+}
+
+.boutique-page .boutique-gallery img:first-child {
+    grid-column: 1 / -1;
+    height: clamp(260px, 29vw, 380px);
+}
+
+.boutique-page .boutique-copy {
+    background: #F5F0E6;
+    padding: 30px;
+    border-left: 3px solid #B94B18;
+    max-width: none;
+}
+
+.boutique-page .boutique-copy h2 {
+    font-family: "Junius", Georgia, serif;
+    font-weight: 400;
+    font-size: clamp(30px, 3vw, 44px);
+    line-height: 1.12;
+    color: #442D20;
+    margin: 0 0 18px;
+}
+
+.boutique-page .boutique-copy p:not(.eyebrow) {
+    font-family: "Futura Medium", Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+/* INQUIRY FORM CONSISTENCY */
+
+.experiences-page .experience-form,
+.activities-page .inquiry-section {
+    display: grid;
+    grid-template-columns: .8fr 1.2fr;
+    align-items: start;
+    gap: 40px;
+    max-width: 1280px;
+    margin: 0 auto 40px;
+    padding: 40px;
+    background: #F5F0E6;
+    scroll-margin-top: 100px;
+}
+
+.experiences-page .experience-form h2,
+.activities-page .inquiry-section h2 {
+    color: #442D20;
+    font-family: "Junius", Georgia, serif;
+    font-size: clamp(30px, 3vw, 44px);
+    font-weight: 400;
+    line-height: 1.15;
+    margin: 0 0 16px;
+}
+
+.experience-form > div,
+.inquiry-section > div {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.experiences-page .experience-form form,
+.activities-page .inquiry-section form {
+    min-width: 0;
+    padding: 26px;
+    background: #FFFFFF;
+    border: 1px solid #DFD5C8;
+}
+
+.experiences-page .experience-form form,
+.activities-page .form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.experience-form form label,
+.activities-page .form-grid label {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    font-size: 13px;
+    font-weight: 400;
+    font-family: "Futura Medium", Arial, sans-serif;
+    color: #442D20;
+    gap: 7px;
+}
+
+.experience-form form input,
+.experience-form form select,
+.activities-page .form-grid input,
+.activities-page .form-grid select {
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    padding: 10px 12px;
+    border: 1px solid #D6CABC;
+    border-radius: 0;
+    background: #FFFFFF;
+    color: #442D20;
+    box-sizing: border-box;
+}
+
+.experience-form form :is(input, select):focus,
+.activities-page .form-grid :is(input, select):focus {
+    outline: 1px solid #B94B18;
+    border-color: #B94B18;
+}
+
+.experiences-page .experience-form form button,
+.activities-page .inquiry-section form button {
+    width: 100%;
+    grid-column: 1 / -1;
+    padding: 15px 22px;
+    color: #FFFFFF;
+    background: #B94B18;
+    font-weight: 400;
+    border: 0;
+    cursor: pointer;
+}
+
+.experience-form button:disabled,
+.inquiry-section button:disabled {
+    opacity: .65;
+    cursor: not-allowed;
+}
+
+.lcqc-guest-action:focus-visible,
+.experiences-page button:focus-visible,
+.activities-page button:focus-visible {
+    outline: 2px solid #B94B18;
+    outline-offset: 4px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 950px) {
+    .activities-page .venue-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .activities-page .venue-card:nth-child(n) {
+        grid-column: auto;
+    }
+
+    .boutique-page .boutique-feature,
+    .experiences-page .experience-form,
+    .activities-page .inquiry-section {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+
+    .experiences-page .experience-form,
+    .activities-page .inquiry-section {
+        margin: 0 20px 32px;
+        padding: 24px;
+    }
+}
+
+@media (max-width: 650px) {
+    .experiences-page .experiences-intro,
+    .activities-page .activities-intro {
+        min-height: 340px;
+        padding: 32px 24px;
+    }
+
+    .experiences-page .experiences-intro h1,
+    .activities-page .activities-intro h1 {
+        font-size: clamp(36px, 8vw, 48px);
+    }
+
+    .experiences-page .experience-list,
+    .experiences-page .experience-card:only-child,
+    .activities-page .venue-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .experiences-page .experience-list,
+    .activities-page .venue-grid {
+        padding: 30px 20px;
+    }
+
+    .experiences-page .experience-card > img,
+    .activities-page .venue-card:nth-child(n) > img {
+        height: 230px;
+    }
+
+    .experiences-page .experience-card > div {
+        padding: 20px;
+        margin-left: 12px;
+        margin-right: 12px;
+    }
+
+    .experiences-page .experience-card:only-child > div {
+        margin: 0;
+        padding: 22px;
+    }
+
+    .boutique-page .boutique-feature {
+        padding: 16px 20px 36px;
+    }
+
+    .boutique-page .boutique-gallery img {
+        height: 95px;
+    }
+
+    .boutique-page .boutique-gallery img:first-child {
+        height: 250px;
+    }
+
+    .boutique-page .boutique-copy {
+        padding: 24px;
+    }
+
+    .experiences-page .experience-form form,
+    .activities-page .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .experiences-page .experience-form form,
+    .activities-page .inquiry-section form {
+        padding: 16px;
+    }
+}
+
+
+/* LCQC FINAL SUPPORTING PAGES */
+
+.our-story-page,
+.news-page,
+.offers-page,
+.contact-page {
+    background: #FFFFFF;
+    color: #442D20;
+}
+
+/* OUR STORY */
+
+.our-story-page .our-story-hero {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+    max-width: 1280px;
+    min-height: 0;
+    margin: auto;
+    padding: 48px 5%;
+}
+
+.our-story-page .our-story-image-wrap {
+    background: #F5F0E6;
+    border-left: 3px solid #B94B18;
+}
+
+.our-story-page .our-story-image-wrap img {
+    display: block;
+    width: 100%;
+    height: clamp(300px, 35vw, 460px);
+    min-height: 0;
+    object-fit: cover;
+}
+
+.our-story-page .our-story-copy {
+    max-width: none;
+    padding: 14px 0;
+}
+
+.our-story-copy .eyebrow {
+    color: #B94B18;
+    font-size: 11px;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+}
+
+.our-story-page .our-story-copy h1 {
+    font-family: "Junius", Georgia, serif;
+    font-size: clamp(40px, 4vw, 64px);
+    font-weight: 400;
+    margin: 0 0 20px;
+    line-height: 1.1;
+}
+
+.our-story-page .our-story-copy p:not(.eyebrow) {
+    font-family: "Futura Medium", Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.8;
+    margin: 0 0 16px;
+}
+
+/* PRESS AND MEDIA */
+
+.news-page .news-intro {
+    max-width: none;
+    padding: 40px max(5%, calc((100% - 1120px) / 2));
+    background: #F5F0E6;
+    text-align: left;
+}
+
+.news-page .news-intro h1,
+.lcqc-offers-intro h1 {
+    font-family: "Junius", Georgia, serif;
+    font-size: clamp(42px, 4.3vw, 66px);
+    font-weight: 400;
+    color: #442D20;
+    margin: 0 0 16px;
+}
+
+.news-intro .eyebrow,
+.lcqc-offers-intro .eyebrow {
+    color: #B94B18;
+    font-size: 11px;
+    letter-spacing: .22em;
+    text-transform: uppercase;
+}
+
+.news-page .news-intro .archive-notice {
+    border-left: 2px solid #B94B18;
+    background: #FFFFFF;
+    padding: 12px 16px;
+    font-size: 13px;
+    max-width: 680px;
+}
+
+.news-page .news-intro h2 {
+    font-family: "Junius", Georgia, serif;
+    font-size: 22px;
+    margin: 18px 0 8px;
+}
+
+.news-page .news-intro a {
+    color: #B94B18;
+    overflow-wrap: anywhere;
+}
+
+.news-page .archived-story-list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    max-width: 1280px;
+    margin: auto;
+    padding: 40px 5%;
+    gap: 22px;
+}
+
+.news-page .archived-story,
+.news-page .archived-story:nth-child(even) {
+    display: flex;
+    flex-direction: column;
+    direction: ltr;
+    min-height: 0;
+    background: #F5F0E6;
+}
+
+.news-page .archived-story > img {
+    width: 100%;
+    height: 220px;
+    min-height: 0;
+    object-fit: cover;
+}
+
+.news-page .archived-story > div {
+    align-self: stretch;
+    max-width: none;
+    padding: 24px;
+}
+
+.news-page .archived-story .eyebrow {
+    color: #B94B18;
+    font-size: 10px;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+}
+
+.news-page .archived-story h2 {
+    font-family: "Junius", Georgia, serif;
+    font-weight: 400;
+    font-size: 28px;
+    line-height: 1.15;
+    color: #442D20;
+    margin: 0 0 14px;
+}
+
+.news-page .archived-story p {
+    font-size: 14px;
+    line-height: 1.75;
+}
+
+/* CURRENT PROMOTIONAL POSTERS */
+
+.lcqc-offers-intro {
+    padding: 42px 24px;
+    text-align: center;
+    background: #F5F0E6;
+}
+
+.lcqc-offers-intro p:not(.eyebrow) {
+    margin: 0;
+    line-height: 1.75;
+    font-size: 14px;
+}
+
+.lcqc-offer-list {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+    max-width: 1360px;
+    margin: auto;
+    padding: 40px 5%;
+}
+
+.lcqc-offer-card {
+    display: flex;
+    flex-direction: column;
+    background: #F5F0E6;
+    min-width: 0;
+}
+
+.lcqc-offer-photo {
+    aspect-ratio: 4 / 5;
+    background: #F5F0E6;
+}
+
+.lcqc-offer-photo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.lcqc-offer-copy {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding: 20px;
+}
+
+.lcqc-offer-copy h2 {
+    font-family: "Junius", Georgia, serif;
+    font-size: 25px;
+    font-weight: 400;
+    margin: 0 0 12px;
+    color: #442D20;
+}
+
+.lcqc-offer-copy p {
+    font-family: "Futura Medium", Arial, sans-serif;
+    font-size: 13px;
+    line-height: 1.7;
+    margin: 0 0 18px;
+}
+
+.lcqc-offer-copy button {
+    margin-top: auto;
+    padding: 12px;
+    background: transparent;
+    border: 1px solid #B94B18;
+    color: #B94B18;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+.lcqc-offer-copy button:hover {
+    background: #B94B18;
+    color: #FFFFFF;
+}
+
+.offers-page .offer-inquiry {
+    display: grid;
+    grid-template-columns: .8fr 1.2fr;
+    gap: 32px;
+    max-width: 1280px;
+    margin: 0 auto 36px;
+    background: #F5F0E6;
+    padding: 32px;
+    scroll-margin-top: 100px;
+}
+
+.offers-page .offer-inquiry h2 {
+    font-family: "Junius", Georgia, serif;
+    font-weight: 400;
+    font-size: 38px;
+    color: #442D20;
+}
+
+.offers-page .offer-inquiry form {
+    padding: 22px;
+    background: #FFFFFF;
+    border: 1px solid #DFD5C8;
+    min-width: 0;
+}
+
+.offers-page .offer-inquiry label {
+    font-weight: 400;
+    font-size: 13px;
+    min-width: 0;
+}
+
+.offers-page .offer-inquiry input,
+.offers-page .offer-inquiry select {
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    padding: 10px;
+    border: 1px solid #D6CABC;
+    background: #FFFFFF;
+    box-sizing: border-box;
+    color: #442D20;
+}
+
+.offers-page .offer-inquiry button {
+    background: #B94B18;
+    color: #FFFFFF;
+    width: 100%;
+    cursor: pointer;
+}
+
+.offers-page .offer-inquiry button:disabled {
+    opacity: .65;
+    cursor: not-allowed;
+}
+
+/* CONTACT PAGE */
+
+.contact-page .contact-hero {
+    position: relative;
+    display: grid;
+    isolation: isolate;
+    align-items: center;
+    justify-items: start;
+    min-height: 290px;
+    padding: 30px 8%;
+    background: #B94B18;
+    overflow: hidden;
+}
+
+.contact-page .contact-hero img {
+    opacity: 1;
+    z-index: -2;
+}
+
+.contact-page .contact-hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(
+        90deg,
+        rgba(0,0,0,.70),
+        rgba(0,0,0,.10)
+    );
+}
+
+.contact-page .contact-hero > div {
+    padding: 0;
+    text-align: left;
+    text-shadow: none;
+}
+
+.contact-page .contact-hero h1 {
+    font-family: "Junius", Georgia, serif;
+    font-size: clamp(42px, 4vw, 66px);
+    font-weight: 400;
+    color: #FFFFFF;
+}
+
+.contact-page .contact-hero .eyebrow {
+    color: #FFFFFF;
+    font-size: 11px;
+    letter-spacing: .18em;
+}
+
+/* CONTACT DEPARTMENT DIRECTORY */
+
+.contact-page .contact-team-section {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    max-width: 1280px;
+    padding: 40px 5%;
+    margin: auto;
+    gap: 16px;
+    background: #FFFFFF;
+}
+
+.contact-page .contact-team {
+    background: #F5F0E6;
+    border-top: 2px solid #B94B18;
+    padding: 24px;
+    text-align: left;
+    min-width: 0;
+}
+
+.contact-page .contact-team:last-child {
+    grid-column: 1 / -1;
+}
+
+.contact-page .contact-team h2 {
+    font-family: "Junius", Georgia, serif;
+    font-size: 26px;
+    font-weight: 400;
+    line-height: 1.2;
+    text-transform: none;
+    color: #442D20;
+    margin: 0 0 14px;
+}
+
+.contact-page .contact-team p {
+    font-family: "Futura Medium", Arial, sans-serif;
+    font-size: 13px;
+    margin: 7px 0;
+}
+
+.contact-page .contact-team a {
+    color: #B94B18;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+}
+
+.contact-page .contact-team a:hover {
+    text-decoration: underline;
+}
+
+/* TRANSPORTATION */
+
+.contact-page .transport-section {
+    max-width: 1280px;
+    margin: auto;
+    padding: 20px 5% 48px;
+}
+
+.contact-page .transport-section h2 {
+    font-family: "Junius", Georgia, serif;
+    font-size: 40px;
+    font-weight: 400;
+    text-transform: none;
+}
+
+.contact-page .transport-grid {
+    gap: 26px;
+}
+
+.contact-page .transport-grid iframe {
+    min-height: 340px;
+    height: 100%;
+    max-height: 460px;
+    width: 100%;
+}
+
+.contact-page .transport-grid h3 {
+    font-family: "Junius", Georgia, serif;
+    font-size: 23px;
+    font-weight: 400;
+    color: #442D20;
+}
+
+.contact-page .transport-grid p {
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+/* FINAL COMPACT FOOTER */
+
+.site-shell .site-footer {
+    background: #B94B18;
+    color: #FFFFFF;
+    padding: 24px max(24px, calc((100% - 1120px) / 2)) 12px;
+    gap: 12px 50px;
+}
+
+.site-shell .site-footer h2 {
+    font-size: 21px;
+    line-height: 1.2;
+    margin: 0 0 8px;
+}
+
+.site-shell .site-footer p {
+    font-size: 12px;
+    line-height: 1.5;
+    margin: 0 0 7px;
+}
+
+.site-shell .site-footer .email-row {
+    gap: 6px;
+}
+
+.site-shell .site-footer .email-row input {
+    min-width: 0;
+    height: 40px;
+    border-radius: 0;
+}
+
+.site-shell .site-footer .email-row button {
+    height: 40px;
+    border-radius: 0;
+    background: #F5F0E6;
+    color: #B94B18;
+}
+
+.site-shell .site-footer .social-links {
+    margin-top: 8px;
+}
+
+.site-shell .site-footer .copyright {
+    padding-top: 10px;
+    font-size: 11px;
+    margin: 0;
+}
+
+/* ACCESSIBILITY AND RESPONSIVENESS */
+
+.lcqc-offer-copy button:focus-visible,
+.offers-page .offer-inquiry input:focus,
+.offers-page .offer-inquiry select:focus {
+    outline: 2px solid #B94B18;
+    outline-offset: 2px;
+}
+
+@media (max-width: 950px) {
+    .our-story-page .our-story-hero,
+    .offers-page .offer-inquiry {
+        grid-template-columns: 1fr;
+    }
+
+    .news-page .archived-story-list,
+    .lcqc-offer-list,
+    .contact-page .contact-team-section {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .offers-page .offer-inquiry {
+        margin: 0 20px 30px;
+        gap: 22px;
+    }
+}
+
+@media (max-width: 600px) {
+    .our-story-page .our-story-hero,
+    .news-page .archived-story-list,
+    .lcqc-offer-list,
+    .contact-page .contact-team-section {
+        padding: 30px 20px;
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .our-story-page .our-story-image-wrap img {
+        height: 260px;
+    }
+
+    .contact-page .contact-hero {
+        min-height: 250px;
+        padding: 30px 24px;
+    }
+
+    .offers-page .offer-inquiry {
+        padding: 20px;
+    }
+
+    .offers-page .offer-inquiry form {
+        padding: 16px;
+        grid-template-columns: 1fr;
+    }
+
+    .site-shell .site-footer {
+        grid-template-columns: 1fr;
+        padding: 24px 20px 12px;
+        gap: 20px;
+    }
+}
+
+/* FINAL DESKTOP NAVIGATION ALIGNMENT */
+
+@media (min-width: 1201px) {
+
+    .lcqc-visual-header .primary-nav {
+        flex: 0 1 auto;
+        max-width: none;
+        margin-left: auto;
+        justify-content: flex-end;
+        gap: clamp(10px, 1.25vw, 24px);
+    }
+}
+
+/* CENTERED MOBILE HERO PRESENTATION */
+
+@media (max-width: 768px) {
+
+    .lcqc-hero-copy {
+        width: 100%;
+        align-items: center;
+        align-self: center;
+        text-align: center;
+    }
+
+    .lcqc-hero-location {
+        border-left: 0;
+        padding-left: 0;
+        text-align: center;
+    }
+
+    .lcqc-hero-copy h1,
+    .lcqc-hero-description {
+        text-align: center;
+    }
+
+    .lcqc-hero-actions {
+        justify-content: center;
+        width: 100%;
+    }
+
+    .lcqc-cinematic-hero .home-hero-media::after {
+        background: linear-gradient(
+            180deg,
+            rgba(0,0,0,.25),
+            rgba(0,0,0,.58) 50%,
+            rgba(0,0,0,.45)
+        );
+    }
+
+    /* Inner page hero alignment */
+
+    .restaurant-page .restaurant-hero,
+    .private-dining-page .private-dining-hero,
+    .contact-page .contact-hero {
+        justify-items: center;
+    }
+
+    .restaurant-page .restaurant-hero > div,
+    .private-dining-page .private-dining-hero > div,
+    .contact-page .contact-hero > div {
+        text-align: center;
+    }
+
+    .weddings-page .weddings-intro,
+    .social-events-page .social-intro,
+    .meetings-page .meetings-intro,
+    .experiences-page .experiences-intro,
+    .activities-page .activities-intro {
+        align-items: center;
+        text-align: center;
+    }
+
+    .restaurant-page .restaurant-hero .eyebrow,
+    .private-dining-page .private-dining-hero .eyebrow,
+    .experiences-intro .eyebrow,
+    .activities-intro .eyebrow {
+        border-left: 0;
+        padding-left: 0;
+    }
+}
+
+
+/* LCQC SIGNATURE MOTION DESIGN */
+
+/* A gentle entrance for the homepage hero text */
+
+.lcqc-hero-copy {
+    animation: lcqcHeroEntrance .7s ease-out backwards;
+}
+
+@keyframes lcqcHeroEntrance {
+    from {
+        opacity: .45;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Lightweight scroll reveal */
+
+.lcqc-motion-enter {
+    animation: lcqcContentReveal .5s ease-out backwards;
+}
+
+.lcqc-motion-enter:nth-child(even) {
+    animation-delay: 65ms;
+}
+
+@keyframes lcqcContentReveal {
+    from {
+        opacity: .65;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Subtle heritage frame accent */
+
+.lcqc-discover-image.lcqc-motion-enter::before {
+    animation: lcqcFrameReveal .65s ease-out backwards;
+}
+
+@keyframes lcqcFrameReveal {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+/* Keyboard navigation should remain immediately responsive */
+
+.lcqc-motion-enter:focus-within {
+    animation: none;
+}
+
+/* Keep mobile scrolling light and responsive */
+
+@media (max-width: 768px) {
+    .lcqc-hero-copy {
+        animation-duration: .45s;
+    }
+
+    .lcqc-motion-enter,
+    .lcqc-discover-image.lcqc-motion-enter::before {
+        animation: none;
+    }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+    .lcqc-hero-copy,
+    .lcqc-motion-enter,
+    .lcqc-discover-image.lcqc-motion-enter::before {
+        animation: none !important;
+    }
+}

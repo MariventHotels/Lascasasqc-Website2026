@@ -1,3 +1,5 @@
+import CinematicPageHero from "../../components/ui/CinematicPageHero.jsx";
+import { Link } from "react-router-dom";
 import { Helmet } from 'react-helmet-async';
 import './styles/BoutiqueSuitesPage.css';
 
@@ -19,10 +21,13 @@ function BoutiqueSuitesPage() {
         <meta property="og:type" content="website" />
         <meta name="twitter:card" content="summary_large_image" />
       </Helmet>
-      <header className="boutique-intro">
-        <p className="eyebrow">A heritage stay</p>
+      <CinematicPageHero
+  video="/videos/lcqc-suites-hero.mp4"
+  poster="/videos/lcqc-suites-hero.webp"
+>
+  <p className="eyebrow">A heritage stay</p>
         <h1>Boutique Suites</h1>
-      </header>
+</CinematicPageHero>
       <section className="boutique-feature" aria-labelledby="casa-boix-heading">
         <div className="boutique-gallery" aria-label="Casa Boix gallery">
           {suiteImages.map((image, index) => <img key={image} src={image} alt={`Casa Boix room ${index + 1}`} width="1200" height="800" loading={index ? 'lazy' : 'eager'} />)}
@@ -32,6 +37,9 @@ function BoutiqueSuitesPage() {
           <h2 id="casa-boix-heading">A home with a continuing story</h2>
           <p>Sometimes called the Teotico House, the original Casa Boix still stands on A. Bautista Street, formerly Barbosa Street, in Quiapo, Manila.</p>
           <p>Casa Boix at Las Casas will soon house one of the museums on the ground floor. A separate stair access will lead to the second floor, where four rooms are planned for wedding rentals.</p>
+          <Link className="lcqc-guest-action" to="/Home/ContactUs">
+            Inquire About Casa Boix
+          </Link>
         </div>
       </section>
       {/* TODO(verify against live site): confirm whether the planned museum and wedding-rental rooms are now open, and add live availability only after a booking system is selected. */}

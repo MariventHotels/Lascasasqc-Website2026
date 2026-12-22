@@ -1,5 +1,7 @@
+import CinematicPageHero from "../../components/ui/CinematicPageHero.jsx";
 import { Helmet } from 'react-helmet-async';
 import './styles/RestaurantDiningPage.css';
+import './styles/DiningRefresh.css';
 
 const restaurants = [
   { name: 'Kusina ni Nanay Maria', image: '/dining/Kusina/Kusina1.jpg', description: ['Celebrating Pinoy classics, Kusina ni Nanay Maria presents a contemporary and interesting take on familiar flavors close to home, made with quality ingredients.', 'Perfect for family gatherings, special events, or a simple dine-out, this haven will surely make hearts flutter and tummies full.'] },
@@ -17,17 +19,17 @@ function RestaurantDiningPage() {
         <meta property="og:type" content="website" />
         <meta name="twitter:card" content="summary_large_image" />
       </Helmet>
-      <header className="restaurant-hero">
-        <img src="/homepage/cover/food-web hero.jpg" 
-          alt="Restaurant dining at Las Casas Quezon City" 
-          width="1920" height="800" fetchPriority="high" 
-        />
-          <div className='restaurant-hero-content'>
-            <p className="eyebrow">Gather around the table</p>
-            <h1 className='restaurant-title'>Restaurant Dining</h1>
-            <p className='restaurant-desc'>Explore familiar Filipino flavors, refreshing drinks, and inviting spaces for dining with the people you love.</p>
-          </div>
-      </header>
+      <CinematicPageHero
+  video="/videos/lcqc-dining-hero.mp4"
+  poster="/videos/lcqc-dining-hero.webp"
+>
+  <p className="eyebrow">Gather around the table</p>
+            <h1>Restaurant Dining</h1>
+            <p>Explore familiar Filipino flavors, refreshing drinks, and inviting spaces for dining with the people you love.</p>
+            <a className="lcqc-dining-hero-button" href="#restaurant-reservations">
+              Reservations & Inquiries
+            </a>
+</CinematicPageHero>
 
       <section className="restaurant-list" aria-label="Restaurants">
         {restaurants.map((restaurant, index) => 
@@ -43,13 +45,13 @@ function RestaurantDiningPage() {
         </article>)}
       </section>
 
-      <aside className="restaurant-contact">
-        <h2>Reservations and inquiries
-        </h2>
-        <p>The team is available daily from 11am to 9pm. Call 
-          <a href="tel:+639458271932">+63 945 827 1932</a>.
-          </p>
-          </aside>
+      <aside className="restaurant-contact" id="restaurant-reservations">
+  <h2>Reservations & Inquiries</h2>
+  <p>Our team is available daily from 11am to 9pm.</p>
+  <div className="lcqc-dining-contact-actions">
+    <span>Call +63 945 827 1932</span>
+  </div>
+</aside>
       {/* TODO(verify against live site): confirm current menu availability, restaurant operating hours, reservation workflow, and whether the external downloadable menu should be restored. */}
     </article>
   );

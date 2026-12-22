@@ -73,7 +73,7 @@ function ActivitiesPage() {
         <p className="eyebrow">Las Casas Quezon City</p>
         <h1>Activities &amp; Event Spaces</h1>
         <p>Explore distinctive spaces for celebrations, gatherings, and heritage-inspired experiences.</p>
-      </header>
+      <a className="lcqc-guest-action" href="#activity-inquiry">Inquire About a Venue</a></header>
       <section className="venue-grid" aria-label="Event spaces">
         {venues.map((venue, index) => (
           <article className="venue-card" key={venue.name}>
@@ -83,7 +83,7 @@ function ActivitiesPage() {
         ))}
       </section>
       <section className="inquiry-section" id="activity-inquiry" aria-labelledby="inquiry-heading">
-        <div><p className="eyebrow">Plan your event</p><h2 id="inquiry-heading">Send an inquiry</h2><p>For inquiries and reservations, contact the team at <a href="tel:+639563469582">+63 956 346 9582</a> or <a href="mailto:weddings@lascasasqc.com">weddings@lascasasqc.com</a>.</p></div>
+        <div><p className="eyebrow">Plan your event</p><h2 id="inquiry-heading">Send an inquiry</h2><p>For inquiries and reservations, contact the team at <span>+63 956 346 9582</span> or <span>weddings@lascasasqc.com</span>.</p></div>
         <form onSubmit={handleSubmit} noValidate>
           <div className="form-grid">
             <Field label="Name" name="name" value={inquiry.name} error={errors.name} onChange={updateField} autoComplete="name" />

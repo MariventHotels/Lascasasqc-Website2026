@@ -1,3 +1,4 @@
+import "../../styles/lcqcVisualRefresh.css";
 import { useState, useRef, useEffect } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 
@@ -10,16 +11,26 @@ const dropdowns = [
     ],
   },
   {
-    label: "EXPERIENCES",
+    label: "EVENTS",
     links: [
-      { label: "WEDDINGS", to: "/Home/Weddings" },
+      { label: "CORPORATE EVENTS", to: "/Home/Meetings?type=corporate" },
       { label: "SOCIAL EVENTS", to: "/Home/SocialEvents" },
-      { label: "HERITAGE EXPERIENCES", to: "/Home/Experiences" },
+      { label: "GOVERNMENT EVENTS", to: "/Home/Meetings?type=government" },
+      { label: "PHOTOSHOOTS", to: "/Home/Experiences?type=photoshoots" },
+    ],
+  },
+  {
+    label: "WEDDINGS",
+    links: [
+      { label: "PRENUP", to: "/Home/Experiences?type=prenup" },
+      { label: "CIVIL WEDDINGS", to: "/Home/Weddings?type=civil" },
+      { label: "WEDDING PACKAGES", to: "/Home/Weddings" },
     ],
   },
   {
     label: "MORE",
     links: [
+      { label: "HERITAGE EXPERIENCES", to: "/Home/Experiences" },
       { label: "BOUTIQUE SUITE", to: "/Home/BoutiqueSuites" },
       { label: "OUR STORY", to: "/Home/OurStory" },
       { label: "PRESS", to: "/Home/News" },
@@ -34,6 +45,21 @@ function Header() {
   const headerRef = useRef(null);
   const menuButtonRef = useRef(null);
   const location = useLocation();
+  const [scrolled, setScrolled] = useState(false);
+
+  const isHome = ["/", "/home/index"].includes(
+    location.pathname.toLowerCase()
+  );
+
+  useEffect(() => {
+    const updateScroll = () => setScrolled(window.scrollY > 32);
+    updateScroll();
+    window.addEventListener("scroll", updateScroll, { passive: true });
+
+    return () => {
+      window.removeEventListener("scroll", updateScroll);
+    };
+  }, [location.pathname]);
 
   function closeMenu() {
     setMobileOpen(false);
@@ -129,18 +155,30 @@ function Header() {
           className="nav-dropdown-menu"
           hidden={!isOpen}
         >
-          {links.map(({ label: linkLabel, to }) => (
-            <NavLink key={to} to={to} onClick={closeMenu}>
-              {linkLabel}
-            </NavLink>
-          ))}
+          {links.map(({ label: linkLabel, to }) => {
+            const active =
+              `${location.pathname}${location.search}`.toLowerCase() ===
+              to.toLowerCase();
+
+            return (
+              <Link
+                key={to}
+                to={to}
+                className={active ? "active" : undefined}
+                aria-current={active ? "page" : undefined}
+                onClick={closeMenu}
+              >
+                {linkLabel}
+              </Link>
+            );
+          })}
         </div>
       </div>
     );
   }
 
   return (
-    <header className="site-header lcqc-responsive-header" ref={headerRef}>
+    <header className={`site-header lcqc-responsive-header lcqc-visual-header ${isHome ? "is-home" : ""} ${scrolled ? "is-scrolled" : ""} ${mobileOpen ? "is-menu-open" : ""}`} ref={headerRef}>
       <a className="skip-link" href="#main-content">
         Skip to content
       </a>
@@ -187,7 +225,7 @@ function Header() {
           HOME
         </NavLink>
 
-        {dropdowns.slice(0, 2).map(renderDropdown)}
+        {dropdowns.slice(0, 3).map(renderDropdown)}
 
         <NavLink to="/Home/Activities" onClick={closeMenu}>
           ACTIVITIES &amp; ENTERTAINMENT
@@ -197,7 +235,7 @@ function Header() {
           MEETINGS &amp; CONFERENCES
         </NavLink>
 
-        {dropdowns.slice(2).map(renderDropdown)}
+        {dropdowns.slice(3).map(renderDropdown)}
 
         {import.meta.env.VITE_RESERVATIONS_ENABLED === "true" && (
           <NavLink
