@@ -49,7 +49,7 @@ function RestaurantDiningPage() {
   <h2>Reservations & Inquiries</h2>
   <p>Our team is available daily from 11am to 9pm.</p>
   <div className="lcqc-dining-contact-actions">
-    <a href="tel:+639458271932">Call +63 945 827 1932</a>
+    <span>Call +63 945 827 1932</span>
   </div>
 </aside>
       {/* TODO(verify against live site): confirm current menu availability, restaurant operating hours, reservation workflow, and whether the external downloadable menu should be restored. */}

@@ -49,10 +49,10 @@ function PrivateDiningPage() {
   <p>Our team is available daily from 10am to 7pm.</p>
 
   <div className="lcqc-dining-contact-actions">
-    <a href="tel:+639388224522">Call +63 938 822 4522</a>
-    <a href="mailto:privatedining@lascasasqc.com">
+    <span>Call +63 938 822 4522</span>
+    <span>
       Email Our Team
-    </a>
+    </span>
   </div>
 </aside>
       {/* TODO(verify against live site): confirm current availability, capacity figures, opening hours, and contact details before launch. */}

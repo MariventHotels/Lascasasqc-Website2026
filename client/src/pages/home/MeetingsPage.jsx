@@ -160,13 +160,13 @@ function MeetingsPage() {
             <strong>Corporate &amp; Government inquiries:</strong>
           </p>
           <p>
-            <a href="tel:+639104850380">+63 910 485 0380</a>
+            <span>+63 910 485 0380</span>
           </p>
           <p>
-            <a href="tel:+639267667516">+63 926 676 7516</a>
+            <span>+63 926 676 7516</span>
           </p>
           <p>
-            <a href="tel:+639458271933">+63 945 827 1933</a>
+            <span>+63 945 827 1933</span>
           </p>
         </div>
         <form onSubmit={sendProposal}>
