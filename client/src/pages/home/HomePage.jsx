@@ -161,6 +161,86 @@ function PromoCarousel() {
     return () => observer.disconnect();
   }, []);
 
+  // LCQC PROMO AUTOPLAY
+  const [autoplayPaused, setAutoplayPaused] = useState(false);
+  const [allowAutoMotion, setAllowAutoMotion] = useState(false);
+
+  useEffect(() => {
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const update = () => setAllowAutoMotion(!motion.matches);
+
+    update();
+    motion.addEventListener("change", update);
+
+    return () => motion.removeEventListener("change", update);
+  }, []);
+
+  useEffect(() => {
+    const track = trackRef.current;
+    const region = track?.closest(".promo-carousel");
+
+    if (!track || !region || autoplayPaused || !allowAutoMotion) return;
+
+    let visible = !("IntersectionObserver" in window);
+    let lastActivity = performance.now();
+
+    const markActivity = () => {
+      lastActivity = performance.now();
+    };
+
+    const observer = "IntersectionObserver" in window
+      ? new IntersectionObserver(([entry]) => {
+          visible = entry.isIntersecting && entry.intersectionRatio >= 0.15;
+          markActivity();
+        }, { threshold: 0.15 })
+      : null;
+
+    observer?.observe(track);
+
+    track.addEventListener("scroll", markActivity, { passive: true });
+    region.addEventListener("pointerdown", markActivity, { passive: true });
+    region.addEventListener("keydown", markActivity);
+    document.addEventListener("visibilitychange", markActivity);
+
+    const timer = window.setInterval(() => {
+      const isHovered =
+        window.matchMedia("(hover: hover) and (pointer: fine)").matches &&
+        region.matches(":hover");
+
+      const keyboardFocus = region.querySelector(":focus-visible");
+
+      if (!visible || document.hidden || isHovered || keyboardFocus) {
+        markActivity();
+        return;
+      }
+
+      if (performance.now() - lastActivity < 5000) return;
+
+      const metrics = getMetrics();
+
+      if (!metrics || metrics.maxScroll <= 2) return;
+
+      const { track, step, maxScroll, last } = metrics;
+
+      const current = track.scrollLeft >= maxScroll - 2
+        ? last
+        : Math.round(track.scrollLeft / step);
+
+      goTo(current >= last ? 0 : current + 1);
+
+      markActivity();
+    }, 250);
+
+    return () => {
+      window.clearInterval(timer);
+      observer?.disconnect();
+      track.removeEventListener("scroll", markActivity);
+      region.removeEventListener("pointerdown", markActivity);
+      region.removeEventListener("keydown", markActivity);
+      document.removeEventListener("visibilitychange", markActivity);
+    };
+  }, [autoplayPaused, allowAutoMotion]);
+
   return (
     <div
       className="promo-carousel"
@@ -235,6 +315,16 @@ function PromoCarousel() {
               onClick={() => goTo(index)}
             />
           ))}
+          {allowAutoMotion && (
+            <button
+              type="button"
+              className="lcqc-promo-auto-toggle"
+              aria-label={autoplayPaused ? "Resume automatic promotions" : "Pause automatic promotions"}
+              onClick={() => setAutoplayPaused(current => !current)}
+            >
+              {autoplayPaused ? "Play" : "Pause"}
+            </button>
+          )}
         </div>
       )}
     </div>

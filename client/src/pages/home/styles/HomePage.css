@@ -1053,3 +1053,25 @@
     scroll-behavior: auto !important;
   }
 }
+
+
+/* LCQC PROMOTION AUTOPLAY CONTROL */
+
+.promo-carousel .promo-carousel-dots .lcqc-promo-auto-toggle {
+    width: auto;
+    height: auto;
+    min-width: 0;
+    min-height: 30px;
+    padding: 4px 8px;
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    color: #B94B18;
+    font-size: .75rem;
+    cursor: pointer;
+}
+
+.promo-carousel .promo-carousel-dots .lcqc-promo-auto-toggle::before {
+    content: none;
+}
