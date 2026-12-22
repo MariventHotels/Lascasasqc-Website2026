@@ -1,3 +1,4 @@
+import HeritageCoverflow from "../../components/ui/HeritageCoverflow.jsx";
 import { promotions } from "../../data/lcqcPromotions.js";
 import { Link as PopupRouterLink } from "react-router-dom";
 // import { Helmet } from 'react-helmet-async';
@@ -410,16 +411,7 @@ function HomePage() {
             </Link>
           </div>
 
-          <div className="lcqc-discover-image">
-            <img
-              src="/Landing/Las Casas QC Photos-120.jpg"
-              alt="Traditional heritage architecture at Las Casas Quezon City"
-              width="1200"
-              height="900"
-              loading="lazy"
-              decoding="async"
-            />
-          </div>
+          <HeritageCoverflow />
         </section>
 
         {/* Promotions */}

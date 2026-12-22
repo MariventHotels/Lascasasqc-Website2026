@@ -1,3 +1,4 @@
+import CinematicPageHero from "../../components/ui/CinematicPageHero.jsx";
 import { Link } from "react-router-dom";
 import { Helmet } from 'react-helmet-async';
 import './styles/BoutiqueSuitesPage.css';
@@ -20,10 +21,13 @@ function BoutiqueSuitesPage() {
         <meta property="og:type" content="website" />
         <meta name="twitter:card" content="summary_large_image" />
       </Helmet>
-      <header className="boutique-intro">
-        <p className="eyebrow">A heritage stay</p>
+      <CinematicPageHero
+  video="/videos/lcqc-suites-hero.mp4"
+  poster="/videos/lcqc-suites-hero.webp"
+>
+  <p className="eyebrow">A heritage stay</p>
         <h1>Boutique Suites</h1>
-      </header>
+</CinematicPageHero>
       <section className="boutique-feature" aria-labelledby="casa-boix-heading">
         <div className="boutique-gallery" aria-label="Casa Boix gallery">
           {suiteImages.map((image, index) => <img key={image} src={image} alt={`Casa Boix room ${index + 1}`} width="1200" height="800" loading={index ? 'lazy' : 'eager'} />)}

@@ -1,3 +1,4 @@
+import CinematicPageHero from "../../components/ui/CinematicPageHero.jsx";
 import { Helmet } from 'react-helmet-async';
 import './styles/RestaurantDiningPage.css';
 import './styles/DiningRefresh.css';
@@ -18,20 +19,17 @@ function RestaurantDiningPage() {
         <meta property="og:type" content="website" />
         <meta name="twitter:card" content="summary_large_image" />
       </Helmet>
-      <header className="restaurant-hero">
-        <img src="/homepage/cover/food-web hero.jpg" 
-          alt="Restaurant dining at Las Casas Quezon City" 
-          width="1920" height="800" fetchPriority="high" 
-        />
-          <div className='restaurant-hero-content'>
-            <p className="eyebrow">Gather around the table</p>
-            <h1 className='restaurant-title'>Restaurant Dining</h1>
-            <p className='restaurant-desc'>Explore familiar Filipino flavors, refreshing drinks, and inviting spaces for dining with the people you love.</p>
+      <CinematicPageHero
+  video="/videos/lcqc-dining-hero.mp4"
+  poster="/videos/lcqc-dining-hero.webp"
+>
+  <p className="eyebrow">Gather around the table</p>
+            <h1>Restaurant Dining</h1>
+            <p>Explore familiar Filipino flavors, refreshing drinks, and inviting spaces for dining with the people you love.</p>
             <a className="lcqc-dining-hero-button" href="#restaurant-reservations">
               Reservations & Inquiries
             </a>
-          </div>
-      </header>
+</CinematicPageHero>
 
       <section className="restaurant-list" aria-label="Restaurants">
         {restaurants.map((restaurant, index) => 
