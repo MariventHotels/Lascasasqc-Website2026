@@ -58,9 +58,14 @@ export async function sendWebsiteInquiryNotification(inquiry) {
                   border:1px solid #ded9cd;">
         <div style="background:#B94B18;padding:30px;
                     text-align:center;color:#fff;">
-          <div style="font:28px Georgia,serif;">LAS CASAS</div>
-          <div style="letter-spacing:4px;font-size:11px;
-                      margin-top:8px;">QUEZON CITY</div>
+          <img
+            src="https://www.lascasasqc.com/logo/juico-logo3.png"
+            alt="Las Casas Filipinas de Acuzar - Quezon City"
+            width="230"
+            style="display:block;width:230px;max-width:100%;
+                   height:auto;margin:0 auto;border:0;
+                   color:#ffffff;font:18px Georgia,serif;"
+          />
         </div>
 
         <div style="padding:32px 26px;">
